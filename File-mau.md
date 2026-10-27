@@ -11,15 +11,15 @@
 
 ### Ngày 1 (12/10/2026)
 - [x] **Nhiệm vụ:** Thiết lập môi trường và đọc tài liệu.
-- **Chi tiết hoàn thành:** Đã cài đặt xong QGIS, Python, GDAL và GeoPandas.
-- **Khó khăn (nếu có):** Lỗi path khi cài GDAL trên Windows, đã fix bằng cách dùng conda.
+- **Chi tiết hoàn thành:** Đã cài đặt xong QGIS(3.44.15), Python(version), GDAL và GeoPandas.
+- **Khó khăn (nếu có):** Lỗi path khi cài GDAL trên Windows, đã fix bằng cách dùng conda prompt.
 - **Kế hoạch ngày mai:** Phân tích cấu trúc file .shp và .gpkg.
 
 ### Ngày 2 (13/10/2026)
 - [ ] **Nhiệm vụ:** Phân tích định dạng dữ liệu (Shapefile, GeoPackage, GeoJSON, GeoTIFF).
-- **Chi tiết hoàn thành:** *(Ghi chú nội dung làm được vào đây)*
-- **Khó khăn (nếu có):** 
-- **Kế hoạch ngày mai:** 
+- **Chi tiết hoàn thành:*Nắm bắt được khái niệm của 4 định dạng dữ liệu, cấu trúc của từng loại và điểm khác nhau trong cáu trúc* 
+- **Khó khăn (nếu có):*Tạo thử định dạng shapefile.shp và test dữ liệu bằng python chưa thành công  * 
+- **Kế hoạch ngày mai:*Lập danh sách Metadata cần trích rút* 
 
 ### Ngày 3 (14/10/2026)
 - [ ] **Nhiệm vụ:** Lập danh sách Metadata cần trích rút.
