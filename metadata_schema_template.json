@@ -1,0 +1,42 @@
+{
+  "identification": {
+    "dataset_name": "",
+    "file_path": "",
+    "file_format": "",
+    "file_size_kb": 0
+  },
+  "spatial_reference": {
+    "crs_name": "",
+    "epsg_code": "",
+    "is_projected": false,
+    "units": ""
+  },
+  "extent": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 0.0,
+    "ymax": 0.0
+  },
+  "schema": {
+    "geometry_type": "",
+    "has_z": false,
+    "fields": []
+  },
+  "statistics": {
+    "feature_count": 0,
+    "raster_width": 0,
+    "raster_height": 0,
+    "band_count": 0,
+    "pixel_resolution": 0.0,
+    "nodata_value": null,
+    "min_value": 0.0,
+    "max_value": 0.0
+  },
+  "quality": {
+    "missing_crs": false,
+    "empty_geometry_count": 0,
+    "invalid_geometry_count": 0,
+    "null_attributes_count": 0,
+    "duplicate_id_count": 0
+  }
+}

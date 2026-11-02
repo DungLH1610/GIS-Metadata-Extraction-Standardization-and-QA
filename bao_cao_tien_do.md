@@ -33,6 +33,9 @@
 - [ ] **Nhiệm vụ:** Viết đặc tả và chốt cứng phạm vi đề tài.
 - **Chi tiết hoàn thành:** 
 
+## 📅 Tuần 1: Khảo sát bài toán & Thu thập dữ liệu
+### Ngày 3
+- [ ] **Nhiệm vụ:** Bổ sung các lớp dữ liệu vận hành
 ---
 
 ## 📅 Tuần 3: Phát triển Module đọc Vector (Mẫu áp dụng TDD 5 ngày)
