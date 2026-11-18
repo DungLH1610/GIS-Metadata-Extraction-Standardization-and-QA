@@ -1,42 +1,49 @@
 {
+  "schema_version": "1.0",
   "identification": {
     "dataset_name": "",
+    "layer_name": "",
     "file_path": "",
     "file_format": "",
-    "file_size_kb": 0
+    "file_size_kb": 0,
+    "provenance_type": "",
+    "source_url": null
   },
   "spatial_reference": {
-    "crs_name": "",
-    "epsg_code": "",
+    "crs_name": null,
+    "epsg_code": null,
+    "wkt": null,
     "is_projected": false,
-    "units": ""
+    "units": null
   },
   "extent": {
-    "xmin": 0.0,
-    "ymin": 0.0,
-    "xmax": 0.0,
-    "ymax": 0.0
+    "xmin": null,
+    "ymin": null,
+    "xmax": null,
+    "ymax": null
   },
   "schema": {
-    "geometry_type": "",
-    "has_z": false,
+    "geometry_type": null,
+    "has_z": null,
     "fields": []
   },
   "statistics": {
-    "feature_count": 0,
-    "raster_width": 0,
-    "raster_height": 0,
-    "band_count": 0,
-    "pixel_resolution": 0.0,
+    "feature_count": null,
+    "raster_width": null,
+    "raster_height": null,
+    "band_count": null,
+    "pixel_resolution": null,
     "nodata_value": null,
-    "min_value": 0.0,
-    "max_value": 0.0
+    "min_value": null,
+    "max_value": null
   },
   "quality": {
     "missing_crs": false,
     "empty_geometry_count": 0,
     "invalid_geometry_count": 0,
     "null_attributes_count": 0,
-    "duplicate_id_count": 0
+    "duplicate_id_count": 0,
+    "missing_georeference": false,
+    "checks": []
   }
 }
