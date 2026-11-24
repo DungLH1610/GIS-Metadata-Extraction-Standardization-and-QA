@@ -1,68 +1,139 @@
+import json
 import os
+from typing import Optional
 from osgeo import ogr
 
-# Bật chế độ báo lỗi rõ ràng của GDAL/OGR
 ogr.UseExceptions()
 
-# Đường dẫn tệp test (sử dụng test_1.gpkg đã được chuẩn hóa 6 lớp dữ liệu)
-file_path = "tests/test_data/test_1.gpkg"
 
-if not os.path.exists(file_path):
-    # Fallback kiểm tra trong tuan_2 nếu chưa copy vào tests
-    fallback_path = os.path.join("tuan_2", "test_1.gpkg")
-    if os.path.exists(fallback_path):
-        file_path = fallback_path
-    else:
-        raise FileNotFoundError(f"Không tìm thấy tệp vector tại: {file_path}")
+class VectorMetadataExtractor:
+    """Trích xuất và chuẩn hóa metadata cho dữ liệu Vector (.gpkg, .shp, .geojson)."""
 
-ds = ogr.Open(file_path)
-driver_name = ds.GetDriver().GetName()
-file_size_kb = round(os.path.getsize(file_path) / 1024, 2)
+    SCHEMA_VERSION = "1.0"
 
-print(f"=== FILE: {file_path} | Format: {driver_name} | Size: {file_size_kb} KB ===")
-print(f"Tổng số layer: {ds.GetLayerCount()}\n")
+    def __init__(
+        self,
+        file_path: str,
+        provenance_type: str = "SYNTHETIC",
+        source_url: Optional[str] = None,
+    ):
+        self.file_path = file_path
+        self.provenance_type = provenance_type
+        self.source_url = source_url
 
-# Duyệt qua từng layer (hỗ trợ GeoPackage có nhiều lớp)
-for i in range(ds.GetLayerCount()):
-    layer = ds.GetLayerByIndex(i)
-    layer_name = layer.GetName()
-    feature_count = layer.GetFeatureCount()
+    def extract(self) -> list[dict]:
+        """Đọc tệp vector và trả về danh sách metadata chuẩn 100% theo template."""
+        ds = ogr.Open(self.file_path)
+        driver_name = ds.GetDriver().GetName()
+        file_size_kb = round(os.path.getsize(self.file_path) / 1024, 2)
+        dataset_name = os.path.splitext(os.path.basename(self.file_path))[0]
 
-    # 1. Loại hình học & kiểm tra tọa độ Z
-    geom_type_code = layer.GetGeomType()
-    geom_type_name = ogr.GeometryTypeToName(geom_type_code)
-    has_z = ogr.GT_HasZ(geom_type_code) == 1
+        results = []
+        for i in range(ds.GetLayerCount()):
+            layer = ds.GetLayerByIndex(i)
+            layer_meta = self._extract_layer(layer, dataset_name, driver_name, file_size_kb)
+            results.append(layer_meta)
 
-    # 2. Hệ tọa độ (CRS) - nếu không có thì để None, không tự suy đoán
-    srs = layer.GetSpatialRef()
-    if srs:
-        crs_name = srs.GetName()
-        epsg_code = f"{srs.GetAuthorityName(None)}:{srs.GetAuthorityCode(None)}" if srs.GetAuthorityCode(None) else None
-        is_projected = srs.IsProjected() == 1
-        units = srs.GetLinearUnitsName() if is_projected else srs.GetAngularUnitsName()
-    else:
-        crs_name = epsg_code = units = None
-        is_projected = False
+        ds = None  # Đóng nguồn dữ liệu
+        return results
 
-    # 3. Phạm vi không gian (Extent: xmin, xmax, ymin, ymax trong OGR)
-    xmin, xmax, ymin, ymax = layer.GetExtent()
+    def _extract_layer(
+        self, layer, dataset_name: str, driver_name: str, file_size_kb: float
+    ) -> dict:
+        """Trích xuất metadata cho từng layer khớp 100% metadata_schema_template.json."""
+        # 1. Loại hình học & tọa độ Z
+        geom_type_code = layer.GetGeomType()
+        geom_type_name = ogr.GeometryTypeToName(geom_type_code)
+        has_z = ogr.GT_HasZ(geom_type_code) == 1
 
-    # 4. Danh sách trường thuộc tính (Schema)
-    layer_defn = layer.GetLayerDefn()
-    fields = []
-    for f_idx in range(layer_defn.GetFieldCount()):
-        field_defn = layer_defn.GetFieldDefn(f_idx)
-        fields.append({
-            "name": field_defn.GetName(),
-            "type": field_defn.GetTypeName()
-        })
+        # 2. Hệ tọa độ (CRS) - không tự suy đoán nếu thiếu
+        srs = layer.GetSpatialRef()
+        if srs:
+            crs_name = srs.GetName()
+            auth_name = srs.GetAuthorityName(None)
+            auth_code = srs.GetAuthorityCode(None)
+            epsg_code = f"{auth_name}:{auth_code}" if auth_name and auth_code else None
+            wkt = srs.ExportToWkt()
+            is_projected = srs.IsProjected() == 1
+            units = srs.GetLinearUnitsName() if is_projected else srs.GetAngularUnitsName()
+        else:
+            crs_name = epsg_code = wkt = units = None
+            is_projected = False
 
-    # In kết quả ra màn hình console để kiểm tra
-    print(f"--- Layer {i + 1}: {layer_name} ---")
-    print(f"  Geometry    : {geom_type_name} (has_z={has_z})")
-    print(f"  CRS         : {crs_name} | EPSG: {epsg_code} | Projected: {is_projected} | Units: {units}")
-    print(f"  Extent      : xmin={xmin}, ymin={ymin}, xmax={xmax}, ymax={ymax}")
-    print(f"  Features    : {feature_count}")
-    print(f"  Fields      : {fields}\n")
+        # 3. Phạm vi không gian (OGR trả về xmin, xmax, ymin, ymax)
+        xmin, xmax, ymin, ymax = layer.GetExtent()
 
-ds = None  # Đóng tệp sau khi đọc xong
+        # 4. Danh sách trường thuộc tính
+        layer_defn = layer.GetLayerDefn()
+        fields = [
+            {
+                "name": layer_defn.GetFieldDefn(idx).GetName(),
+                "type": layer_defn.GetFieldDefn(idx).GetTypeName(),
+            }
+            for idx in range(layer_defn.GetFieldCount())
+        ]
+
+        return {
+            "schema_version": self.SCHEMA_VERSION,
+            "identification": {
+                "dataset_name": dataset_name,
+                "layer_name": layer.GetName(),
+                "file_path": self.file_path,
+                "file_format": driver_name,
+                "file_size_kb": file_size_kb,
+                "provenance_type": self.provenance_type,
+                "source_url": self.source_url,
+            },
+            "spatial_reference": {
+                "crs_name": crs_name,
+                "epsg_code": epsg_code,
+                "wkt": wkt,
+                "is_projected": is_projected,
+                "units": units,
+            },
+            "extent": {
+                "xmin": xmin,
+                "ymin": ymin,
+                "xmax": xmax,
+                "ymax": ymax,
+            },
+            "schema": {
+                "geometry_type": geom_type_name,
+                "has_z": has_z,
+                "fields": fields,
+            },
+            "statistics": {
+                "feature_count": layer.GetFeatureCount(),
+                "raster_width": None,
+                "raster_height": None,
+                "band_count": None,
+                "pixel_resolution": None,
+                "nodata_value": None,
+                "min_value": None,
+                "max_value": None,
+            },
+            "quality": {
+                "missing_crs": srs is None,
+                "empty_geometry_count": 0,
+                "invalid_geometry_count": 0,
+                "null_attributes_count": 0,
+                "duplicate_id_count": 0,
+                "missing_georeference": False,
+                "checks": [],
+            },
+        }
+
+    def save_to_json(self, output_path: str) -> None:
+        """Xuất kết quả trích xuất ra tệp JSON."""
+        data = self.extract()
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+if __name__ == "__main__":
+    sample_file = "tests/test_data/test_1.gpkg"
+    extractor = VectorMetadataExtractor(sample_file, provenance_type="SYNTHETIC")
+    output_json = "tests/output/sample_vector_metadata.json"
+    extractor.save_to_json(output_json)
+    print(f"Đã xuất metadata chuẩn 100% schema ra: {output_json}")

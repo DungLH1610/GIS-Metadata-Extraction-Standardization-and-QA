@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "notebooklm": {
+      "command": "C:\\Users\\dungk\\anaconda3\\envs\\gis_env\\Scripts\\notebooklm-mcp.exe",
+      "args": []
+    }
+  }
+}

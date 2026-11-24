@@ -24,14 +24,16 @@
 ### Ngày 3 (14/10/2026)
 - [ ] **Nhiệm vụ:** Lập danh sách Metadata cần trích rút.
 - **Chi tiết hoàn thành:** 
+Giải thích ra từng tiêu chí về chỉ tiêu của Vector và Raster
 
-### Ngày 4 (15/10/2026)
+
 - [ ] **Nhiệm vụ:** Thu thập dữ liệu nền công khai (DEM Copernicus/USGS).
 - **Chi tiết hoàn thành:** 
 
 ### Ngày 5 (16/10/2026)
 - [ ] **Nhiệm vụ:** Viết đặc tả và chốt cứng phạm vi đề tài.
 - **Chi tiết hoàn thành:** 
+
 
 ## 📅 Tuần 1: Khảo sát bài toán & Thu thập dữ liệu
 ### Ngày 3
