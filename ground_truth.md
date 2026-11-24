@@ -1,15 +1,15 @@
-## I. DỮ LIỆU VECTOR (Synthetic_OpenPit_v1.gpkg)
+## I. DỮ LIỆU VECTOR (test_1.gpkg)
 - Provenance: SYNTHETIC
 
 ### 1. Lớp: mine_boundary
 - Định dạng: GeoPackage (.gpkg)
 - Geometry type: Polygon (has_z: false)
 - CRS / Mã EPSG: EPSG:32648 - WGS 84 / UTM zone 48N (Projected, đơn vị: meters)
-- Extent (Bounding Box): xmin=-36490896.0, ymin=11638536.0, xmax=-14130236.0, ymax=27355142.0
+- Extent (Bounding Box): xmin=-6459903.5, ymin=16666120.0, xmax=-1671740.5, ymax=20988880.0
 - Feature count (Số đối tượng): 1
-- Fields (Tên trường & kiểu dữ liệu): fid (Integer64 - Primary Key), ten_mo (String)
+- Fields (Tên trường & kiểu dữ liệu): fid (Integer64 - Primary Key)
 
-### Lớp: benches
+### 2. Lớp: benches
 - Định dạng: GeoPackage (.gpkg)
 - Geometry type: Polygon (has_z: false)
 - CRS / Mã EPSG: EPSG:32648 - WGS 84 / UTM zone 48N (Projected, đơn vị: meters)
@@ -17,7 +17,7 @@
 - Feature count (Số đối tượng): 1
 - Fields (Tên trường & kiểu dữ liệu): fid (Integer64 - Primary Key)
 
-### Lớp: pit_boundary
+### 3. Lớp: pit_boundary
 - Định dạng: GeoPackage (.gpkg)
 - Geometry type: Polygon (has_z: false)
 - CRS / Mã EPSG: EPSG:32648 - WGS 84 / UTM zone 48N (Projected, đơn vị: meters)
@@ -25,7 +25,7 @@
 - Feature count (Số đối tượng): 1
 - Fields (Tên trường & kiểu dữ liệu): fid (Integer64 - Primary Key)
 
-### Lớp: haul_roads
+### 4. Lớp: haul_roads
 - Định dạng: GeoPackage (.gpkg)
 - Geometry type: LineString (has_z: false)
 - CRS / Mã EPSG: EPSG:32648 - WGS 84 / UTM zone 48N (Projected, đơn vị: meters)
@@ -33,7 +33,7 @@
 - Feature count (Số đối tượng): 1
 - Fields (Tên trường & kiểu dữ liệu): fid (Integer64 - Primary Key), road_id (Integer), width (Real), slope (Real), status (String)
 
-### Lớp: blast_holes
+### 5. Lớp: blast_holes
 - Định dạng: GeoPackage (.gpkg)
 - Geometry type: Point (has_z: false)
 - CRS / Mã EPSG: EPSG:32648 - WGS 84 / UTM zone 48N (Projected, đơn vị: meters)
@@ -41,7 +41,7 @@
 - Feature count (Số đối tượng): 3
 - Fields (Tên trường & kiểu dữ liệu): fid (Integer64 - Primary Key), hole_id (Integer), depth (Real), diameter (Real), elevation (Real)
 
-### Lớp: stockpiles
+### 6. Lớp: stockpiles
 - Định dạng: GeoPackage (.gpkg)
 - Geometry type: Polygon (has_z: false)
 - CRS / Mã EPSG: EPSG:32648 - WGS 84 / UTM zone 48N (Projected, đơn vị: meters)
@@ -64,7 +64,7 @@
 - Min / Max value (Band 1): min=25, max=4305
 - Thống kê cơ bản (Band 1): mean=1582.836872179, stddev=947.21189815228 (valid_percent=100%, approximate=true)
 
-## III. DỮ LIỆU RASTER THỰC TẾ (mo_ha_tu.tiff)
+## III. DỮ LIỆU RASTER (mo_ha_tu.tiff)
 - Định dạng: GeoTIFF (.tiff) - GDAL Driver: GTiff (Nén: DEFLATE)
 - Đường dẫn: D:\2026.1\ĐATN\tuan_2\mo_ha_tu.tiff
 - Dung lượng: 13.15 MB
