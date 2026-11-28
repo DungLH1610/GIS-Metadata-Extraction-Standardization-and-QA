@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "identification": {
+    "dataset_name": "dem_khu_mo",
+    "layer_name": null,
+    "file_path": "tests/test_data/dem_khu_mo.tif",
+    "file_format": "GTiff",
+    "file_size_kb": 17469.44,
+    "provenance_type": "PUBLIC_ORIGINAL",
+    "source_url": "https://github.com/opengeos/datasets/releases/download/raster/dem_90m.tif"
+  },
+  "spatial_reference": {
+    "crs_name": "WGS 84 / Pseudo-Mercator",
+    "epsg_code": "EPSG:3857",
+    "wkt": null,
+    "is_projected": true,
+    "units": "metre"
+  },
+  "extent": {
+    "xmin": -13442488.3428,
+    "ymin": 4388214.6777,
+    "xmax": -13058278.3428,
+    "ymax": 4668371.5775
+  },
+  "schema": {
+    "geometry_type": null,
+    "has_z": null,
+    "fields": []
+  },
+  "statistics": {
+    "feature_count": null,
+    "raster_width": 4269,
+    "raster_height": 3113,
+    "band_count": 1,
+    "pixel_resolution": [90.0, 89.9958],
+    "nodata_value": null,
+    "min_value": 25.0,
+    "max_value": 4305.0
+  },
+  "quality": {
+    "missing_crs": false,
+    "empty_geometry_count": 0,
+    "invalid_geometry_count": 0,
+    "null_attributes_count": 0,
+    "duplicate_id_count": 0,
+    "missing_georeference": false,
+    "checks": []
+  }
+}

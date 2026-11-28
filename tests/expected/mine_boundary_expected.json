@@ -20,7 +20,12 @@
   "schema": {
     "geometry_type": "Polygon",
     "has_z": false,
-    "fields": []
+    "fields": [
+      {
+        "name": "ten_mo",
+        "type": "String"
+      }
+    ]
   },
   "statistics": {
     "feature_count": 1
