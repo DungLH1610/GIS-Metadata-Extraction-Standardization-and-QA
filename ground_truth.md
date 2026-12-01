@@ -61,7 +61,7 @@
 - Origin (Góc trên trái): (-13442488.3428, 4668371.5775)
 - Extent (Bounding Box): xmin=-13442488.3428, ymin=4388214.6777, xmax=-13058278.3428, ymax=4668371.5775
 - NoData value: null (n/a - không khai báo)
-- Min / Max value (Band 1): min=25, max=4305
+- Min / Max value (Band 1): min=15, max=4338
 - Thống kê cơ bản (Band 1): mean=1582.836872179, stddev=947.21189815228 (valid_percent=100%, approximate=true)
 
 ## III. DỮ LIỆU RASTER (mo_ha_tu.tiff)
@@ -76,5 +76,5 @@
 - Origin (Góc trên trái): (721700.8688, 2324772.2495)
 - Extent (Bounding Box): xmin=721700.8688, ymin=2320315.0245, xmax=725860.7349, ymax=2324772.2495
 - NoData value: null (n/a - không khai báo)
-- Min / Max value (Band 1): min=-75.9947052002, max=335.4983215332
+- Min / Max value (Band 1): min=-75.9947052002, max=347.148
 - Thống kê cơ bản (Band 1): mean=163.89131052241, stddev=91.847710242964 (valid_percent=64.4%, approximate=true)
