@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "batch_summary": {
     "input_directory": "tests/batch_test_data",
-    "generated_at": "2026-12-06T09:00:59",
+    "generated_at": "2026-12-06T09:09:21",
     "total_files_scanned": 8,
     "total_records": 17,
     "vector_records": 14,

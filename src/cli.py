@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+from typing import Optional
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
@@ -33,17 +34,27 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main() -> None:
+def main(argv: Optional[list[str]] = None) -> int:
     parser = build_parser()
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    processor = BatchMetadataProcessor(
-        input_dir=args.input,
-        provenance_type=args.provenance,
-    )
-    report = processor.save_to_json(args.output)
+    try:
+        processor = BatchMetadataProcessor(
+            input_dir=args.input,
+            provenance_type=args.provenance,
+        )
+        report = processor.save_to_json(args.output)
+    except (FileNotFoundError, NotADirectoryError, IsADirectoryError, PermissionError) as e:
+        print(f"[LỖI ĐƯỜNG DẪN] {e}", file=sys.stderr)
+        return 1
+    except ValueError as e:
+        print(f"[LỖI DỮ LIỆU JSON] {e}", file=sys.stderr)
+        return 1
+    except Exception as e:
+        print(f"[LỖI HỆ THỐNG] Quá trình xử lý gặp sự cố: {e}", file=sys.stderr)
+        return 1
+
     summary = report["batch_summary"]
-
     print("=== HOÀN TẤT XỬ LÝ BATCH METADATA ===")
     print(f"Thư mục đầu vào   : {summary['input_directory']}")
     print(f"Tệp JSON đầu ra   : {args.output}")
@@ -53,7 +64,10 @@ def main() -> None:
         f"(Vector: {summary['vector_records']}, Raster: {summary['raster_records']}, Lỗi: {summary['error_records']})"
     )
     print(f"Tệp không hỗ trợ  : {len(summary['unsupported_files'])}")
+    if summary["total_files_scanned"] == 0:
+        print("[CẢNH BÁO] Không tìm thấy tệp GIS hợp lệ nào trong thư mục đầu vào.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
