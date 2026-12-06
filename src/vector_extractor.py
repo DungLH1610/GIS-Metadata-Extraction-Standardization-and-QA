@@ -2,6 +2,7 @@ import json
 import os
 from typing import Optional
 from osgeo import ogr
+import math
 
 ogr.UseExceptions()
 
