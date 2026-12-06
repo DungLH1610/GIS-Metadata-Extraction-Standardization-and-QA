@@ -4,6 +4,7 @@ import os
 import sys
 from typing import Optional
 from src.vector_quality_checker import VectorQualityChecker
+from src.raster_quality_checker import RasterQualityChecker
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
@@ -143,6 +144,8 @@ class BatchMetadataProcessor:
                     try:
                         kwargs = {"provenance_type": self.provenance_type} if self.provenance_type else {}
                         raw_record = RasterMetadataExtractor(full_path, **kwargs).extract()
+                        if not self._has_error(raw_record):
+                            raw_record = RasterQualityChecker(full_path).apply_to_record(raw_record)
                         norm = MetadataNormalizer.normalize(raw_record, data_type="raster")
                         datasets.append(norm)
                         if self._has_error(norm):
