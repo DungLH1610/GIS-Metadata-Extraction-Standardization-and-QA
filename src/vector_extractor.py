@@ -194,9 +194,14 @@ class VectorMetadataExtractor:
                 }
             )
 
-        # 3. Phạm vi không gian - bắt lỗi nếu layer rỗng (0 feature)
+        # 3. Phạm vi không gian - bắt lỗi nếu layer rỗng hoặc tọa độ vô cực
+        xmin = ymin = xmax = ymax = None
         try:
-            xmin, xmax, ymin, ymax = layer.GetExtent()
+            if layer.GetFeatureCount() > 0:
+                raw_xmin, raw_xmax, raw_ymin, raw_ymax = layer.GetExtent()
+                coords = (raw_xmin, raw_ymin, raw_xmax, raw_ymax)
+                if all(math.isfinite(v) and abs(v) < 1e300 for v in coords):
+                    xmin, ymin, xmax, ymax = coords
         except Exception:
             xmin = ymin = xmax = ymax = None
 

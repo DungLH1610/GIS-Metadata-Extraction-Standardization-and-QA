@@ -1,75 +1,108 @@
+from datetime import datetime
+import json
 import os
 import sys
+from typing import Optional
 
-# Đảm bảo import được thư mục src khi chạy trực tiếp bằng nút Play trên VS Code
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.vector_extractor import VectorMetadataExtractor
-from src.raster_extractor import RasterMetadataExtractor
 from src.normalizer import MetadataNormalizer
-
-VECTOR_EXTENSIONS = {".gpkg", ".shp", ".geojson"}
-RASTER_EXTENSIONS = {".tif", ".tiff"}
-
-# Các tệp phụ đi kèm của Shapefile / QGIS / GDAL cần bỏ qua âm thầm khi quét
-IGNORED_SIDECAR_EXTENSIONS = {
-    ".shx", ".dbf", ".prj", ".cpg", ".qmd", ".sbn", ".sbx",
-    ".qpj", ".fix", ".ovr", ".tfw", ".xml", ".gpkg-shm", ".gpkg-wal",
-}
+from src.raster_extractor import RasterMetadataExtractor
+from src.vector_extractor import VectorMetadataExtractor
 
 
-def scan_and_extract(input_dir: str) -> dict:
-    """Quét đệ quy thư mục, trích xuất và chuẩn hóa metadata cho toàn bộ dữ liệu GIS."""
-    datasets = []
-    unsupported_files = []
-    total_gis_files = 0
+class BatchMetadataProcessor:
+    """Quét thư mục, trích xuất, chuẩn hóa và xuất JSON tổng hợp cho dữ liệu GIS."""
 
-    for root, _, files in os.walk(input_dir):
-        for filename in sorted(files):
-            full_path = os.path.join(root, filename)
-            ext = os.path.splitext(filename)[1].lower()
-
-            # Bỏ qua tệp phụ GIS (kể cả đuôi kép như .aux.xml)
-            if ext in IGNORED_SIDECAR_EXTENSIONS or filename.lower().endswith(".aux.xml"):
-                continue
-
-            if ext in VECTOR_EXTENSIONS:
-                total_gis_files += 1
-                raw_records = VectorMetadataExtractor(full_path).extract()
-                for rec in raw_records:
-                    datasets.append(MetadataNormalizer.normalize(rec, data_type="vector"))
-
-            elif ext in RASTER_EXTENSIONS:
-                total_gis_files += 1
-                raw_record = RasterMetadataExtractor(full_path).extract()
-                datasets.append(MetadataNormalizer.normalize(raw_record, data_type="raster"))
-
-            else:
-                unsupported_files.append(full_path.replace("\\", "/"))
-
-    return {
-        "total_gis_files": total_gis_files,
-        "datasets": datasets,
-        "unsupported_files": unsupported_files,
+    SCHEMA_VERSION = "1.0"
+    VECTOR_EXTENSIONS = {".gpkg", ".shp", ".geojson"}
+    RASTER_EXTENSIONS = {".tif", ".tiff"}
+    IGNORED_SIDECAR_EXTENSIONS = {
+        ".shx", ".dbf", ".prj", ".cpg", ".qmd", ".sbn", ".sbx",
+        ".qpj", ".fix", ".ovr", ".tfw", ".xml", ".gpkg-shm", ".gpkg-wal",
     }
 
+    def __init__(
+        self,
+        input_dir: str,
+        provenance_type: Optional[str] = None,
+    ):
+        self.input_dir = input_dir
+        self.provenance_type = provenance_type
 
-if __name__ == "__main__":
-    test_dir = "tests/batch_test_data"
-    result = scan_and_extract(test_dir)
+    def _is_ignored_sidecar(self, filename: str, ext: str) -> bool:
+        """Bỏ qua âm thầm các tệp phụ đi kèm của Shapefile / QGIS / GDAL."""
+        return ext in self.IGNORED_SIDECAR_EXTENSIONS or filename.lower().endswith(".aux.xml")
 
-    print(f"=== KẾT QUẢ QUÉT THƯ MỤC: {test_dir} ===")
-    print(f"Tổng số tệp GIS đã quét : {result['total_gis_files']}")
-    print(f"Tổng số bản ghi (layers): {len(result['datasets'])}")
-    print(f"Tệp không hỗ trợ        : {result['unsupported_files']}\n")
+    def _has_error(self, record: dict) -> bool:
+        """Kiểm tra bản ghi có chứa lỗi nghiêm trọng (status == ERROR) hay không."""
+        checks = record.get("quality", {}).get("checks", [])
+        return any(c.get("status") == "ERROR" for c in checks)
 
-    for idx, item in enumerate(result["datasets"], start=1):
-        ident = item["identification"]
-        srs = item["spatial_reference"]
-        checks = item["quality"]["checks"]
-        status = checks[0]["rule_id"] + " (" + checks[0]["status"] + ")" if checks else "OK"
-        print(
-            f"[{idx}] {ident['data_type'].upper():6} | {ident['file_format']:10} | "
-            f"Layer: {str(ident['layer_name']):15} | CRS: {str(srs['epsg_code']):10} | "
-            f"Units: {str(srs['units']):7} | Status: {status}"
-        )
+    def run(self) -> dict:
+        """Chạy quét đệ quy toàn bộ thư mục và trả về dict tổng hợp chuẩn JSON."""
+        datasets = []
+        unsupported_files = []
+        total_files_scanned = 0
+        vector_records = 0
+        raster_records = 0
+        error_records = 0
+
+        for root, _, files in os.walk(self.input_dir):
+            for filename in sorted(files):
+                full_path = os.path.join(root, filename)
+                ext = os.path.splitext(filename)[1].lower()
+
+                if self._is_ignored_sidecar(filename, ext):
+                    continue
+
+                if ext in self.VECTOR_EXTENSIONS:
+                    total_files_scanned += 1
+                    kwargs = {"provenance_type": self.provenance_type} if self.provenance_type else {}
+                    raw_records = VectorMetadataExtractor(full_path, **kwargs).extract()
+                    for rec in raw_records:
+                        norm = MetadataNormalizer.normalize(rec, data_type="vector")
+                        datasets.append(norm)
+                        if self._has_error(norm):
+                            error_records += 1
+                        else:
+                            vector_records += 1
+
+                elif ext in self.RASTER_EXTENSIONS:
+                    total_files_scanned += 1
+                    kwargs = {"provenance_type": self.provenance_type} if self.provenance_type else {}
+                    raw_record = RasterMetadataExtractor(full_path, **kwargs).extract()
+                    norm = MetadataNormalizer.normalize(raw_record, data_type="raster")
+                    datasets.append(norm)
+                    if self._has_error(norm):
+                        error_records += 1
+                    else:
+                        raster_records += 1
+
+                else:
+                    unsupported_files.append(full_path.replace("\\", "/"))
+
+        return {
+            "schema_version": self.SCHEMA_VERSION,
+            "batch_summary": {
+                "input_directory": self.input_dir.replace("\\", "/"),
+                "generated_at": datetime.now().isoformat(timespec="seconds"),
+                "total_files_scanned": total_files_scanned,
+                "total_records": len(datasets),
+                "vector_records": vector_records,
+                "raster_records": raster_records,
+                "error_records": error_records,
+                "unsupported_files": unsupported_files,
+            },
+            "datasets": datasets,
+        }
+
+    def save_to_json(self, output_path: str) -> dict:
+        """Chạy xử lý lô và lưu kết quả ra tệp JSON."""
+        report = self.run()
+        parent_dir = os.path.dirname(output_path)
+        if parent_dir:
+            os.makedirs(parent_dir, exist_ok=True)
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+        return report
