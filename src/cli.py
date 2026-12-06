@@ -6,6 +6,7 @@ from typing import Optional
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from src.batch_processor import BatchMetadataProcessor
+from src.html_report_generator import HtmlReportGenerator
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -31,6 +32,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="(Tùy chọn) Gán nhãn nguồn gốc chung cho toàn bộ lô dữ liệu.",
     )
+    parser.add_argument(
+        "--html",
+        default=None,
+        help="(Tùy chọn) Đường dẫn tệp báo cáo HTML tĩnh đầu ra (ví dụ: output/report.html).",
+    )
     return parser
 
 
@@ -44,6 +50,9 @@ def main(argv: Optional[list[str]] = None) -> int:
             provenance_type=args.provenance,
         )
         report = processor.save_to_json(args.output)
+        if args.html:
+            HtmlReportGenerator.save_html(report, args.html)
+            print(f"Báo cáo HTML      : {args.html}")
     except (FileNotFoundError, NotADirectoryError, IsADirectoryError, PermissionError) as e:
         print(f"[LỖI ĐƯỜNG DẪN] {e}", file=sys.stderr)
         return 1
