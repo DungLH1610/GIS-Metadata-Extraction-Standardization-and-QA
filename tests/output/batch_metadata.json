@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "batch_summary": {
     "input_directory": "tests/batch_test_data",
-    "generated_at": "2026-12-06T10:22:43",
+    "generated_at": "2026-12-07T03:36:12",
     "total_files_scanned": 8,
     "total_records": 17,
     "vector_records": 13,
@@ -977,7 +977,13 @@
         "null_attributes_count": 0,
         "duplicate_id_count": 0,
         "missing_georeference": false,
-        "checks": []
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "INFO",
+            "message": "Ảnh có 32.85% pixel NoData/NaN (trong ngưỡng bình thường)."
+          }
+        ]
       }
     }
   ]

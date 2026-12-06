@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "batch_summary": {
+    "input_directory": "tests/batch_test_data",
+    "generated_at": "2026-12-06T08:00:00",
+    "total_files_scanned": 5,
+    "total_records": 5,
+    "vector_records": 3,
+    "raster_records": 1,
+    "error_records": 1,
+    "unsupported_files": [
+      "tests/batch_test_data/ghi_chu.txt"
+    ]
+  },
+  "datasets": [
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "Synthetic_OpenPit_v1",
+        "layer_name": "mine_boundary",
+        "data_type": "vector",
+        "file_path": "tests/batch_test_data/Synthetic_OpenPit_v1.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "...",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": -36490896.0,
+        "ymin": 11638536.0,
+        "xmax": -14130236.0,
+        "ymax": 27355142.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": [
+          { "name": "ten_mo", "type": "String" }
+        ]
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    }
+  ]
+}
