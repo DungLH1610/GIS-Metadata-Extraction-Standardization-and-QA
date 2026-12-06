@@ -3,6 +3,7 @@ import json
 import os
 import sys
 from typing import Optional
+from src.vector_quality_checker import VectorQualityChecker
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
@@ -120,6 +121,8 @@ class BatchMetadataProcessor:
                     try:
                         kwargs = {"provenance_type": self.provenance_type} if self.provenance_type else {}
                         raw_records = VectorMetadataExtractor(full_path, **kwargs).extract()
+                        if raw_records and not self._has_error(raw_records[0]):
+                            raw_records = VectorQualityChecker(full_path).apply_to_records(raw_records)
                         for rec in raw_records:
                             norm = MetadataNormalizer.normalize(rec, data_type="vector")
                             datasets.append(norm)

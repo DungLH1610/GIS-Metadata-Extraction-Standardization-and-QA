@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "batch_summary": {
     "input_directory": "tests/batch_test_data",
-    "generated_at": "2026-12-06T09:09:21",
+    "generated_at": "2026-12-06T10:22:43",
     "total_files_scanned": 8,
     "total_records": 17,
-    "vector_records": 14,
+    "vector_records": 13,
     "raster_records": 2,
-    "error_records": 1,
+    "error_records": 2,
     "unsupported_files": [
       "tests/batch_test_data/Synthetic_OpenPit_v1.gpkg.qgz",
       "tests/batch_test_data/ghi_chu.txt",
@@ -35,10 +35,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -36490896.0,
+        "ymin": 11638536.0,
+        "xmax": -14130236.0,
+        "ymax": 27355142.0
       },
       "schema": {
         "geometry_type": "Polygon",
@@ -90,10 +90,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -33145960.0,
+        "ymin": 15899888.0,
+        "xmax": -20041146.0,
+        "ymax": 23506178.0
       },
       "schema": {
         "geometry_type": "Polygon",
@@ -140,10 +140,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -33191778.0,
+        "ymin": 15854067.0,
+        "xmax": -19995326.0,
+        "ymax": 23506178.0
       },
       "schema": {
         "geometry_type": "LineString",
@@ -199,10 +199,10 @@
         "units": "degrees"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -28054100.0,
+        "ymin": 19977958.0,
+        "xmax": -23913020.0,
+        "ymax": 30682896.0
       },
       "schema": {
         "geometry_type": "Point",
@@ -277,11 +277,17 @@
       "quality": {
         "missing_crs": false,
         "empty_geometry_count": 0,
-        "invalid_geometry_count": 0,
+        "invalid_geometry_count": 4,
         "null_attributes_count": 0,
         "duplicate_id_count": 0,
         "missing_georeference": false,
-        "checks": []
+        "checks": [
+          {
+            "rule_id": "RV02",
+            "status": "ERROR",
+            "message": "Phát hiện 4 đối tượng có hình học không hợp lệ."
+          }
+        ]
       }
     },
     {
@@ -360,10 +366,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -6459903.5,
+        "ymin": 16666120.0,
+        "xmax": -1671740.5,
+        "ymax": 20988880.0
       },
       "schema": {
         "geometry_type": "Polygon",
@@ -415,10 +421,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -5773626.5,
+        "ymin": 17383950.0,
+        "xmax": -2586776.5,
+        "ymax": 20420928.0
       },
       "schema": {
         "geometry_type": "Polygon",
@@ -465,10 +471,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -5765738.5,
+        "ymin": 17407616.0,
+        "xmax": -2539447.25,
+        "ymax": 20444590.0
       },
       "schema": {
         "geometry_type": "LineString",
@@ -532,10 +538,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -4913808.0,
+        "ymin": 18661846.0,
+        "xmax": -4377407.5,
+        "ymax": 19269242.0
       },
       "schema": {
         "geometry_type": "Point",
@@ -599,10 +605,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -2839200.5,
+        "ymin": 17190688.0,
+        "xmax": -2184476.25,
+        "ymax": 18129392.0
       },
       "schema": {
         "geometry_type": "Polygon",
@@ -649,10 +655,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -6128598.0,
+        "ymin": 16855438.0,
+        "xmax": -5126790.0,
+        "ymax": 18306878.0
       },
       "schema": {
         "geometry_type": "Polygon",
@@ -699,10 +705,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -4913807.963791886,
+        "ymin": 18661846.979802974,
+        "xmax": -4377407.5418531615,
+        "ymax": 19269241.57523359
       },
       "schema": {
         "geometry_type": "Point",
@@ -766,10 +772,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -4913807.963791886,
+        "ymin": 18661846.97980297,
+        "xmax": -4377407.541853162,
+        "ymax": 19269241.57523359
       },
       "schema": {
         "geometry_type": "Point",
@@ -833,10 +839,10 @@
         "units": "meters"
       },
       "extent": {
-        "xmin": null,
-        "ymin": null,
-        "xmax": null,
-        "ymax": null
+        "xmin": -6459903.29761527,
+        "ymin": 16666121.880530953,
+        "xmax": -1671740.7076622406,
+        "ymax": 20988878.222037148
       },
       "schema": {
         "geometry_type": "Polygon",
