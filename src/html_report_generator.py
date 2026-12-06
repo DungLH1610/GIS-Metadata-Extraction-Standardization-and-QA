@@ -63,6 +63,54 @@ class HtmlReportGenerator:
 
     @classmethod
     def generate_html(cls, report_data: dict) -> str:
+        """Tạo chuỗi HTML hoàn chỉnh từ dict báo cáo batch (chống lỗi thiếu khóa)."""
+        if not isinstance(report_data, dict):
+            raise ValueError("Dữ liệu báo cáo đầu vào phải là kiểu dict hợp lệ.")
+
+        summary = report_data.get("batch_summary")
+        if not isinstance(summary, dict):
+            summary = {}
+
+        datasets = report_data.get("datasets")
+        if not isinstance(datasets, list):
+            datasets = []
+
+        unsupported = summary.get("unsupported_files")
+        if not isinstance(unsupported, list):
+            unsupported = []
+
+        rows_html = []
+        for idx, rec in enumerate(datasets, start=1):
+            if not isinstance(rec, dict):
+                continue
+            ident = rec.get("identification") or {}
+            srs = rec.get("spatial_reference") or {}
+            quality = rec.get("quality") or {}
+            checks = quality.get("checks") if isinstance(quality.get("checks"), list) else []
+            status_label, badge_cls = cls._determine_status(rec)
+
+            layer_str = ident.get("layer_name") or "(Raster)"
+            crs_str = srs.get("epsg_code") or srs.get("crs_name") or "Thiếu CRS"
+
+            rows_html.append(
+                f"""
+                <tr>
+                    <td>{idx}</td>
+                    <td>
+                        <strong>{cls._escape(ident.get('dataset_name'))}</strong><br>
+                        <span class="muted">Layer: {cls._escape(layer_str)}</span><br>
+                        <span class="path">{cls._escape(ident.get('file_path'))}</span>
+                    </td>
+                    <td>{cls._escape(ident.get('file_format'))}<br><span class="muted">{cls._escape(ident.get('provenance_type'))}</span></td>
+                    <td>{cls._escape(crs_str)}<br><span class="muted">Đơn vị: {cls._escape(srs.get('units'))}</span></td>
+                    <td>{cls._render_stats_summary(rec)}</td>
+                    <td><span class="badge {badge_cls}">{status_label}</span></td>
+                    <td>{cls._render_checks(checks)}</td>
+                </tr>
+                """
+            )
+    @classmethod
+    def generate_html(cls, report_data: dict) -> str:
         """Tạo chuỗi HTML hoàn chỉnh từ dict báo cáo batch."""
         summary = report_data.get("batch_summary", {})
         datasets = report_data.get("datasets", [])
@@ -196,7 +244,35 @@ class HtmlReportGenerator:
         with open(html_output_path, "w", encoding="utf-8") as f:
             f.write(html_content)
         return html_output_path
+    @classmethod
+    def generate_from_json_file(cls, json_path: str, html_output_path: str) -> str:
+        """Đọc tệp JSON tổng hợp và xuất ra tệp báo cáo HTML tĩnh an toàn."""
+        if not json_path or not os.path.isfile(json_path):
+            raise FileNotFoundError(f"Không tìm thấy tệp JSON đầu vào: {json_path}")
 
+        try:
+            with open(json_path, "r", encoding="utf-8") as f:
+                report_data = json.load(f)
+        except json.JSONDecodeError as e:
+            raise ValueError(f"Tệp JSON đầu vào bị hỏng cú pháp ({json_path}): {e}") from e
+
+        return cls.save_html(report_data, html_output_path)
+
+    @classmethod
+    def save_html(cls, report_data: dict, html_output_path: str) -> str:
+        """Ghi nội dung báo cáo HTML ra tệp đĩa an toàn."""
+        if not html_output_path or not isinstance(html_output_path, str) or os.path.isdir(html_output_path):
+            raise IsADirectoryError(
+                f"Đường dẫn báo cáo HTML phải là tên tệp .html, không phải thư mục: {html_output_path}"
+            )
+
+        html_content = cls.generate_html(report_data)
+        parent_dir = os.path.dirname(html_output_path)
+        if parent_dir:
+            os.makedirs(parent_dir, exist_ok=True)
+        with open(html_output_path, "w", encoding="utf-8") as f:
+            f.write(html_content)
+        return html_output_path
 
 if __name__ == "__main__":
     sample_json = "tests/output/batch_metadata.json"
