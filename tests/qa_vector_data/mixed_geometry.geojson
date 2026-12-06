@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.1,
+          21.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              107.0,
+              21.0
+            ],
+            [
+              107.2,
+              21.0
+            ],
+            [
+              107.2,
+              21.2
+            ],
+            [
+              107.0,
+              21.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
