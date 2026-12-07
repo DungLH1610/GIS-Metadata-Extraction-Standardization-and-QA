@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "batch_summary": {
     "input_directory": "data/03_error_cases",
-    "generated_at": "2026-12-08T00:37:21",
+    "generated_at": "2026-12-08T00:53:53",
     "total_files_scanned": 20,
     "total_records": 25,
     "vector_records": 9,
@@ -1422,7 +1422,7 @@
         "missing_georeference": false,
         "checks": [
           {
-            "rule_id": "V07",
+            "rule_id": "RV06",
             "status": "ERROR",
             "message": "Thiếu tệp phụ bắt buộc của Shapefile: .dbf"
           }

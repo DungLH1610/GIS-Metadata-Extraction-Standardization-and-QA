@@ -77,7 +77,7 @@ class VectorMetadataExtractor:
         }
 
     def _check_shapefile_sidecars(self) -> Optional[str]:
-        """Kiểm tra các tệp phụ bắt buộc (.shx, .dbf) của Shapefile (luật V07)."""
+        """Kiểm tra các tệp phụ bắt buộc (.shx, .dbf) của Shapefile (luật RV06)."""
         base_path = os.path.splitext(self.file_path)[0]
         missing = [
             ext for ext in (".shx", ".dbf") if not os.path.isfile(base_path + ext)
@@ -107,11 +107,11 @@ class VectorMetadataExtractor:
                 )
             ]
 
-        # 3. Kiểm tra tệp phụ bắt buộc nếu là Shapefile (luật V07)
+        # 3. Kiểm tra tệp phụ bắt buộc nếu là Shapefile (luật RV06)
         if ext == ".shp":
             sidecar_error = self._check_shapefile_sidecars()
             if sidecar_error:
-                return [self._build_error_record("V07", "ERROR", sidecar_error)]
+                return [self._build_error_record("RV06", "ERROR", sidecar_error)]
 
         # 4. Mở tệp bằng GDAL/OGR trong try-except (luật B01)
         ds = None
