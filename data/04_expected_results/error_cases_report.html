@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Metadata &amp; Chất lượng GIS Mỏ Lộ Thiên</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; padding: 24px; background: #f4f6f9; color: #1f2937; }
+        header { background: #1e3a5f; color: #fff; padding: 20px 24px; border-radius: 10px; margin-bottom: 20px; }
+        header h1 { margin: 0 0 6px 0; font-size: 22px; }
+        header p { margin: 0; font-size: 13px; opacity: 0.9; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .stat-box { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .stat-box .label { font-size: 12px; color: #6b7280; text-transform: uppercase; }
+        .stat-box .value { font-size: 24px; font-weight: 700; margin-top: 4px; color: #111827; }
+        .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; overflow-x: auto; }
+        .card h2 { margin-top: 0; font-size: 17px; color: #1e3a5f; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #f9fafb; font-weight: 600; color: #374151; }
+        .muted { color: #6b7280; font-size: 12px; }
+        .path { color: #4b5563; font-size: 11px; word-break: break-all; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+        .badge-pass { background: #dcfce7; color: #166534; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-error { background: #fee2e2; color: #991b1b; }
+        .check-list { margin: 0; padding-left: 18px; }
+        .check-list li { margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Báo cáo Metadata &amp; Đánh giá Chất lượng Dữ liệu GIS Mỏ Lộ Thiên</h1>
+        <p>Thư mục nguồn: data/03_error_cases | Thời gian xuất: 2026-12-08T00:37:21 | Schema v1.0</p>
+    </header>
+
+    <section class="summary-grid">
+        <div class="stat-box"><div class="label">Tổng tệp GIS quét</div><div class="value">20</div></div>
+        <div class="stat-box"><div class="label">Tổng bản ghi</div><div class="value">25</div></div>
+        <div class="stat-box"><div class="label">Bản ghi Vector</div><div class="value">9</div></div>
+        <div class="stat-box"><div class="label">Bản ghi Raster</div><div class="value">6</div></div>
+        <div class="stat-box"><div class="label">Bản ghi lỗi (ERROR)</div><div class="value" style="color:#991b1b;">10</div></div>
+    </section>
+
+    <section class="card">
+        <h2>Chi tiết Metadata &amp; Kết quả Kiểm tra Chất lượng (QA)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tập dữ liệu / Lớp</th>
+                    <th>Định dạng</th>
+                    <th>Hệ tọa độ (CRS)</th>
+                    <th>Thông số kỹ thuật</th>
+                    <th>Trạng thái</th>
+                    <th>Chi tiết cảnh báo / lỗi QA</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <strong>r_abnormal_res</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/raster_errors/r_abnormal_res.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Kích thước: 20 × 20 | Bands: 1<br>Độ phân giải: [1.0, 50.0] | Min/Max: 100.0 / 300.0</td>
+                    <td><span class="badge badge-warning">WARNING</span></td>
+                    <td><ul class="check-list"><li><strong>[RR02 - WARNING]</strong> Tỷ lệ độ phân giải X/Y bất thường (1.0 vs 50.0).</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>2</td>
+                    <td>
+                        <strong>r_all_nodata_100</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/raster_errors/r_all_nodata_100.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Kích thước: 20 × 20 | Bands: 1<br>Độ phân giải: [10.0, 10.0] | Min/Max: — / —</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[RR03 - ERROR]</strong> Toàn bộ 100% pixel của ảnh là NoData/NaN (ảnh rỗng).</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>3</td>
+                    <td>
+                        <strong>r_clean_dem</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/raster_errors/r_clean_dem.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Kích thước: 20 × 20 | Bands: 1<br>Độ phân giải: [10.0, 10.0] | Min/Max: 100.0 / 300.0</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+                <tr>
+                    <td>4</td>
+                    <td>
+                        <strong>r_constant_flat</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/raster_errors/r_constant_flat.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Kích thước: 20 × 20 | Bands: 1<br>Độ phân giải: [10.0, 10.0] | Min/Max: 120.0 / 120.0</td>
+                    <td><span class="badge badge-warning">WARNING</span></td>
+                    <td><ul class="check-list"><li><strong>[RR04 - WARNING]</strong> Dữ liệu ảnh phẳng bất thường: toàn bộ pixel hợp lệ đều bằng 120.0.</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>5</td>
+                    <td>
+                        <strong>r_high_nodata_95</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/raster_errors/r_high_nodata_95.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Kích thước: 20 × 20 | Bands: 1<br>Độ phân giải: [10.0, 10.0] | Min/Max: 290.4762 / 300.0</td>
+                    <td><span class="badge badge-warning">WARNING</span></td>
+                    <td><ul class="check-list"><li><strong>[RR03 - WARNING]</strong> Tỷ lệ pixel NoData quá cao (95.0% &gt;= 90.0%).</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>6</td>
+                    <td>
+                        <strong>r_missing_crs</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/raster_errors/r_missing_crs.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>Thiếu CRS<br><span class="muted">Đơn vị: —</span></td>
+                    <td>Kích thước: 20 × 20 | Bands: 1<br>Độ phân giải: [10.0, 10.0] | Min/Max: 100.0 / 300.0</td>
+                    <td><span class="badge badge-warning">WARNING</span></td>
+                    <td><ul class="check-list"><li><strong>[R01 - WARNING]</strong> Tệp Raster không khai báo hệ tọa độ (CRS).</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>7</td>
+                    <td>
+                        <strong>r_missing_georef</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/raster_errors/r_missing_georef.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>Thiếu CRS<br><span class="muted">Đơn vị: —</span></td>
+                    <td>Kích thước: 20 × 20 | Bands: 1<br>Độ phân giải: — | Min/Max: 100.0 / 300.0</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[R01 - WARNING]</strong> Tệp Raster không khai báo hệ tọa độ (CRS).</li><li><strong>[RR01 - ERROR]</strong> Tệp Raster thiếu tham chiếu địa lý (GeoTransform mặc định và không có CRS).</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>8</td>
+                    <td>
+                        <strong>r_partial_nodata</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/raster_errors/r_partial_nodata.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Kích thước: 20 × 20 | Bands: 1<br>Độ phân giải: [10.0, 10.0] | Min/Max: 150.1253 / 300.0</td>
+                    <td><span class="badge badge-info">PASS (INFO)</span></td>
+                    <td><ul class="check-list"><li><strong>[RR03 - INFO]</strong> Ảnh có 25.0% pixel NoData/NaN (trong ngưỡng bình thường).</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>9</td>
+                    <td>
+                        <strong>s_corrupt_geojson</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/system_errors/s_corrupt_geojson.geojson</span>
+                    </td>
+                    <td>GeoJSON<br><span class="muted">SYNTHETIC</span></td>
+                    <td>Thiếu CRS<br><span class="muted">Đơn vị: —</span></td>
+                    <td>Hình học: — | Đối tượng: — | Trường: 0</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[B01 - ERROR]</strong> Lỗi khi đọc tệp vector: Failed to read GeoJSON data
+May be caused by: At line 1, character 17: Unterminated object</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>10</td>
+                    <td>
+                        <strong>s_corrupt_raster</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/system_errors/s_corrupt_raster.tif</span>
+                    </td>
+                    <td>GeoTIFF<br><span class="muted">PUBLIC_ORIGINAL</span></td>
+                    <td>Thiếu CRS<br><span class="muted">Đơn vị: —</span></td>
+                    <td>Kích thước: — × — | Bands: —<br>Độ phân giải: — | Min/Max: — / —</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[B01 - ERROR]</strong> Lỗi khi đọc tệp raster: `data/03_error_cases\system_errors\s_corrupt_raster.tif&#x27; not recognized as being in a supported file format.</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>11</td>
+                    <td>
+                        <strong>v_clean_baseline</strong><br>
+                        <span class="muted">Layer: mine_boundary</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_clean_baseline.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 1 | Trường: 1</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+                <tr>
+                    <td>12</td>
+                    <td>
+                        <strong>v_clean_baseline</strong><br>
+                        <span class="muted">Layer: pit_boundary</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_clean_baseline.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 1 | Trường: 0</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+                <tr>
+                    <td>13</td>
+                    <td>
+                        <strong>v_clean_baseline</strong><br>
+                        <span class="muted">Layer: haul_roads</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_clean_baseline.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: LineString | Đối tượng: 1 | Trường: 4</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+                <tr>
+                    <td>14</td>
+                    <td>
+                        <strong>v_clean_baseline</strong><br>
+                        <span class="muted">Layer: blast_holes</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_clean_baseline.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Point | Đối tượng: 3 | Trường: 4</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+                <tr>
+                    <td>15</td>
+                    <td>
+                        <strong>v_clean_baseline</strong><br>
+                        <span class="muted">Layer: stockpiles</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_clean_baseline.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 1 | Trường: 0</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+                <tr>
+                    <td>16</td>
+                    <td>
+                        <strong>v_clean_baseline</strong><br>
+                        <span class="muted">Layer: benches</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_clean_baseline.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 1 | Trường: 0</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+                <tr>
+                    <td>17</td>
+                    <td>
+                        <strong>v_duplicate_id</strong><br>
+                        <span class="muted">Layer: blast_holes</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_duplicate_id.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Point | Đối tượng: 5 | Trường: 1</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[RV05 - ERROR]</strong> Phát hiện 2 bản ghi trùng lặp khóa &#x27;hole_id&#x27;.</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>18</td>
+                    <td>
+                        <strong>v_empty_geom</strong><br>
+                        <span class="muted">Layer: blast_holes</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_empty_geom.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Point | Đối tượng: 4 | Trường: 1</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[RV01 - ERROR]</strong> Phát hiện 2 đối tượng có hình học rỗng.</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>19</td>
+                    <td>
+                        <strong>v_invalid_polygon</strong><br>
+                        <span class="muted">Layer: stockpiles</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_invalid_polygon.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 3 | Trường: 1</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[RV02 - ERROR]</strong> Phát hiện 2 đối tượng có hình học không hợp lệ.</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>20</td>
+                    <td>
+                        <strong>v_missing_crs</strong><br>
+                        <span class="muted">Layer: mine_boundary</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_missing_crs.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>Thiếu CRS<br><span class="muted">Đơn vị: —</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 1 | Trường: 1</td>
+                    <td><span class="badge badge-warning">WARNING</span></td>
+                    <td><ul class="check-list"><li><strong>[R01 - WARNING]</strong> Layer không khai báo hệ tọa độ (CRS).</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>21</td>
+                    <td>
+                        <strong>v_mixed_geom</strong><br>
+                        <span class="muted">Layer: v_mixed_geom</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_mixed_geom.geojson</span>
+                    </td>
+                    <td>GeoJSON<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:4326<br><span class="muted">Đơn vị: degrees</span></td>
+                    <td>Hình học: Unknown (any) | Đối tượng: 3 | Trường: 1</td>
+                    <td><span class="badge badge-warning">WARNING</span></td>
+                    <td><ul class="check-list"><li><strong>[RV03 - WARNING]</strong> Layer chứa nhiều kiểu hình học trộn lẫn: [&#x27;LINESTRING&#x27;, &#x27;POINT&#x27;, &#x27;POLYGON&#x27;].</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>22</td>
+                    <td>
+                        <strong>v_multi_errors</strong><br>
+                        <span class="muted">Layer: benches</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_multi_errors.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>Thiếu CRS<br><span class="muted">Đơn vị: —</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 3 | Trường: 1</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[R01 - WARNING]</strong> Layer không khai báo hệ tọa độ (CRS).</li><li><strong>[RV01 - ERROR]</strong> Phát hiện 1 đối tượng có hình học rỗng.</li><li><strong>[RV02 - ERROR]</strong> Phát hiện 1 đối tượng có hình học không hợp lệ.</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>23</td>
+                    <td>
+                        <strong>v_null_required</strong><br>
+                        <span class="muted">Layer: haul_roads</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_null_required.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:32648<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: LineString | Đối tượng: 4 | Trường: 2</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[RV04 - ERROR]</strong> Phát hiện 3 giá trị NULL ở các trường bắt buộc [&#x27;road_id&#x27;, &#x27;status&#x27;].</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>24</td>
+                    <td>
+                        <strong>v_shp_missing_dbf</strong><br>
+                        <span class="muted">Layer: (Raster)</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_shp_missing_dbf.shp</span>
+                    </td>
+                    <td>Shapefile<br><span class="muted">SYNTHETIC</span></td>
+                    <td>Thiếu CRS<br><span class="muted">Đơn vị: —</span></td>
+                    <td>Hình học: — | Đối tượng: — | Trường: 0</td>
+                    <td><span class="badge badge-error">ERROR</span></td>
+                    <td><ul class="check-list"><li><strong>[V07 - ERROR]</strong> Thiếu tệp phụ bắt buộc của Shapefile: .dbf</li></ul></td>
+                </tr>
+                
+                <tr>
+                    <td>25</td>
+                    <td>
+                        <strong>v_shp_missing_prj</strong><br>
+                        <span class="muted">Layer: v_shp_missing_prj</span><br>
+                        <span class="path">data/03_error_cases/vector_errors/v_shp_missing_prj.shp</span>
+                    </td>
+                    <td>Shapefile<br><span class="muted">SYNTHETIC</span></td>
+                    <td>Thiếu CRS<br><span class="muted">Đơn vị: —</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 1 | Trường: 1</td>
+                    <td><span class="badge badge-warning">WARNING</span></td>
+                    <td><ul class="check-list"><li><strong>[RV06 - WARNING]</strong> Thiếu tệp .prj của Shapefile (có thể dẫn đến mất CRS).</li><li><strong>[R01 - WARNING]</strong> Layer không khai báo hệ tọa độ (CRS).</li></ul></td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </section>
+    
+            <section class="card">
+                <h2>Tệp không thuộc định dạng GIS hỗ trợ (1)</h2>
+                <ul class="check-list"><li>data/03_error_cases/system_errors/s_unsupported_doc.txt</li></ul>
+            </section>
+            
+</body>
+</html>

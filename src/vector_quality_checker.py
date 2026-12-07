@@ -10,6 +10,10 @@ class VectorQualityChecker:
     """Kiểm tra chất lượng dữ liệu Vector theo bộ luật R01 và RV01–RV06."""
 
     SUPPORTED_EXTENSIONS = {".gpkg", ".shp", ".geojson"}
+    DEFAULT_LAYER_RULES = {
+    "haul_roads": {"required_fields": ["road_id", "status"], "id_field": "road_id"},
+    "blast_holes": {"required_fields": ["hole_id"], "id_field": "hole_id"},
+}
 
     def __init__(
         self,
@@ -111,7 +115,15 @@ class VectorQualityChecker:
         duplicate_id_count = 0
         seen_ids = set()
         observed_geom_types = set()
+        layer_key = (layer.GetName() or "").strip().lower()
+        default_cfg = self.DEFAULT_LAYER_RULES.get(layer_key, {})
 
+        req_fields = (
+            self.required_fields
+            if self.required_fields
+            else default_cfg.get("required_fields", [])
+        )
+        id_col = self.id_field if self.id_field else default_cfg.get("id_field")
         layer.ResetReading()
         for feat in layer:
             if feat is None:
@@ -132,7 +144,7 @@ class VectorQualityChecker:
                 invalid_geom_count += 1
 
             # 3. RV04 - Giá trị NULL hoặc chuỗi trắng ở trường bắt buộc
-            for req_field in self.required_fields:
+            for req_field in req_fields:
                 if req_field in existing_fields:
                     try:
                         if feat.IsFieldNull(req_field):
@@ -145,10 +157,10 @@ class VectorQualityChecker:
                         null_attr_count += 1
 
             # 4. RV05 - Trùng lặp khóa ID nghiệp vụ
-            if self.id_field and self.id_field in existing_fields:
+            if id_col and id_col in existing_fields:
                 try:
-                    if not feat.IsFieldNull(self.id_field):
-                        val = feat.GetField(self.id_field)
+                    if not feat.IsFieldNull(id_col):
+                        val = feat.GetField(id_col)
                         if val in seen_ids:
                             duplicate_id_count += 1
                         else:
@@ -199,7 +211,7 @@ class VectorQualityChecker:
                 {
                     "rule_id": "RV04",
                     "status": "ERROR",
-                    "message": f"Phát hiện {null_attr_count} giá trị NULL ở các trường bắt buộc {self.required_fields}.",
+                    "message": f"Phát hiện {null_attr_count} giá trị NULL ở các trường bắt buộc {req_fields}.",
                 }
             )
 
@@ -208,7 +220,7 @@ class VectorQualityChecker:
                 {
                     "rule_id": "RV05",
                     "status": "ERROR",
-                    "message": f"Phát hiện {duplicate_id_count} bản ghi trùng lặp khóa '{self.id_field}'.",
+                    "message": f"Phát hiện {duplicate_id_count} bản ghi trùng lặp khóa '{id_col}'.",
                 }
             )
 

@@ -1,0 +1,22 @@
+case_id,relative_path,data_type,expected_status,expected_rules,expected_error_count,notes
+EC01,vector_errors/v_clean_baseline.gpkg,vector,PASS,,0,Doi chung sach tu test_1.gpkg
+EC02,vector_errors/v_missing_crs.gpkg,vector,WARNING,R01,0,Thieu khai bao CRS
+EC03,vector_errors/v_empty_geom.gpkg,vector,ERROR,RV01,2,2 doi tuong hinh hoc rong
+EC04,vector_errors/v_invalid_polygon.gpkg,vector,ERROR,RV02,2,2 da giac tu cat khong hop le
+EC05,vector_errors/v_mixed_geom.geojson,vector,WARNING,RV03,0,Tron lan Point LineString Polygon
+EC06,vector_errors/v_null_required.gpkg,vector,ERROR,RV04,3,3 gia tri NULL o truong bat buoc
+EC07,vector_errors/v_duplicate_id.gpkg,vector,ERROR,RV05,2,2 ban ghi trung khoa hole_id
+EC08,vector_errors/v_shp_missing_prj.shp,vector,WARNING,RV06|R01,0,Shapefile thieu tep .prj
+EC09,vector_errors/v_shp_missing_dbf.shp,vector,ERROR,RV06,0,Shapefile thieu tep bat buoc .dbf
+EC10,vector_errors/v_multi_errors.gpkg,vector,ERROR,R01|RV01|RV02,2,Loi to hop: thieu CRS + rong + tu cat
+EC11,raster_errors/r_clean_dem.tif,raster,PASS,,0,Doi chung GeoTIFF sach 0% NoData
+EC12,raster_errors/r_partial_nodata.tif,raster,PASS,RR03,0,25% NoData vung vien chi ghi INFO
+EC13,raster_errors/r_missing_crs.tif,raster,WARNING,R01,0,Raster thieu CRS
+EC14,raster_errors/r_missing_georef.tif,raster,ERROR,R01|RR01,0,Raster thieu ca CRS va GeoTransform
+EC15,raster_errors/r_abnormal_res.tif,raster,WARNING,RR02,0,Ty le do phan giai X/Y lech 50 lan
+EC16,raster_errors/r_high_nodata_95.tif,raster,WARNING,RR03,0,95% pixel la NoData (>= 90%)
+EC17,raster_errors/r_all_nodata_100.tif,raster,ERROR,RR03,0,100% pixel la NoData (anh rong)
+EC18,raster_errors/r_constant_flat.tif,raster,WARNING,RR04,0,Anh phang min == max == 120.0
+EC19,system_errors/s_corrupt_raster.tif,raster,ERROR,B01,0,Tep .tif hong cau truc
+EC20,system_errors/s_corrupt_geojson.geojson,vector,ERROR,B01,0,Tep .geojson hong cu phap JSON
+EC21,system_errors/s_unsupported_doc.txt,unknown,UNSUPPORTED,B02,0,Tep khong phai dinh dang GIS
