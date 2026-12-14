@@ -1,0 +1,10 @@
+dataset_file,layer_name,format,crs_epsg,provenance_type,source_note
+raster/dem_ha_tu.tif,dem_ha_tu,GeoTIFF,EPSG:32648,PUBLIC_ORIGINAL,DEM thuc te khu vuc mo Ha Tu (Quang Ninh) thu thap cong khai
+vector/openpit_realistic_layers.gpkg,mine_boundary,GeoPackage,EPSG:32648,SYNTHETIC,So hoa mo phong ranh gioi mo tren nen DEM Ha Tu
+vector/openpit_realistic_layers.gpkg,pit_boundary,GeoPackage,EPSG:32648,SYNTHETIC,So hoa mo phong ranh gioi moong khai thac
+vector/openpit_realistic_layers.gpkg,benches,GeoPackage,EPSG:32648,SYNTHETIC,So hoa mo phong cac tang khai thac bam dia hinh DEM
+vector/openpit_realistic_layers.gpkg,waste_dumps,GeoPackage,EPSG:32648,SYNTHETIC,So hoa mo phong bai thai dat da
+vector/openpit_realistic_layers.gpkg,haul_roads,GeoPackage,EPSG:32648,SYNTHETIC,So hoa mo phong mang luoi duong van tai trong mo
+vector/openpit_realistic_layers.gpkg,survey_points,GeoPackage,EPSG:32648,SYNTHETIC,Diem do dac 2.5D (PointZ) lay cao do Z truc tiep tu DEM Ha Tu
+vector/stockpiles.shp,stockpiles,Shapefile,EPSG:32648,SYNTHETIC,So hoa mo phong bai chua quang (dinh dang SHP)
+vector/blast_holes.geojson,blast_holes,GeoJSON,EPSG:32648,SYNTHETIC,So hoa mo phong mang luoi lo khoan no min (dinh dang GeoJSON)
