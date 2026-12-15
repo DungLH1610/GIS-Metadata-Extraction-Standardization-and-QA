@@ -1,0 +1,5 @@
+scenario,files_scanned,total_size_mb,total_records,error_records,unsupported_count,run1_sec,run2_sec,run3_sec,min_time_sec,median_time_sec,max_time_sec,throughput_files_per_sec,peak_ram_mb,crash_isolation_pct
+batch_10,10,0.61,25,1,0,0.3188,0.1164,0.1289,0.1164,0.1289,0.3188,77.58,,100.0
+batch_100,100,5.13,220,4,0,0.8488,0.5953,0.6446,0.5953,0.6446,0.8488,155.13,,100.0
+batch_500,500,25.45,1095,20,0,4.5102,3.3298,3.2626,3.2626,3.3298,4.5102,150.16,,100.0
+real_dem_single,1,13.15,1,0,0,0.2016,0.1719,0.1668,0.1668,0.1719,0.2016,5.82,,100.0
