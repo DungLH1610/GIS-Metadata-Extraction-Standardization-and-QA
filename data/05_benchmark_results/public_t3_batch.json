@@ -1,0 +1,586 @@
+{
+  "schema_version": "1.0",
+  "batch_summary": {
+    "input_directory": "data/ha_tu_gis_pilot_v1/data/03_public",
+    "generated_at": "2026-12-15T15:14:49",
+    "total_files_scanned": 5,
+    "total_records": 9,
+    "vector_records": 7,
+    "raster_records": 2,
+    "error_records": 0,
+    "unsupported_files": []
+  },
+  "datasets": [
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_copernicus_glo30",
+        "layer_name": null,
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/raster/ha_tu_copernicus_glo30.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 172.62,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84",
+        "epsg_code": "EPSG:4326",
+        "wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+        "is_projected": false,
+        "units": "degrees"
+      },
+      "extent": {
+        "xmin": 107.11,
+        "ymin": 20.96,
+        "xmax": 107.18,
+        "ymax": 21.025
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 252,
+        "raster_height": 234,
+        "band_count": 1,
+        "pixel_resolution": [
+          0.0003,
+          0.0003
+        ],
+        "nodata_value": -9999.0,
+        "min_value": -107.636,
+        "max_value": 446.1493
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_worldcover_2021",
+        "layer_name": null,
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/raster/ha_tu_worldcover_2021.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 75.31,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84",
+        "epsg_code": "EPSG:4326",
+        "wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+        "is_projected": false,
+        "units": "degrees"
+      },
+      "extent": {
+        "xmin": 107.11,
+        "ymin": 20.96,
+        "xmax": 107.18,
+        "ymax": 21.025
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 840,
+        "raster_height": 780,
+        "band_count": 1,
+        "pixel_resolution": [
+          0.0001,
+          0.0001
+        ],
+        "nodata_value": 0.0,
+        "min_value": 10.0,
+        "max_value": 95.0
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_environment_points",
+        "layer_name": "environment_points",
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/vector/ha_tu_environment_points.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 96.0,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "VN-2000 / TM-3 107-45",
+        "epsg_code": "EPSG:5899",
+        "wkt": "PROJCS[\"VN-2000 / TM-3 107-45\",GEOGCS[\"VN-2000\",DATUM[\"Vietnam_2000\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6756\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4756\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",107.75],PARAMETER[\"scale_factor\",0.9999],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"5899\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 410863.0,
+        "ymin": 2320192.0,
+        "xmax": 436838.0,
+        "ymax": 2320677.0
+      },
+      "schema": {
+        "geometry_type": "Point",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "marker",
+            "type": "String"
+          },
+          {
+            "name": "source_x",
+            "type": "Integer"
+          },
+          {
+            "name": "source_y",
+            "type": "Integer"
+          },
+          {
+            "name": "pdf_page",
+            "type": "Integer"
+          },
+          {
+            "name": "status",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 4,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_osm_roads_water",
+        "layer_name": "roads",
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/vector/ha_tu_osm_roads_water.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 340.0,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84",
+        "epsg_code": "EPSG:4326",
+        "wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+        "is_projected": false,
+        "units": "degrees"
+      },
+      "extent": {
+        "xmin": 107.11,
+        "ymin": 20.96,
+        "xmax": 107.18,
+        "ymax": 21.025
+      },
+      "schema": {
+        "geometry_type": "MultiLineString",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "osm_id",
+            "type": "String"
+          },
+          {
+            "name": "tag_value",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 612,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_osm_roads_water",
+        "layer_name": "waterways",
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/vector/ha_tu_osm_roads_water.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 340.0,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84",
+        "epsg_code": "EPSG:4326",
+        "wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+        "is_projected": false,
+        "units": "degrees"
+      },
+      "extent": {
+        "xmin": 107.11,
+        "ymin": 20.96,
+        "xmax": 107.1699553,
+        "ymax": 21.0246339
+      },
+      "schema": {
+        "geometry_type": "MultiLineString",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "osm_id",
+            "type": "String"
+          },
+          {
+            "name": "tag_value",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 20,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_planning_history",
+        "layer_name": "planning_2023",
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/vector/ha_tu_planning_history.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 156.0,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "VN-2000 / UTM zone 48N",
+        "epsg_code": "EPSG:3405",
+        "wkt": "PROJCS[\"VN-2000 / UTM zone 48N\",GEOGCS[\"VN-2000\",DATUM[\"Vietnam_2000\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6756\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4756\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3405\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722077.0,
+        "ymin": 2322868.0,
+        "xmax": 725004.0,
+        "ymax": 2324848.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "String"
+          },
+          {
+            "name": "year",
+            "type": "Integer"
+          },
+          {
+            "name": "reported_km2",
+            "type": "Real"
+          },
+          {
+            "name": "status",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_planning_history",
+        "layer_name": "vertices_2023",
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/vector/ha_tu_planning_history.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 156.0,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "VN-2000 / UTM zone 48N",
+        "epsg_code": "EPSG:3405",
+        "wkt": "PROJCS[\"VN-2000 / UTM zone 48N\",GEOGCS[\"VN-2000\",DATUM[\"Vietnam_2000\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6756\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4756\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3405\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722077.0,
+        "ymin": 2322868.0,
+        "xmax": 725004.0,
+        "ymax": 2324848.0
+      },
+      "schema": {
+        "geometry_type": "Point",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "String"
+          },
+          {
+            "name": "marker",
+            "type": "String"
+          },
+          {
+            "name": "source_order",
+            "type": "Integer"
+          },
+          {
+            "name": "source_x",
+            "type": "Integer"
+          },
+          {
+            "name": "source_y",
+            "type": "Integer"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 7,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_planning_history",
+        "layer_name": "planning_2024",
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/vector/ha_tu_planning_history.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 156.0,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "VN-2000 / UTM zone 48N",
+        "epsg_code": "EPSG:3405",
+        "wkt": "PROJCS[\"VN-2000 / UTM zone 48N\",GEOGCS[\"VN-2000\",DATUM[\"Vietnam_2000\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6756\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4756\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3405\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722077.0,
+        "ymin": 2322868.0,
+        "xmax": 725239.0,
+        "ymax": 2324975.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "String"
+          },
+          {
+            "name": "year",
+            "type": "Integer"
+          },
+          {
+            "name": "reported_km2",
+            "type": "Real"
+          },
+          {
+            "name": "status",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "ha_tu_planning_history",
+        "layer_name": "vertices_2024",
+        "file_path": "data/ha_tu_gis_pilot_v1/data/03_public/vector/ha_tu_planning_history.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 156.0,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "VN-2000 / UTM zone 48N",
+        "epsg_code": "EPSG:3405",
+        "wkt": "PROJCS[\"VN-2000 / UTM zone 48N\",GEOGCS[\"VN-2000\",DATUM[\"Vietnam_2000\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6756\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4756\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3405\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722077.0,
+        "ymin": 2322868.0,
+        "xmax": 725239.0,
+        "ymax": 2324975.0
+      },
+      "schema": {
+        "geometry_type": "Point",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "String"
+          },
+          {
+            "name": "marker",
+            "type": "String"
+          },
+          {
+            "name": "source_order",
+            "type": "Integer"
+          },
+          {
+            "name": "source_x",
+            "type": "Integer"
+          },
+          {
+            "name": "source_y",
+            "type": "Integer"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 9,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    }
+  ]
+}
