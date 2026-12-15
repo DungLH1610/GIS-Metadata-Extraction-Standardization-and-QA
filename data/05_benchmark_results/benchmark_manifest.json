@@ -1,0 +1,44 @@
+[
+  {
+    "batch_name": "batch_10",
+    "directory": "benchmark_workspace/batch_10",
+    "total_gis_datasets": 10,
+    "valid_datasets": 9,
+    "error_datasets": 1,
+    "valid_format_breakdown": {
+      "gpkg": 3,
+      "shp": 2,
+      "geojson": 2,
+      "tif": 2
+    },
+    "total_size_mb": 0.61
+  },
+  {
+    "batch_name": "batch_100",
+    "directory": "benchmark_workspace/batch_100",
+    "total_gis_datasets": 100,
+    "valid_datasets": 95,
+    "error_datasets": 5,
+    "valid_format_breakdown": {
+      "gpkg": 24,
+      "shp": 24,
+      "geojson": 24,
+      "tif": 23
+    },
+    "total_size_mb": 5.13
+  },
+  {
+    "batch_name": "batch_500",
+    "directory": "benchmark_workspace/batch_500",
+    "total_gis_datasets": 500,
+    "valid_datasets": 475,
+    "error_datasets": 25,
+    "valid_format_breakdown": {
+      "gpkg": 119,
+      "shp": 119,
+      "geojson": 119,
+      "tif": 118
+    },
+    "total_size_mb": 25.45
+  }
+]
