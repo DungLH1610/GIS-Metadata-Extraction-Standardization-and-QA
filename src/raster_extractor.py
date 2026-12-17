@@ -58,6 +58,7 @@ class RasterMetadataExtractor:
                 "raster_width": None,
                 "raster_height": None,
                 "band_count": None,
+                "data_type": None,
                 "pixel_resolution": None,
                 "nodata_value": None,
                 "min_value": None,
@@ -169,6 +170,7 @@ class RasterMetadataExtractor:
 
             # 6. Thống kê Band 1 - bắt lỗi an toàn nếu ảnh toàn NoData / NaN
             band = ds.GetRasterBand(1)
+            data_type = gdal.GetDataTypeName(band.DataType) if band is not None else None
             nodata_value = band.GetNoDataValue()
             min_value = max_value = None
             try:
@@ -213,6 +215,7 @@ class RasterMetadataExtractor:
                     "raster_width": width,
                     "raster_height": height,
                     "band_count": band_count,
+                    "data_type": data_type,
                     "pixel_resolution": pixel_resolution,
                     "nodata_value": nodata_value,
                     "min_value": min_value,

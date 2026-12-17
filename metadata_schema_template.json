@@ -32,6 +32,7 @@
     "raster_width": null,
     "raster_height": null,
     "band_count": null,
+    "data_type": null,
     "pixel_resolution": null,
     "nodata_value": null,
     "min_value": null,
