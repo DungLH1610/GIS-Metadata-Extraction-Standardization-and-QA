@@ -46,6 +46,7 @@ def evaluate() -> None:
     tp = fp = tn = fn = 0
     exact_case_matches = 0
     total_cases = 0
+    missing_cases = 0
 
     with open(EXPECTED_CSV, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -76,9 +77,10 @@ def evaluate() -> None:
             else:
                 actual_status = "MISSING"
                 actual_rules = set()
+                missing_cases += 1
 
             # Tính TP / FP / TN / FN theo luật QA
-            if not expected_rules and not actual_rules:
+            if actual_status != "MISSING" and not expected_rules and not actual_rules:
                 tn += 1
             else:
                 tp += len(expected_rules & actual_rules)
@@ -103,9 +105,11 @@ def evaluate() -> None:
 
     precision = (tp / (tp + fp) * 100.0) if (tp + fp) > 0 else 100.0
     recall = (tp / (tp + fn) * 100.0) if (tp + fn) > 0 else 100.0
+    covered_cases = total_cases - missing_cases
+    coverage = (covered_cases / total_cases * 100.0) if total_cases else 0.0
 
     # In bảng tóm tắt ra màn hình Terminal
-    print("=== KẾT QUẢ ĐỐI CHIẾU TỰ ĐỘNG 21 CA KIỂM THỬ LỖI (TUẦN 8) ===")
+    print(f"=== KẾT QUẢ ĐỐI CHIẾU TỰ ĐỘNG {total_cases} CA KIỂM THỬ LỖI (TUẦN 8) ===")
     for r in rows_report:
         print(
             f"[{r['match']:4}] {r['case_id']} | {r['rel_path']:40} | "
@@ -115,6 +119,7 @@ def evaluate() -> None:
 
     print("\n--- CHỈ SỐ ĐỊNH LƯỢNG ---")
     print(f"Tổng số ca khớp hoàn toàn : {exact_case_matches}/{total_cases}")
+    print(f"Số ca có kết quả         : {covered_cases}/{total_cases} ({coverage:.2f}%) | MISSING = {missing_cases}")
     print(f"TP = {tp} | FP = {fp} | TN = {tn} | FN = {fn}")
     print(f"Precision (Độ chính xác)  : {precision:.2f}% (Mục tiêu >= 90%)")
     print(f"Recall (Độ nhạy)          : {recall:.2f}% (Mục tiêu >= 90%)")
@@ -127,7 +132,8 @@ def evaluate() -> None:
         f"- **Chỉ số phát hiện lỗi (Micro-average):** TP = {tp}, FP = {fp}, TN = {tn}, FN = {fn}",
         f"- **Độ chính xác (Precision):** **{precision:.2f}%** (Ngưỡng mục tiêu: $\\ge 90\\%$)",
         f"- **Độ nhạy (Recall):** **{recall:.2f}%** (Ngưỡng mục tiêu: $\\ge 90\\%$)",
-        "- **Cô lập lỗi (Crash Isolation):** **100%** (xử lý trọn 21/21 tệp không sập tiến trình)\n",
+        f"- **Số ca có kết quả:** {covered_cases}/{total_cases} ({coverage:.2f}%); MISSING = {missing_cases}",
+        "- **Cô lập lỗi (Crash Isolation):** chưa đo; JSON đã lưu chỉ chứng minh độ phủ kết quả, không chứng minh tiến trình chạy không bị sập.\n",
         "| Mã ca | Tệp kiểm thử | Trạng thái kỳ vọng | Trạng thái thực tế | Luật kỳ vọng | Luật thực tế | Kết quả |",
         "| :---: | --- | :---: | :---: | :---: | :---: | :---: |",
     ]

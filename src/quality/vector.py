@@ -1,5 +1,6 @@
 import json
 import os
+from copy import deepcopy
 from typing import Optional
 from osgeo import ogr
 
@@ -124,6 +125,16 @@ class VectorQualityChecker:
             else default_cfg.get("required_fields", [])
         )
         id_col = self.id_field if self.id_field else default_cfg.get("id_field")
+        # Thiếu cột là lỗi cấu trúc RV04; không cộng vào số ô NULL/trùng ID.
+        required_columns = set(req_fields)
+        if id_col:
+            required_columns.add(id_col)
+        missing_fields = sorted(required_columns - existing_fields)
+        if missing_fields:
+            checks.append({
+                "rule_id": "RV04", "status": "ERROR",
+                "message": f"Thiếu cột bắt buộc trong schema: {', '.join(missing_fields)}.",
+            })
         layer.ResetReading()
         for feat in layer:
             if feat is None:
@@ -320,9 +331,16 @@ class VectorQualityChecker:
             for item in qa_results
             if item.get("layer_name") is not None
         }
+        file_quality = next(
+            (item["quality"] for item in qa_results if item.get("layer_name") is None),
+            None,
+        )
         for rec in records:
             layer_name = rec.get("identification", {}).get("layer_name")
-            if layer_name in qa_by_layer:
+            if file_quality is not None:
+                # Lỗi mở lại tệp phải tới mọi layer, không dùng chung dict mutable.
+                rec["quality"] = deepcopy(file_quality)
+            elif layer_name in qa_by_layer:
                 rec["quality"] = qa_by_layer[layer_name]
         return records
 

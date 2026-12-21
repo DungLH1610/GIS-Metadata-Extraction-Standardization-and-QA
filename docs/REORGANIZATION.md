@@ -42,7 +42,7 @@ python -B -X utf8 -m unittest discover -s tests -v
 - Giữ nguyên thuật toán trong 5 implementation được chuyển, API class, schema `1.0`, luật QA và ý nghĩa exit code. Điều chỉnh import và bootstrap CLI để hỗ trợ chạy dạng package.
 - **45/45 unit test PASS, 0 skip** trên Python 3.12.16 / GDAL 3.13.3 / NumPy 2.5.4 (QGIS runtime). 4 test mới kiểm tra import cũ/mới, JSON/HTML tương đương của hai CLI, exit code lỗi và benchmark worker ở đường dẫn mới.
 - Sau tổ chức lại, pipeline và evaluator ở vị trí mới chạy lại bộ 21 ca: **21/21 khớp**, TP=23, FP=0, TN=2, FN=0; đầu ra lưu tạm. Đã đối chiếu thân hàm/implementation với `a7735d7`, kiểm tra 135 liên kết nội bộ và chỉ mục đủ 36 file Python.
-- [7 lỗi đã review](CODE_REVIEW.md) vẫn còn mở; việc đổi cấu trúc không xử lý chúng. Chưa có environment lockfile và chưa có dữ liệu nguồn Tầng 3.
+- [7 lỗi đã review](CODE_REVIEW.md) được sửa ở đợt H005 sau commit tổ chức cấu trúc ban đầu. Chưa có environment lockfile và chưa có dữ liệu nguồn Tầng 3.
 - Không tái sinh fixture hoặc chạy lại benchmark/crosscheck đầy đủ. Dữ liệu và bằng chứng thực nghiệm cũ giữ nguyên.
 
 ## Review bằng Git

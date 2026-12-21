@@ -2,6 +2,7 @@ import json
 import os
 import numpy as np
 from osgeo import gdal
+from src.spatial import pixel_size
 
 gdal.UseExceptions()
 
@@ -97,22 +98,19 @@ class RasterQualityChecker:
                 )
 
             # RR01 - Thiếu tham chiếu địa lý (Missing Georeference)
-            gt = ds.GetGeoTransform()
-            missing_georeference = (gt == (0.0, 1.0, 0.0, 0.0, 0.0, 1.0)) and (
-                srs is None
-            )
+            gt = ds.GetGeoTransform(can_return_null=True)
+            missing_georeference = gt is None
             if missing_georeference:
                 checks.append(
                     {
                         "rule_id": "RR01",
                         "status": "ERROR",
-                        "message": "Tệp Raster thiếu tham chiếu địa lý (GeoTransform mặc định và không có CRS).",
+                        "message": "Tệp Raster thiếu tham chiếu địa lý affine (GeoTransform).",
                     }
                 )
             else:
                 # RR02 - Độ phân giải pixel bất thường
-                res_x = abs(gt[1])
-                res_y = abs(gt[5])
+                res_x, res_y = pixel_size(gt)
                 if res_x <= 0 or res_y <= 0:
                     checks.append(
                         {
@@ -167,10 +165,11 @@ class RasterQualityChecker:
                     nodata_mask |= np.isnan(arr)
 
                 nodata_count = int(np.count_nonzero(nodata_mask))
-                nodata_ratio = round((nodata_count / total_pixels) * 100.0, 2)
+                raw_ratio = (nodata_count / total_pixels) * 100.0
+                nodata_ratio = round(raw_ratio, 2)
 
-                # RR03 - Tỷ lệ NoData/NaN
-                if nodata_ratio >= 100.0:
+                # Chỉ làm tròn đầu ra; phân loại theo số pixel và tỷ lệ thực.
+                if nodata_count == total_pixels:
                     checks.append(
                         {
                             "rule_id": "RR03",
@@ -178,20 +177,20 @@ class RasterQualityChecker:
                             "message": "Toàn bộ 100% pixel của ảnh là NoData/NaN (ảnh rỗng).",
                         }
                     )
-                elif nodata_ratio >= self.nodata_warning_threshold:
+                elif raw_ratio >= self.nodata_warning_threshold:
                     checks.append(
                         {
                             "rule_id": "RR03",
                             "status": "WARNING",
-                            "message": f"Tỷ lệ pixel NoData quá cao ({nodata_ratio}% >= {self.nodata_warning_threshold}%).",
+                            "message": f"Tỷ lệ pixel NoData quá cao ({raw_ratio:.6g}% >= {self.nodata_warning_threshold}%).",
                         }
                     )
-                elif nodata_ratio > 0.0:
+                elif nodata_count > 0:
                     checks.append(
                         {
                             "rule_id": "RR03",
                             "status": "INFO",
-                            "message": f"Ảnh có {nodata_ratio}% pixel NoData/NaN (trong ngưỡng bình thường).",
+                            "message": f"Ảnh có {raw_ratio:.6g}% pixel NoData/NaN (trong ngưỡng bình thường).",
                         }
                     )
 

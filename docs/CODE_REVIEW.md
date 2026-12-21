@@ -1,8 +1,8 @@
 # Rà soát code ngày 2026-12-21
 
-Mốc: `a7735d7`. Đọc 8 module lõi, 5 file unit test; kiểm tra các luồng sinh/chấm dữ liệu và tái lập báo cáo liên quan. **Các phát hiện dưới đây còn mở; đợt này chưa sửa logic ứng dụng.** P1: ưu tiên cao vì có thể bỏ lỗi QA hoặc xuất metadata vị trí sai; P2: cần xử lý tiếp.
+Mốc: `a7735d7`. Đọc 8 module lõi, 5 file unit test; kiểm tra các luồng sinh/chấm dữ liệu và tái lập báo cáo liên quan. **CR-01–CR-07 đã sửa trên nhánh review; mô tả bên dưới lưu lại hiện tượng ở mốc ban đầu.** P1: ưu tiên cao vì có thể bỏ lỗi QA hoặc xuất metadata vị trí sai; P2: cần xử lý tiếp.
 
-Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng của các đoạn logic giữ nguyên. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite sau tái cấu trúc có 45 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
+Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng bên dưới là vị trí tại thời điểm phát hiện, tra theo symbol khi sửa. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite hiện có 58 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
 
 ## Kết quả xác minh
 
@@ -14,6 +14,8 @@ Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; 
 
 ## CR-01 — P1: lỗi QA cấp tệp bị bỏ khi ghép layer
 
+**Đã sửa 2026-12-21:** Lỗi cấp tệp được sao chép tới mọi layer; batch đếm đúng ERROR.
+
 Vị trí: [quality/vector.py](../src/quality/vector.py), `apply_to_records`, dòng 317–326.
 
 `check()` trả lỗi cấp tệp với `layer_name=None`, nhưng `qa_by_layer` loại mọi kết quả không có layer. Nếu metadata đã đọc được rồi QA lỗi, record giữ quality cũ, có thể không có cảnh báo và được báo PASS.
@@ -23,6 +25,8 @@ Tái hiện: đọc một GPKG hợp lệ, thay kết quả `checker.check()` b�
 Hướng xử lý: truyền lỗi QA cấp tệp vào các record liên quan hoặc chuyển thành lỗi batch rõ ràng; thêm regression test cho lỗi xảy ra sau bước extract.
 
 ## CR-02 — P1: có CRS nhưng thiếu GeoTransform vẫn PASS
+
+**Đã sửa 2026-12-21:** Đọc GeoTransform nullable độc lập CRS; affine thiếu => extent/resolution None. Affine identity khai báo tường minh vẫn hợp lệ. Chưa chuyển GCP/RPC sang affine.
 
 Vị trí: [extractors/raster.py](../src/extractors/raster.py), dòng 148–168; [quality/raster.py](../src/quality/raster.py), dòng 100–113.
 
@@ -34,6 +38,8 @@ Hướng xử lý: kiểm tra sự hiện diện georeference độc lập với
 
 ## CR-03 — P2: extent raster xoay bị tính sai
 
+**Đã sửa 2026-12-21:** Dùng bốn góc affine và độ dài hai vector pixel qua src/spatial.py, kể cả xoay 90 độ.
+
 Vị trí: [extractors/raster.py](../src/extractors/raster.py), dòng 164–169; cùng giả định độ phân giải trong [quality/raster.py](../src/quality/raster.py).
 
 Công thức extent bỏ qua `gt[2]`/`gt[4]` và chỉ xét hai góc. Với affine có xoay/shear, bbox không bao trọn raster; resolution cũng chỉ dùng các thành phần trên đường chéo.
@@ -43,6 +49,8 @@ Tái hiện: raster width=2, height=3, `gt=(100, 2, 1, 200, 0.5, -3)`. Kết qu�
 Hướng xử lý: tính bốn góc bằng đủ sáu hệ số affine, lấy min/max; thống nhất định nghĩa pixel resolution với checker. Thêm test rotated/sheared raster.
 
 ## CR-04 — P2: thiếu hẳn cột bắt buộc nhưng QA báo PASS
+
+**Đã sửa 2026-12-21:** Thiếu cột bắt buộc hoặc ID báo RV04/ERROR trước khi lặp feature; không tăng số ô NULL/trùng ID. Áp dụng cả layer rỗng.
 
 Vị trí: [quality/vector.py](../src/quality/vector.py), `_evaluate_layer`, dòng 147–170.
 
@@ -54,6 +62,8 @@ Hướng xử lý: kiểm tra cột bắt buộc/ID trước khi lặp feature; 
 
 ## CR-05 — P2: làm tròn NoData gây báo ảnh rỗng sai
 
+**Đã sửa 2026-12-21:** Dùng số pixel và tỷ lệ chưa làm tròn để phân loại; trường nodata_ratio vẫn làm tròn 2 chữ số theo API cũ.
+
 Vị trí: [quality/raster.py](../src/quality/raster.py), dòng 170–181.
 
 Tỷ lệ được làm tròn hai chữ số trước khi so ngưỡng. Ảnh vẫn còn pixel hợp lệ có thể bị phân loại 100% NoData/ERROR; gần ngưỡng warning cũng có sai lệch tương tự.
@@ -64,6 +74,8 @@ Hướng xử lý: dùng số đếm chính xác để xác định toàn NoData
 
 ## CR-06 — P2: mã thiếu CRS khác nhau giữa extractor và checker
 
+**Đã sửa 2026-12-21:** Extractor và batch cùng dùng R01.
+
 Vị trí: [extractors/vector.py](../src/extractors/vector.py), dòng 193; [quality/vector.py](../src/quality/vector.py), nhánh R01.
 
 API extractor xuất `V01`, trong khi checker và bộ luật dùng `R01`. Batch thường thay quality nên che sai lệch này; người gọi extractor trực tiếp nhận mã khác.
@@ -73,6 +85,8 @@ Tái hiện: tạo Shapefile Point không gán CRS, đủ `.shp/.shx/.dbf`. Extr
 Hướng xử lý: thống nhất mã R01 và test cả API trực tiếp lẫn pipeline batch.
 
 ## CR-07 — P2: báo cáo crash isolation ghi cứng
+
+**Đã sửa 2026-12-21:** MISSING không tính TN; độ phủ tính từ số ca có kết quả. Crash isolation ghi chưa đo vì evaluator chỉ đọc JSON.
 
 Vị trí: [evaluate_error_cases.py](../scripts/evaluate_error_cases.py), dòng 81–82 và 130.
 
@@ -90,4 +104,4 @@ Hướng xử lý: đếm MISSING riêng, kiểm tra coverage theo từng ca và
 - Raster QA đọc cả band và tạo thêm mask/mảng pixel hợp lệ; chưa đánh giá lại giới hạn RAM ở raster lớn trong đợt này.
 - `provenance.csv` của bộ realistic dùng tên DEM khác file hiện có; chi tiết tại [data/CONTEXT.md](../data/CONTEXT.md).
 
-Ưu tiên sửa CR-01/CR-02 trước, sau đó CR-03–CR-07 kèm regression test; cập nhật trạng thái từng mục và ngày xác minh sau khi sửa, không xóa dấu vết phát hiện chỉ vì suite cũ vẫn PASS.
+Trạng thái xác minh 2026-12-21: CR-01–CR-07 đã sửa; 10 test hồi quy mới trong [test_regressions.py](../tests/test_regressions.py). Chi tiết hành vi thay đổi và kiểm chứng nằm trong [HISTORY.md](../HISTORY.md), mục H005. Các khoảng trống môi trường/dữ liệu/RAM ở trên vẫn còn.

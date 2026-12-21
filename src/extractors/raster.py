@@ -1,6 +1,7 @@
 import json
 import math
 import os
+from src.spatial import pixel_size, raster_bounds
 from typing import Optional
 from osgeo import gdal
 
@@ -145,14 +146,12 @@ class RasterMetadataExtractor:
                 )
 
             # 5. GeoTransform -> Độ phân giải [res_x, res_y] dương & Extent (luật RR01)
-            gt = ds.GetGeoTransform()
-            missing_georeference = (gt == (0.0, 1.0, 0.0, 0.0, 0.0, 1.0)) and (
-                srs is None
-            )
+            gt = ds.GetGeoTransform(can_return_null=True)
+            missing_georeference = gt is None
 
             if missing_georeference:
                 pixel_resolution = None
-                xmin = ymin = xmax = ymax = None
+                extent = dict.fromkeys(("xmin", "ymin", "xmax", "ymax"))
                 checks.append(
                     {
                         "rule_id": "RR01",
@@ -161,12 +160,8 @@ class RasterMetadataExtractor:
                     }
                 )
             else:
-                pixel_resolution = [round(abs(gt[1]), 4), round(abs(gt[5]), 4)]
-                x1, y1 = gt[0], gt[3]
-                x2 = gt[0] + width * gt[1]
-                y2 = gt[3] + height * gt[5]
-                xmin, xmax = round(min(x1, x2), 4), round(max(x1, x2), 4)
-                ymin, ymax = round(min(y1, y2), 4), round(max(y1, y2), 4)
+                pixel_resolution = [round(value, 4) for value in pixel_size(gt)]
+                extent = raster_bounds(gt, width, height)
 
             # 6. Thống kê Band 1 - bắt lỗi an toàn nếu ảnh toàn NoData / NaN
             band = ds.GetRasterBand(1)
@@ -199,12 +194,7 @@ class RasterMetadataExtractor:
                     "is_projected": is_projected,
                     "units": units,
                 },
-                "extent": {
-                    "xmin": xmin,
-                    "ymin": ymin,
-                    "xmax": xmax,
-                    "ymax": ymax,
-                },
+                "extent": extent,
                 "schema": {
                     "geometry_type": None,
                     "has_z": None,

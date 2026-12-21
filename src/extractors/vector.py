@@ -171,7 +171,7 @@ class VectorMetadataExtractor:
             geom_type_name = None
             has_z = None
 
-        # 2. Hệ tọa độ (CRS) - nếu thiếu giữ None, ghi cảnh báo V01
+        # 2. Hệ tọa độ (CRS) - nếu thiếu giữ None, ghi cảnh báo R01
         srs = layer.GetSpatialRef()
         if srs:
             crs_name = srs.GetName()
@@ -190,7 +190,7 @@ class VectorMetadataExtractor:
             is_projected = False
             checks.append(
                 {
-                    "rule_id": "V01",
+                    "rule_id": "R01",
                     "status": "WARNING",
                     "message": "Layer không khai báo hệ tọa độ (CRS).",
                 }

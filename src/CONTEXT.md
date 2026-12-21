@@ -24,7 +24,7 @@
 - Batch: `schema_version`, `batch_summary`, `datasets`. `total_files_scanned` chỉ đếm file có phần mở rộng được hỗ trợ, kể cả file hỏng.
 - `total_records = vector_records + raster_records + error_records`; hai bộ đếm vector/raster loại record có `ERROR`, nhưng giữ record có `WARNING`/`INFO`.
 - Vector thô giữ tên driver/geometry OGR; normalizer đổi `GPKG→GeoPackage`, `GTiff→GeoTIFF`, `metre→meters`, `Line String→LineString`.
-- Raster dùng min/max chính xác band 1, resolution lấy trị tuyệt đối và làm tròn 4 chữ số. QA đọc cả band bằng NumPy; bộ nhớ tăng theo kích thước ảnh.
+- Raster dùng min/max chính xác band 1, resolution lấy độ dài vector pixel affine và làm tròn 4 chữ số. QA đọc cả band bằng NumPy; bộ nhớ tăng theo kích thước ảnh.
 - `nodata_ratio` nằm ở kết quả checker riêng, không được đưa vào record batch bởi `apply_to_record`.
 - Provenance mặc định: vector `SYNTHETIC`, raster `PUBLIC_ORIGINAL`. `--provenance` ghi đè cho toàn lô; CLI chưa đọc `provenance.csv` hay nhận `source_url`.
 
@@ -36,7 +36,7 @@
 | R01 | Thiếu CRS: WARNING |
 | RV01 / RV02 | Geometry rỗng / không hợp lệ: ERROR |
 | RV03 | Trộn geometry hoặc khác kỳ vọng: WARNING |
-| RV04 / RV05 | NULL/chuỗi trắng ở cột bắt buộc / trùng ID: ERROR |
+| RV04 / RV05 | Thiếu cột bắt buộc/ID hoặc ô NULL/chuỗi trắng / trùng ID: ERROR |
 | RV06 | Thiếu `.shx`/`.dbf`: ERROR; thiếu `.prj`: WARNING |
 | RR01 / RR02 | Thiếu georeference: ERROR; resolution bất thường: WARNING |
 | RR03 | NoData: 100% ERROR, từ 90% WARNING, trên 0% INFO |
@@ -48,4 +48,4 @@
 
 ## Điểm cần tra trước khi sửa
 
-[Review](../docs/CODE_REVIEW.md) chứa 7 lỗi còn mở; việc tổ chức package không sửa các lỗi này. Đặc biệt: vector extractor đang dùng `V01` thay vì `R01`, QA lỗi cấp tệp có thể bị bỏ khi ghép layer, và cả hai module raster dùng cùng giả định GeoTransform. Khi đổi schema/rule, đối chiếu extractor, checker, normalizer, HTML, unit test và evaluator tại `scripts/`.
+[Review](../docs/CODE_REVIEW.md) lưu 7 lỗi đã sửa (H005). Thiếu GeoTransform độc lập CRS; chỉ hỗ trợ vị trí affine, chưa suy ra extent từ GCP/RPC. `spatial.py` dùng chung bbox bốn góc và độ dài pixel cho raster. Vector ghép lỗi cấp tệp tới mọi layer. NoData so ngưỡng trước khi làm tròn. Khi đổi schema/rule, đối chiếu extractor, checker, normalizer, HTML, test và evaluator.

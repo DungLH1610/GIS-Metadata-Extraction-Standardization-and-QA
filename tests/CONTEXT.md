@@ -1,6 +1,6 @@
 # Context kiểm thử và môi trường
 
-Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **48 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
+Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **58 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint + 10 test hồi quy). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
 
 ## Chạy test
 
@@ -30,6 +30,8 @@ Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về
 | [test_raster_quality_and_report.py](test_raster_quality_and_report.py) | 13 | 9 raster QA + 4 HTML/CLI; `qa_raster_data/`, `batch_test_data/` |
 | [test_entrypoints.py](test_entrypoints.py) | 7 | Import cũ/mới, hai lệnh CLI, exit code, benchmark worker cũ/mới, tham số CLI và cấu hình evaluator cũ; dữ liệu tạm |
 
+| [test_regressions.py](test_regressions.py) | 10 | CR-01–CR-07, dữ liệu tạm và fault injection |
+
 `expected/` chứa JSON tham khảo, nhưng test hiện chủ yếu assert trực tiếp giá trị; không tự động nạp hết các file expected. `output/` là kết quả đã lưu, không phải kết quả lần chạy mới. Một số test skip khi thiếu fixture; phải đọc tổng kết test.
 
 ## Script hỗ trợ
@@ -40,6 +42,6 @@ Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về
 
 - Chạy CLI/batch trên `data/03_error_cases` để có JSON mới **trước** khi chấm. Evaluator mặc định đọc đường dẫn cố định, có thể chấm snapshot cũ.
 - Nếu không cập nhật baseline: gọi `BatchMetadataProcessor(...).save_to_json(temp_path)`, nạp `scripts/evaluate_error_cases.py` bằng `importlib.util.spec_from_file_location`/`module_from_spec`/`exec_module`, gán `ACTUAL_JSON` và `SUMMARY_MD` trên module sang thư mục tạm rồi gọi `module.evaluate()`.
-- Đợt review đã dùng cách lưu tạm này. Chỉ số crash isolation trong evaluator hiện ghi cứng; xem mục CR-07 trong [review](../docs/CODE_REVIEW.md).
+- Đợt review đã dùng cách lưu tạm này. Evaluator tính độ phủ và MISSING, không kết luận crash isolation chỉ từ JSON; xem mục CR-07 trong [review](../docs/CODE_REVIEW.md).
 - Chưa chạy lại benchmark và crosscheck; nguồn Tầng 3 `data/ha_tu_gis_pilot_v1/` đang thiếu. Không chạy generator để thay thế bằng dữ liệu khác rồi coi là tái lập.
-- Các ca biên trong [review](../docs/CODE_REVIEW.md) vẫn chưa nằm trong 48 test; cần regression test khi sửa lỗi tương ứng.
+- 10 test hồi quy trong [test_regressions.py](test_regressions.py) kiểm tra CR-01–CR-07 bằng dữ liệu tạm, gồm cận ngưỡng NoData, affine xoay và lỗi QA sau extract.

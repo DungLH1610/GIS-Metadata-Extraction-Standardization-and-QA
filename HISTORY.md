@@ -37,3 +37,13 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Khôi phục 12 đường dẫn `tests/<script>.py` bằng adapter vào `scripts/`; loader giữ argv, main guard và namespace để cấu hình biến toàn cục qua API cũ vẫn có tác dụng.
 - Bổ sung kiểm thử tên cờ/default/choices CLI, exit code lỗi tham số, API evaluator ở đường dẫn cũ; kiểm thử benchmark worker qua cả đường dẫn cũ và mới.
 - Kiểm chứng: 48/48 test PASS, 0 skip bằng QGIS Python; kiểm tra chuyển tiếp 12 adapter bằng mock, không chạy generator. Cập nhật README/context/chỉ mục. Bảy lỗi QA vẫn mở, sẽ sửa trong các commit tiếp theo trên `review/reorganize-code`; chưa push.
+
+## H005 — 2026-12-21 — Sửa bảy lỗi QA và đánh giá
+
+- Sau commit tương thích `e0e9967`, thêm 10 test hồi quy bằng dữ liệu tạm: chạy code cũ tái hiện 17 failure/subtest + 1 error; sau sửa 10/10 đạt.
+- CR-01: chuyển lỗi QA cấp tệp tới tất cả layer, sao chép quality độc lập; batch ghi ERROR đúng. CR-04: thiếu cột bắt buộc/ID báo RV04/ERROR kể cả layer rỗng, không tăng bộ đếm ô NULL hoặc trùng ID. CR-06: mã thiếu CRS thống nhất R01.
+- CR-02/03: kiểm tra GeoTransform nullable độc lập CRS; không có affine thì extent/resolution None. Thêm `src/spatial.py` dùng bốn góc và độ dài vector pixel cho ảnh xoay/xiên. Affine identity khai báo rõ vẫn hợp lệ; chưa xử lý GCP/RPC thay affine.
+- CR-05: so ngưỡng NoData trên tỷ lệ thật; chỉ toàn bộ pixel NoData mới RR03/ERROR. Giữ trường nodata_ratio làm tròn 2 chữ số theo API cũ; thông báo dùng tỷ lệ thực.
+- CR-07: evaluator không tính ca MISSING là TN, báo độ phủ thực, bỏ kết luận crash isolation ghi cứng. Giữ hàm evaluate và các biến cấu hình/CLI cũ.
+- Giữ schema, chữ ký hàm/class, tham số và exit code. Các giá trị QA/metadata sai nói trên thay đổi có chủ đích. Cập nhật review/chỉ mục/context; chưa tái sinh fixture/báo cáo đã lưu.
+- Kiểm chứng: 58/58 test PASS, 0 skip; chạy mới bộ lỗi đạt 21/21 khớp, TP=23 FP=0 TN=2 FN=0, coverage 21/21, MISSING=0. Đầu ra trong thư mục tạm. Bộ batch_test_data nay có 5 ERROR thay vì 3 do phát hiện thêm thiếu cột bắt buộc, tổng vẫn 17 record. Patch đầu tiên không khớp một dòng, không áp dụng; đã đọc lại và sửa đúng. Commit local trên nhánh review, chưa push.

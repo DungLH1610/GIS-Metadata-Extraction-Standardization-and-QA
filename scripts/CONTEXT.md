@@ -27,7 +27,7 @@ python -B -X utf8 scripts/crosscheck_raster.py
 
 ## Giới hạn cần nhớ
 
-- `evaluate_error_cases.py` không chạy pipeline, chỉ chấm JSON; crash isolation đang ghi cứng (CR-07 trong [review](../docs/CODE_REVIEW.md)).
+- `evaluate_error_cases.py` không chạy pipeline, chỉ chấm JSON; độ phủ và MISSING tính từ số ca có kết quả, crash isolation ghi chưa đo (CR-07 đã sửa trong [review](../docs/CODE_REVIEW.md)).
 - `run_benchmark.py --worker` dùng chính đường dẫn script hiện tại khi sinh tiến trình con; test entrypoint xác minh worker chạy được sau khi chuyển thư mục, không phải đo benchmark đầy đủ.
 - Nguồn Tầng 3 `data/ha_tu_gis_pilot_v1/` chưa có trong checkout; benchmark/crosscheck đầy đủ chưa được chạy lại.
 - Không chạy generator để lấp dữ liệu thiếu bằng dữ liệu khác; nguồn và bằng chứng nằm trong [data/CONTEXT.md](../data/CONTEXT.md).
