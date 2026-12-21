@@ -62,3 +62,13 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Raster `check` còn 38 dòng quản lý mở/đóng và ngoại lệ; tách kiểm tra CRS/affine, resolution, pixel và ghép kết quả. Dùng factory quality chung cho cả hai checker.
 - Không đổi API, luật, mức lỗi, thứ tự/thông báo check hoặc cách đếm. Raster vẫn đọc cả band; chưa phải tối ưu RAM theo block.
 - Kiểm chứng: 60/60 test PASS, 0 skip; 55 record từ bốn bộ fixture giống snapshot trước refactor (trừ timestamp), 42 chữ ký cũ giữ nguyên. Cập nhật context/chỉ mục; dữ liệu/báo cáo cũ không sửa. Commit local trên nhánh review, chưa push.
+
+## H008 — 2026-12-21 — Generator không ghi dữ liệu khi import và chốt review
+
+- Sau commit `3fb03d6`, đưa lệnh sinh fixture QA vào `main()` có main guard; chuyển tạo thư mục của hai generator error-case vào builder/helper. Giữ hàm cũ, chữ ký, biến cấu hình và các biến dữ liệu mẫu ở phạm vi module. Import không tạo file/thư mục; gọi CLI/main/builder/helper vẫn sinh dữ liệu như trước.
+- Thêm 3 test: import cả bốn generator qua đường dẫn mới/cũ không ghi dữ liệu; CLI vector/raster cũ/mới tạo đủ fixture và cùng kết quả QA; helper/biến mẫu/cấu hình OUT_DIR cũ vẫn hoạt động. Mọi fixture thử tạo trong TemporaryDirectory, không sinh lại bộ gốc.
+- Kiểm chứng generator 3/3 PASS; suite cuối **63/63 PASS, 0 skip**, runtime QGIS như H001. Cảnh báo GDAL từ fixture lỗi có chủ đích; không có test lỗi/skip. Bộ lỗi 21/21 và đối chiếu 55 record đã xác minh ở H005–H007, không đổi logic GIS ở H008.
+- Kiểm tra tĩnh: **55 file Python** đúng cú pháp; **154 link** nội bộ ở README/AGENTS/context/chỉ mục/review hợp lệ; AST đối chiếu **44 chữ ký hàm script cũ** với `b92d1d4`, đủ **12 adapter**. 42 chữ ký src đã xác minh ở H007.
+- Cập nhật README, quy ước/context, bảng test/chỉ mục và viết lại hướng dẫn review theo trạng thái cuối. Sửa số test và bảng Markdown trong lượt rà cuối. Một patch định thay cả file hướng dẫn bằng delete/add bị từ chối trước khi ghi; đã ghi UTF-8 và kiểm tra lại thành công.
+- Git xác nhận nhánh `review/reorganize-code`, `main` vẫn tại `a7735d7`; không có diff fixture/expected/output hoặc dữ liệu/báo cáo thực nghiệm so với main. Commit từng phần có title/body tiếng Việt, chỉ local, chưa push; commit chứa mục này tra bằng `git log -- HISTORY.md`.
+- Phạm vi còn lại: chưa có environment lockfile/nguồn Tầng 3; chưa chạy lại benchmark/crosscheck đầy đủ, chưa tối ưu raster theo block hoặc hỗ trợ GCP/RPC thay affine. HTML/CSS giữ một module theo đề xuất ưu tiên trước đó.

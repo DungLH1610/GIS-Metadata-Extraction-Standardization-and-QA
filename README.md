@@ -10,7 +10,7 @@
 - **Chuẩn hóa Metadata:** Hợp nhất đầu ra Vector và Raster về lược đồ JSON 6 khối (`identification`, `spatial_reference`, `extent`, `schema`, `statistics`, `quality`) có gắn nhãn nguồn gốc (`provenance_type`).
 - **Kiểm tra chất lượng sơ bộ (QA):**
   - *Dùng chung & Hệ thống:* `B01` (tệp hỏng/không đọc được), `B02` (định dạng không hỗ trợ), `R01` (thiếu CRS).
-  - *Vector:* `RV01` (hình học rỗng), `RV02` (hình học không hợp lệ), `RV03` (trộn kiểu hình học), `RV04` (NULL trường bắt buộc), `RV05` (trùng khóa ID), `RV06` (thiếu tệp phụ Shapefile).
+  - *Vector:* `RV01` (hình học rỗng), `RV02` (hình học không hợp lệ), `RV03` (trộn kiểu hình học), `RV04` (thiếu cột bắt buộc/ID hoặc ô NULL), `RV05` (trùng khóa ID), `RV06` (thiếu tệp phụ Shapefile).
   - *Raster:* `RR01` (thiếu Georeference), `RR02` (độ phân giải X/Y bất thường), `RR03` (tỷ lệ NoData cao/100%, phân biệt mức `INFO` cho NoData vùng viền), `RR04` (ảnh phẳng `min == max`).
 - **Xử lý theo lô (Batch) & Báo cáo:** Duyệt đệ quy thư mục, cô lập lỗi từng tệp, xuất JSON tổng hợp và báo cáo HTML tĩnh không phụ thuộc internet.
 
@@ -21,7 +21,7 @@
 │   ├── extractors/            # Đọc metadata vector/raster
 │   ├── quality/               # Luật QA vector/raster
 │   └── reports/               # Báo cáo HTML tĩnh
-├── tests/                     # 60 unit test + fixture/expected/output
+├── tests/                     # 63 unit test + fixture/expected/output
 ├── scripts/                   # 12 script sinh dữ liệu, đánh giá, benchmark/crosscheck
 ├── data/
 │   ├── 02_realistic_openpit/   # Tầng 2: Bộ dữ liệu bán mô phỏng OpenPit_Realistic_v1 (trên nền DEM Hà Tu)
@@ -75,7 +75,7 @@ python src/cli.py --input data/ha_tu_gis_pilot_v1/data/03_public --output output
 ```
 
 ## 5. Chạy kiểm thử và tái lập kết quả đánh giá
-- **Chạy toàn bộ 60 Unit Test tự động:**
+- **Chạy toàn bộ 63 Unit Test tự động:**
 ```bash
 python -B -X utf8 -m unittest discover -s tests -v
 ```
@@ -100,11 +100,11 @@ python scripts/crosscheck_raster.py
 
 ## 6. Tóm tắt kết quả kiểm thử chính
 
-Ngày 21/12/2026 đã xác minh **60/60 unit test** sau tổ chức lại code (gồm 7 test tương thích và 10 test hồi quy), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả đã lưu từ các đợt trước, chưa chạy lại đầy đủ. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
+Ngày 21/12/2026 đã xác minh **63/63 unit test** sau tổ chức lại code (gồm 22 test mới về tương thích, hồi quy, pipeline và generator), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả đã lưu từ các đợt trước, chưa chạy lại đầy đủ. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
 
 | Hạng mục kiểm thử | Kết quả đạt được |
 | :--- | :--- |
-| Unit Test toàn dự án | **60/60 PASS** |
+| Unit Test toàn dự án | **63/63 PASS** |
 | Phát hiện lỗi QA (21 ca EC01–EC21) | Precision **100%**, Recall **100%**, **21/21** ca khớp; pipeline chạy hoàn tất |
 | Tích hợp bán mô phỏng (`OpenPit_Realistic_v1`) | **9/9 bản ghi sạch** (4 định dạng, xác nhận `has_z: true`) |
 | Tương thích dữ liệu công khai Tầng 3 (`03_public`) | **9/9 bản ghi PASS** (3 hệ tọa độ khác nhau) |

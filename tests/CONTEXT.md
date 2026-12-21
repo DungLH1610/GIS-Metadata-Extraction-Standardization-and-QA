@@ -1,6 +1,6 @@
 # Context kiểm thử và môi trường
 
-Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **60 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint + 10 test hồi quy + 2 test hợp đồng pipeline). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
+Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **63 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint + 10 test hồi quy + 2 test hợp đồng pipeline + 3 test generator). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
 
 ## Chạy test
 
@@ -29,10 +29,9 @@ Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về
 | [test_vector_quality_checker.py](test_vector_quality_checker.py) | 10 | R01/RV01–RV06, apply/save; `qa_vector_data/` |
 | [test_raster_quality_and_report.py](test_raster_quality_and_report.py) | 13 | 9 raster QA + 4 HTML/CLI; `qa_raster_data/`, `batch_test_data/` |
 | [test_entrypoints.py](test_entrypoints.py) | 7 | Import cũ/mới, hai lệnh CLI, exit code, benchmark worker cũ/mới, tham số CLI và cấu hình evaluator cũ; dữ liệu tạm |
-
 | [test_regressions.py](test_regressions.py) | 10 | CR-01–CR-07, dữ liệu tạm và fault injection |
-
 | [test_pipeline_contract.py](test_pipeline_contract.py) | 2 | Schema lỗi, dict độc lập, lỗi giữa các layer; dữ liệu tạm |
+| [test_generators.py](test_generators.py) | 3 | Import không ghi file; CLI cũ/mới; helper và biến cấu hình cũ; dữ liệu tạm |
 
 `expected/` chứa JSON tham khảo, nhưng test hiện chủ yếu assert trực tiếp giá trị; không tự động nạp hết các file expected. `output/` là kết quả đã lưu, không phải kết quả lần chạy mới. Một số test skip khi thiếu fixture; phải đọc tổng kết test.
 

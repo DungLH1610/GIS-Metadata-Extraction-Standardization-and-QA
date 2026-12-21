@@ -4,7 +4,7 @@ Cập nhật 2026-12-21. 12 script chuyển từ `tests/` sang `scripts/`, giữ
 
 | Nhóm | Script | Tác động |
 | --- | --- | --- |
-| Fixture QA | [create_qa_vector_samples.py](create_qa_vector_samples.py), [create_qa_raster_samples.py](create_qa_raster_samples.py) | Ghi lại `tests/qa_vector_data/`, `tests/qa_raster_data/`; thực thi cả khi import |
+| Fixture QA | [create_qa_vector_samples.py](create_qa_vector_samples.py), [create_qa_raster_samples.py](create_qa_raster_samples.py) | Ghi lại `tests/qa_vector_data/`, `tests/qa_raster_data/`; chỉ sinh khi gọi CLI/`main()` |
 | 21 ca lỗi | [create_error_cases_vector.py](create_error_cases_vector.py), [create_error_cases_raster_and_system.py](create_error_cases_raster_and_system.py) | Tạo/ghi đè `data/03_error_cases/`, gồm lỗi cố ý |
 | Realistic | [create_realistic_points.py](create_realistic_points.py) | Đọc DEM + GPKG, cập nhật dữ liệu điểm bộ realistic |
 | Chấm QA | [evaluate_error_cases.py](evaluate_error_cases.py) | Đọc CSV đáp án + JSON đã có, ghi `data/04_expected_results/qa_evaluation_summary.md` |
@@ -12,6 +12,8 @@ Cập nhật 2026-12-21. 12 script chuyển từ `tests/` sang `scripts/`, giữ
 | Benchmark | [capture_env_info.py](capture_env_info.py), [run_benchmark.py](run_benchmark.py) | Ghi môi trường/kết quả vào `data/05_benchmark_results/`; mỗi kịch bản chạy 3 lượt |
 | Tầng 3 | [generate_compatibility_table.py](generate_compatibility_table.py) | Đọc `public_t3_batch.json` đã lưu, ghi bảng tương thích |
 | Crosscheck | [crosscheck_vector.py](crosscheck_vector.py), [crosscheck_raster.py](crosscheck_raster.py) | Gọi ogrinfo/gdalinfo, đọc tool JSON, ghi log/CSV/Markdown tại `data/06_crosscheck_results/` |
+
+Bốn generator QA/error-case không tạo file hay thư mục khi import. Hàm helper và biến cấu hình cũ giữ nguyên; QA thêm `main()`. Gọi helper/builder hoặc CLI vẫn sinh/ghi đè dữ liệu theo đường dẫn cấu hình.
 
 ## Lệnh và điều kiện chạy
 

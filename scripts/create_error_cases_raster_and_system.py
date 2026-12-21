@@ -6,8 +6,6 @@ gdal.UseExceptions()
 
 RASTER_DIR = "data/03_error_cases/raster_errors"
 SYSTEM_DIR = "data/03_error_cases/system_errors"
-os.makedirs(RASTER_DIR, exist_ok=True)
-os.makedirs(SYSTEM_DIR, exist_ok=True)
 
 
 def get_utm48n_wkt() -> str:
@@ -24,6 +22,7 @@ def create_geotiff(
     nodata: float | None = -9999.0,
 ) -> str:
     """Tạo tệp GeoTIFF 1-band Float32 nhỏ gọn phục vụ kiểm thử QA Raster."""
+    os.makedirs(RASTER_DIR, exist_ok=True)
     path = os.path.join(RASTER_DIR, filename)
     if os.path.exists(path):
         os.remove(path)
@@ -47,6 +46,8 @@ def create_geotiff(
 
 
 def build_raster_and_system_error_cases() -> None:
+    os.makedirs(RASTER_DIR, exist_ok=True)
+    os.makedirs(SYSTEM_DIR, exist_ok=True)
     utm_wkt = get_utm48n_wkt()
     normal_gt = (722000.0, 10.0, 0.0, 2322000.0, 0.0, -10.0)
     gradient_data = np.linspace(100.0, 300.0, 400, dtype=np.float32).reshape((20, 20))

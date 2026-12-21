@@ -7,7 +7,6 @@ ogr.UseExceptions()
 
 OUT_DIR = "data/03_error_cases/vector_errors"
 CLEAN_SOURCE_GPKG = "tests/test_data/test_1.gpkg"
-os.makedirs(OUT_DIR, exist_ok=True)
 
 
 def get_utm48n() -> osr.SpatialReference:
@@ -26,6 +25,7 @@ def create_vector_file(
     features: list[tuple],
 ) -> str:
     """Tạo tệp Vector (.gpkg hoặc .shp) với danh sách thuộc tính và hình học chỉ định."""
+    os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, filename)
     driver = ogr.GetDriverByName(driver_name)
     if os.path.exists(path):
@@ -53,6 +53,7 @@ def create_vector_file(
 
 
 def build_all_vector_error_cases() -> None:
+    os.makedirs(OUT_DIR, exist_ok=True)
     utm48n = get_utm48n()
 
     # EC01: Bản sao sạch đối chứng từ test_1.gpkg (PASS)
