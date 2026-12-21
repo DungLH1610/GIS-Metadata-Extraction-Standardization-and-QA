@@ -223,3 +223,8 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Người dùng yêu cầu push, thay thế giới hạn chỉ commit local trước đó. Kiểm tra working tree sạch tại e722f54, nhánh hiện hành review/reorganize-code, main vẫn a7735d7.
 - Remote origin: https://github.com/DungLH1610/GIS-Metadata-Extraction-Standardization-and-QA.git. Phạm vi được duyệt: push nhánh review/reorganize-code và đặt upstream; không force-push, không merge hoặc push main.
 - Ghi lịch sử trước khi thực hiện `git push -u origin review/reorganize-code`; kết quả push sẽ được đối chiếu bằng mã HEAD trên remote và báo lại trong phiên làm việc. Không thay đổi code nên không chạy lại test.
+
+## H027 — 2026-12-21 — Push bị GitHub từ chối quyền ghi
+
+- Sau commit 3be8f68, chạy `git push -u origin review/reorganize-code`; GitHub trả HTTP 403, permission denied cho tài khoản đang xác thực ngvttungHust trên repository của DungLH1610.
+- Push chưa thành công; giữ nguyên remote, tài khoản và main, không thử force-push. Cần cấp quyền ghi cho tài khoản hiện tại hoặc xác thực bằng tài khoản có quyền rồi thử lại. Mã nguồn và tài liệu vẫn đầy đủ trên nhánh local; không chạy lại test cho thay đổi nhật ký.
