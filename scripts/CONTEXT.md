@@ -34,3 +34,5 @@ python -B -X utf8 scripts/crosscheck_raster.py
 - `run_benchmark.py --worker` dùng chính đường dẫn script hiện tại khi sinh tiến trình con; test entrypoint xác minh worker chạy được sau khi chuyển thư mục, không phải đo benchmark đầy đủ.
 - Đã chạy benchmark 4 kịch bản × 3 lượt, sửa phép đo RAM Windows; crosscheck V1–V3/R1–R2 khớp 54/54 tiêu chí. Nguồn Tầng 3 vẫn thiếu; xem [VALIDATION.md](../docs/VALIDATION.md) để phân biệt kiểm chứng vận hành với baseline hiệu năng.
 - Không chạy generator để lấp dữ liệu thiếu bằng dữ liệu khác; nguồn và bằng chứng nằm trong [data/CONTEXT.md](../data/CONTEXT.md).
+
+Crosscheck raster tính resolution từ hai vector affine đầy đủ, extent từ bốn góc; tham chiếu độc lập helper src. Hai phía thiếu affine là khớp metadata thiếu, không chứng minh georeference hợp lệ. Scalar resolution cũ chỉ khớp pixel vuông; báo cáo ghi đúng mẫu/log đã dùng.

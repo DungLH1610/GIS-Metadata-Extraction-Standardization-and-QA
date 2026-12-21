@@ -91,8 +91,26 @@ def compare_resolution(tool_res, ref_res_pair: tuple[float, float]) -> bool:
             tool_res[1], ref_res_pair[1]
         )
     if isinstance(tool_res, (int, float)):
-        return approx_equal(tool_res, ref_res_pair[0])
+        return approx_equal(tool_res, ref_res_pair[0]) and approx_equal(tool_res, ref_res_pair[1])
     return False
+
+
+def _reference_spatial(info: dict) -> tuple[tuple[float, float] | None, dict | None]:
+    """Tính tham chiếu từ gdalinfo, độc lập với helper của pipeline cần đối chiếu."""
+    transform = info.get("geoTransform")
+    if transform is None:
+        return None, None
+    if len(transform) != 6 or not all(math.isfinite(float(value)) for value in transform):
+        raise ValueError("GeoTransform tham chiếu phải có sáu hệ số hữu hạn.")
+    x0, dx, rx, y0, ry, dy = map(float, transform)
+    resolution = (math.hypot(dx, ry), math.hypot(rx, dy))
+    width, height = info["size"]
+    corners = [
+        (x0 + c * dx + r * rx, y0 + c * ry + r * dy)
+        for c, r in ((0, 0), (width, 0), (0, height), (width, height))
+    ]
+    xs, ys = zip(*corners)
+    return resolution, {"xmin": min(xs), "xmax": max(xs), "ymin": min(ys), "ymax": max(ys)}
 
 
 def extract_exact_minmax(band: dict) -> tuple[float | None, float | None]:
@@ -178,35 +196,17 @@ def main() -> None:
         ref_nodata = b1.get("noDataValue")
         ref_min, ref_max = extract_exact_minmax(b1)
 
-        gt = ref.get("geoTransform") or [0, 0, 0, 0, 0, 0]
-        ref_res_pair = (abs(float(gt[1])), abs(float(gt[5])))
-
-        if ref_w is not None and ref_h is not None and len(gt) == 6:
-            xs = [
-                gt[0] + c * gt[1] + r * gt[2]
-                for c, r in ((0, 0), (ref_w, 0), (0, ref_h), (ref_w, ref_h))
-            ]
-            ys = [
-                gt[3] + c * gt[4] + r * gt[5]
-                for c, r in ((0, 0), (ref_w, 0), (0, ref_h), (ref_w, ref_h))
-            ]
-            ref_ext = {
-                "xmin": min(xs),
-                "xmax": max(xs),
-                "ymin": min(ys),
-                "ymax": max(ys),
-            }
-        else:
-            ref_ext = None
+        ref_res_pair, ref_ext = _reference_spatial(ref)
 
         # So khớp 7 nhóm tiêu chí
         c_crs = t_crs == ref_crs
         c_dim = (t_w == ref_w) and (t_h == ref_h) and (t_bands == ref_bands)
         c_dtype = str(t_dtype).lower() == str(ref_dtype).lower()
         c_nodata = compare_nodata(t_nodata, ref_nodata)
-        c_res = compare_resolution(t_res, ref_res_pair)
-        c_ext = bool(ref_ext) and all(
-            approx_equal(t_ext.get(k), ref_ext[k]) for k in ("xmin", "ymin", "xmax", "ymax")
+        c_res = t_res is None if ref_res_pair is None else compare_resolution(t_res, ref_res_pair)
+        c_ext = all(
+            approx_equal(t_ext.get(k), ref_ext[k] if ref_ext is not None else None)
+            for k in ("xmin", "ymin", "xmax", "ymax")
         )
         c_minmax = approx_equal(t_min, ref_min) and approx_equal(t_max, ref_max)
 
@@ -269,11 +269,12 @@ def main() -> None:
 
     md_lines = [
         "# Kết quả Đối chiếu Chéo Nhóm Raster (Tool JSON vs. `gdalinfo -json -stats` — Tuần 11)\n",
-        f"- **Tổng số tệp Raster đối chiếu:** {len(rows)} tệp (`R1–R4`, phủ đủ 3 tầng dữ liệu)",
+        f"- **Tổng số tệp Raster đối chiếu:** {len(rows)} tệp ({', '.join(r['sample_id'] for r in rows)})",
         f"- **Số tệp khớp hoàn toàn (7/7 tiêu chí):** **{matched_files}/{len(rows)}**",
         f"- **Tỷ lệ khớp cấp trường tiêu chí:** **{passed_checks}/{total_checks} ({accuracy:.2f}%)**",
         "- **Ngưỡng dung sai số thực (Extent, Pixel Size, Min/Max):** $\\pm 10^{-4}$",
-        "- **Log gốc độc lập:** `data/06_crosscheck_results/raw_logs/R1_gdalinfo.json` … `R4_gdalinfo.json`\n",
+        f"- **Log gốc độc lập:** `{RAW_LOGS_DIR}`; mỗi mẫu có tệp `<mã>_gdalinfo.json`.",
+        "- Thiếu affine ở cả hai phía được coi là khớp metadata thiếu, không phải georeference hợp lệ.\n",
         "| Mã | Tệp Raster | CRS | Kích thước & Band | Data Type | NoData | Pixel Size | Extent | Min / Max | Kết luận | Ghi chú |",
         "| :---: | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |",
     ]

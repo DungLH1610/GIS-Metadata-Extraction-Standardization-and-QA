@@ -1,6 +1,6 @@
 # Chỉ mục code theo tác vụ
 
-Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09–C11 và T13–T18; vị trí mới dưới đây. Tìm theo symbol thay vì phụ thuộc số dòng dễ thay đổi.
+Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09–C11 và T13–T19; vị trí mới dưới đây. Tìm theo symbol thay vì phụ thuộc số dòng dễ thay đổi.
 
 ## Điểm vào context
 
@@ -41,7 +41,7 @@ C11: [constants.py](../src/constants.py), schema version/phần mở rộng dùn
 
 C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_checks`/`_evaluate_layer`. C06 tách `_check_spatial`, `_check_resolution`, `_check_pixels` dưới `_evaluate_dataset`; `check` giữ ranh giới ngoại lệ và vòng đời datasource.
 
-## T01–T18: test và công cụ thực nghiệm
+## T01–T19: test và công cụ thực nghiệm
 
 | ID | File | Mục đích |
 | --- | --- | --- |
@@ -50,6 +50,7 @@ C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_che
 | T03 | [test_batch_processor.py](../tests/test_batch_processor.py) | 7 test normalizer/batch/CLI |
 | T04 | [test_vector_quality_checker.py](../tests/test_vector_quality_checker.py) | 10 test vector QA |
 | T05 | [test_raster_quality_and_report.py](../tests/test_raster_quality_and_report.py) | 13 test raster QA/HTML/CLI |
+| T19 | [test_measurement.py](../tests/test_measurement.py) | 3 test crosscheck raster, affine và metadata sai |
 | T18 | [test_schema.py](../tests/test_schema.py), [SCHEMA.md](SCHEMA.md) | 6 test schema, ba dạng record và batch; schema tại [metadata](../schemas/metadata.schema.json), [batch](../schemas/batch.schema.json) |
 | T17 | [scripts/check.py](../scripts/check.py), [test_checks.py](../tests/test_checks.py) | Cổng môi trường/lint/test và 3 test runner |
 | T16 | [test_generators.py](../tests/test_generators.py) | 3 test import/CLI/helper generator cũ và mới |

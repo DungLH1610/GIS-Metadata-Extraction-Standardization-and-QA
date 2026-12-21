@@ -147,3 +147,11 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Cập nhật DEVELOPMENT, VALIDATION, README/context/chỉ mục/review để bỏ trạng thái môi trường chưa được xác minh. Giữ các báo cáo lịch sử; số liệu benchmark QGIS không được gọi là số liệu benchmark Conda. Mọi thay đổi chỉ local trên nhánh review, chưa push.
 - Medium đủ cho phần đã hoàn tất. Đề nghị người dùng chuyển High trước đợt sửa phương pháp đo cô lập lỗi và mở rộng crosscheck affine: cần thống nhất ý nghĩa chỉ số, ca thất bại/thiếu record và kiểm tra tương thích đầu ra cũ. Chưa thực hiện thay đổi đó hoặc tự đổi thiết lập.
 - Rà cuối: 238 link tài liệu hợp lệ; dữ liệu GIS/fixture/expected/output/template gốc không đổi, main vẫn a7735d7. Phát hiện docs/UML_GUIDE.md và docs/uml/ mới xuất hiện ngoài thay đổi của đợt này; giữ nguyên, không đưa vào commit.
+
+## H018 — 2026-12-21 — Crosscheck affine xoay/xiên và metadata thiếu
+
+- Người dùng xác nhận đã chuyển High; tiếp tục hai phần đã thống nhất, không tự đổi model hoặc giao agent phụ. Giữ các file UML ngoài phạm vi.
+- Sửa tham chiếu resolution trong crosscheck_raster.py thành độ dài hai vector affine đầy đủ; extent vẫn bao bốn góc. Không dùng helper src để giữ phép đối chiếu độc lập. GeoTransform thiếu trả None, không dựng affine toàn 0; hệ số sai/không hữu hạn bị từ chối. Căn cứ: https://gdal.org/en/stable/tutorials/geotransforms_tut.html.
+- Giữ chữ ký hàm/cờ/khóa và cột CSV cũ. Scalar resolution vẫn hỗ trợ cho pixel vuông; scalar không thể đại diện cả hai chiều khác nhau nên báo lệch. Hai phía cùng thiếu affine là khớp metadata thiếu, không phải dữ liệu có georeference hợp lệ. Markdown ghi mẫu/log thực tế, bỏ tuyên bố mặc định phủ đủ ba tầng.
+- Thêm 3 test đo lường: 5 raster thật (north-up, xoay 90°, xiên, identity, thiếu affine) đối chiếu gdalinfo; cố tình sửa sai metadata để xác nhận bắt lệch; kiểm tra scalar/affine không hợp lệ. Không tạo sidecar vào dữ liệu gốc.
+- Test mới 3/3 PASS; runner QGIS strict đạt **77/77 PASS, 0 skip**, lint/format 60 file PASS. Cập nhật context/chỉ mục T19; chưa chạy lại Conda sau thay đổi này. Commit local, chưa push; tiếp theo xử lý phép đo độ phủ benchmark.
