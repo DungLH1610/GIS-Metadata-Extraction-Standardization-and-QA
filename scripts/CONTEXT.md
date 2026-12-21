@@ -36,3 +36,5 @@ python -B -X utf8 scripts/crosscheck_raster.py
 - Không chạy generator để lấp dữ liệu thiếu bằng dữ liệu khác; nguồn và bằng chứng nằm trong [data/CONTEXT.md](../data/CONTEXT.md).
 
 Crosscheck raster tính resolution từ hai vector affine đầy đủ, extent từ bốn góc; tham chiếu độc lập helper src. Hai phía thiếu affine là khớp metadata thiếu, không chứng minh georeference hợp lệ. Scalar resolution cũ chỉ khớp pixel vuông; báo cáo ghi đúng mẫu/log đã dùng.
+
+Benchmark giữ khóa/cột `crash_isolation_pct`, nhưng giá trị là độ phủ tệp có record thấp nhất qua các lượt; mẫu số từ tệp GIS liệt kê độc lập. Worker lỗi vẫn dừng phép đo; manifest rỗng/sai số tệp, bộ đếm sai hoặc đầu vào thay đổi đều bị từ chối. Đầu ra từng worker được tạo mới rồi mới chuyển về tên cũ; nhãn cache cũ chỉ biểu thị thứ tự lượt. Chi tiết tại [VALIDATION.md](../docs/VALIDATION.md).

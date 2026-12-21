@@ -6,6 +6,7 @@ import os
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 
@@ -13,6 +14,8 @@ from datetime import datetime
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
+
+from src.constants import RASTER_EXTENSIONS, VECTOR_EXTENSIONS
 
 MANIFEST_PATH = "data/05_benchmark_results/benchmark_manifest.json"
 ENV_INFO_PATH = "data/05_benchmark_results/environment_info.json"
@@ -93,31 +96,99 @@ def execute_single_trial(input_dir: str, tag: str, run_idx: int) -> dict:
     out_json = os.path.join(TEMP_OUTPUT_DIR, f"{tag}_run{run_idx}.json")
     out_html = os.path.join(TEMP_OUTPUT_DIR, f"{tag}_run{run_idx}.html")
 
-    cmd = [
-        sys.executable,
-        os.path.abspath(__file__),
-        "--worker",
-        "--input",
-        input_dir,
-        "--out-json",
-        out_json,
-        "--out-html",
-        out_html,
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if proc.returncode != 0:
-        raise RuntimeError(
-            f"Lượt đo {tag} (lần {run_idx}) bị lỗi (exit={proc.returncode}):\n{proc.stderr}"
+    # Đầu ra mới phải do chính lượt này tạo; không nhận nhầm JSON của lượt cũ.
+    with tempfile.TemporaryDirectory(prefix="trial_", dir=TEMP_OUTPUT_DIR) as stage:
+        fresh_json = os.path.join(stage, "report.json")
+        fresh_html = os.path.join(stage, "report.html")
+        cmd = [
+            sys.executable,
+            os.path.abspath(__file__),
+            "--worker",
+            "--input",
+            input_dir,
+            "--out-json",
+            fresh_json,
+            "--out-html",
+            fresh_html,
+        ]
+        proc = subprocess.run(
+            cmd, capture_output=True, text=True, encoding="utf-8", errors="replace"
         )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"Lượt đo {tag} (lần {run_idx}) bị lỗi (exit={proc.returncode}):\n{proc.stderr}"
+            )
 
-    for line in proc.stdout.splitlines():
-        if line.startswith("BENCHMARK_RESULT:"):
-            data = json.loads(line.split("BENCHMARK_RESULT:", 1)[1])
-            data["run_index"] = run_idx
-            data["cache_condition"] = "cold_or_first" if run_idx == 1 else "warm"
-            return data
+        for line in proc.stdout.splitlines():
+            if line.startswith("BENCHMARK_RESULT:"):
+                data = json.loads(line.split("BENCHMARK_RESULT:", 1)[1])
+                if not os.path.isfile(fresh_json) or not os.path.isfile(fresh_html):
+                    raise RuntimeError(f"Lượt đo {tag} thiếu đầu ra JSON/HTML mới.")
+                os.replace(fresh_json, out_json)
+                os.replace(fresh_html, out_html)
+                data["run_index"] = run_idx
+                # Giữ nhãn API cũ; chỉ biểu thị thứ tự, không xác nhận trạng thái cache.
+                data["cache_condition"] = "cold_or_first" if run_idx == 1 else "warm"
+                return data
 
     raise RuntimeError(f"Không đọc được kết quả BENCHMARK_RESULT từ {tag} (lần {run_idx}).")
+
+
+def _file_key(path: str) -> str:
+    return os.path.normcase(os.path.abspath(path))
+
+
+def _input_files(input_dir: str) -> set[str]:
+    """Liệt kê độc lập tệp GIS dự kiến, không lấy mẫu số từ kết quả worker."""
+    if not os.path.isdir(input_dir):
+        raise FileNotFoundError(f"Không tìm thấy thư mục benchmark: {input_dir}")
+    return {
+        _file_key(os.path.join(root, name))
+        for root, _, names in os.walk(input_dir)
+        for name in names
+        if os.path.splitext(name)[1].lower() in VECTOR_EXTENSIONS | RASTER_EXTENSIONS
+    }
+
+
+def _trial_coverage(expected: set[str], output_path: str, trial: dict) -> float:
+    """Đo độ phủ tệp có record; không suy ra recall QA hoặc xác suất chống crash."""
+    if not expected:
+        raise ValueError("Không đo độ phủ benchmark trên tập tệp GIS rỗng.")
+    with open(output_path, encoding="utf-8") as stream:
+        report = json.load(stream)
+    summary = report["batch_summary"]
+    records = report["datasets"]
+    if not isinstance(records, list) or not isinstance(summary["unsupported_files"], list):
+        raise ValueError("JSON benchmark không có danh sách record/unsupported_files hợp lệ.")
+    actual = set()
+    counts = {"vector_records": 0, "raster_records": 0, "error_records": 0}
+    for record in records:
+        ident = record["identification"]
+        path = ident["file_path"]
+        if not isinstance(path, str) or not path:
+            raise ValueError("Record benchmark thiếu đường dẫn tệp.")
+        actual.add(_file_key(path))
+        if any(check["status"] == "ERROR" for check in record["quality"]["checks"]):
+            counts["error_records"] += 1
+        elif ident.get("data_type") in ("vector", "raster"):
+            counts[ident["data_type"] + "_records"] += 1
+        else:
+            raise ValueError("Record benchmark có loại dữ liệu không hợp lệ.")
+    if actual - expected:
+        raise ValueError("JSON benchmark chứa record ngoài tập tệp GIS đầu vào.")
+    observed = {
+        **counts,
+        "total_records": len(records),
+        "total_files_scanned": len(expected),
+        "unsupported_count": len(summary["unsupported_files"]),
+    }
+    for key, count in observed.items():
+        recorded = summary.get(key) if key != "unsupported_count" else count
+        if type(recorded) is not int or type(trial.get(key)) is not int:
+            raise ValueError(f"Bộ đếm benchmark không phải số nguyên: {key}")
+        if recorded != count or trial[key] != count:
+            raise ValueError(f"Bộ đếm benchmark không khớp JSON/đầu vào: {key}")
+    return 100.0 * len(actual) / len(expected)
 
 
 def get_dir_size_mb(path: str) -> float:
@@ -146,12 +217,13 @@ def run_all_benchmarks() -> None:
     real_raster_dir = "data/02_realistic_openpit/OpenPit_Realistic_v1/raster"
     scenarios = list(manifest)
     if os.path.isdir(real_raster_dir):
+        real_count = len(_input_files(real_raster_dir))
         scenarios.append(
             {
                 "batch_name": "real_dem_single",
                 "directory": real_raster_dir,
-                "total_gis_datasets": 1,
-                "valid_datasets": 1,
+                "total_gis_datasets": real_count,
+                "valid_datasets": real_count,
                 "error_datasets": 0,
                 "total_size_mb": get_dir_size_mb(real_raster_dir),
             }
@@ -163,13 +235,23 @@ def run_all_benchmarks() -> None:
     for sc in scenarios:
         name = sc["batch_name"]
         in_dir = sc["directory"]
+        expected = _input_files(in_dir)
+        if not expected or len(expected) != sc["total_gis_datasets"]:
+            raise ValueError(
+                f"Kịch bản {name}: số tệp GIS thực tế không khớp manifest hoặc bằng 0."
+            )
         print(
             f"\n>> Đang đo kịch bản [{name}] ({sc['total_gis_datasets']} dataset, {sc['total_size_mb']} MB)..."
         )
 
         trials = []
+        coverages = []
         for r in range(1, NUM_RUNS + 1):
             trial = execute_single_trial(in_dir, name, r)
+            if _input_files(in_dir) != expected:
+                raise ValueError(f"Kịch bản {name}: tập tệp đầu vào thay đổi trong lúc đo.")
+            output_path = os.path.join(TEMP_OUTPUT_DIR, f"{name}_run{r}.json")
+            coverages.append(_trial_coverage(expected, output_path, trial))
             trials.append(trial)
             print(
                 f"   - Lần {r} ({trial['cache_condition']:13}): "
@@ -205,7 +287,8 @@ def run_all_benchmarks() -> None:
             "max_time_sec": max_time,
             "throughput_files_per_sec": throughput,
             "peak_ram_mb": peak_ram,
-            "crash_isolation_pct": 100.0,
+            # Giữ khóa cũ, đo giá trị bảo thủ nhất thay vì ghi cứng 100%.
+            "crash_isolation_pct": min(coverages),
             "trials": trials,
         }
         all_results.append(summary_row)
@@ -253,9 +336,11 @@ def run_all_benchmarks() -> None:
         f"- **CPU:** {env_info.get('processor', 'N/A')} ({env_info.get('cpu_logical_cores', 'N/A')} luồng)",
         f"- **RAM hệ thống:** {env_info.get('total_ram_gb', 'N/A')} GB",
         f"- **Python / GDAL:** Python {env_info.get('python_version', 'N/A')} | GDAL {env_info.get('gdal_version', 'N/A')}",
-        f"- **Quy cách đo:** {NUM_RUNS} lần lặp/mức tải trong tiến trình độc lập (Lần 1: cold/first-run; Lần 2–3: warm-cache); đo trọn luồng Batch → QA → JSON → HTML.\n",
+        f"- **Quy cách đo:** {NUM_RUNS} lần lặp/mức tải trong tiến trình độc lập; đo trọn luồng Batch → QA → JSON → HTML.",
+        "- **Cache:** nhãn cold_or_first/warm giữ tương thích, chỉ biểu thị lượt đầu/lượt sau; không đo hay xóa cache hệ điều hành.",
+        "- **crash_isolation_pct:** độ phủ tệp có record thấp nhất giữa các lượt hoàn tất, tính trên tập GIS liệt kê độc lập. Đây không phải recall QA hay xác suất chống crash. Worker lỗi làm phép đo dừng, không sinh tỷ lệ thành công.\n",
         "## 2. Bảng tổng hợp hiệu năng theo mức tải",
-        "| Kịch bản | Số tệp GIS | Dung lượng (MB) | Tổng bản ghi | Bản ghi lỗi | Trung vị (s) | Khoảng [Min – Max] (s) | Thông lượng (tệp/s) | Peak RAM (MB) | Cô lập lỗi |",
+        "| Kịch bản | Số tệp GIS | Dung lượng (MB) | Tổng bản ghi | Bản ghi lỗi | Trung vị (s) | Khoảng [Min – Max] (s) | Thông lượng (tệp/s) | Peak RAM (MiB) | Độ phủ tệp tối thiểu |",
         "| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for r in all_results:
@@ -264,7 +349,7 @@ def run_all_benchmarks() -> None:
             f"| `{r['scenario']}` | {r['files_scanned']} | {r['total_size_mb']:.2f} | "
             f"{r['total_records']} | {r['error_records']} | **{r['median_time_sec']:.3f}** | "
             f"{r['min_time_sec']:.3f} – {r['max_time_sec']:.3f} | "
-            f"{r['throughput_files_per_sec']:.2f} | {ram_str} | 100% |"
+            f"{r['throughput_files_per_sec']:.2f} | {ram_str} | {r['crash_isolation_pct']:.2f}% |"
         )
 
     with open(MD_OUT, "w", encoding="utf-8") as f:

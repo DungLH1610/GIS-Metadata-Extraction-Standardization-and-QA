@@ -1,6 +1,6 @@
 # Context kiểm thử và môi trường
 
-Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **77 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint + 10 test hồi quy + 4 test hợp đồng pipeline + 3 test generator + 3 test runner + 6 test schema + 3 test đo lường). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
+Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **84 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint + 10 test hồi quy + 4 test hợp đồng pipeline + 3 test generator + 3 test runner + 6 test schema + 10 test đo lường). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
 
 ## Chạy test
 
@@ -21,7 +21,7 @@ Trên máy đã rà soát, `python`/`conda` không có trên PATH và chưa tìm
 & 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 -m unittest discover -s tests -v
 ```
 
-Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về từ runtime này. Đường dẫn phụ thuộc máy; kiểm tra tồn tại trước khi dùng. Miniconda base trên máy là Python 3.9.12, không có `osgeo`/NumPy, không dùng để kết luận code GIS bị lỗi. Đã có [environment.yml](../environment.yml) và [runtime.json](../runtime.json); Conda mới đã đạt 74/74 test, 0 skip với cùng phiên bản; [lockfile Windows 64-bit](../environment.win-64.lock) ghi 71 gói đã cài.
+Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về từ runtime này. Đường dẫn phụ thuộc máy; kiểm tra tồn tại trước khi dùng. Miniconda base trên máy là Python 3.9.12, không có `osgeo`/NumPy, không dùng để kết luận code GIS bị lỗi. Đã có [environment.yml](../environment.yml) và [runtime.json](../runtime.json); Conda mới đã đạt 84/84 test, 0 skip với cùng phiên bản; [lockfile Windows 64-bit](../environment.win-64.lock) ghi 71 gói đã cài.
 
 ## Chọn test theo thay đổi
 
@@ -37,7 +37,7 @@ Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về
 | [test_pipeline_contract.py](test_pipeline_contract.py) | 4 | Schema lỗi, dict độc lập, lỗi giữa các layer, tùy chỉnh hằng class; dữ liệu tạm |
 | [test_generators.py](test_generators.py) | 3 | Import không ghi file; CLI cũ/mới; helper và biến cấu hình cũ; dữ liệu tạm |
 | [test_checks.py](test_checks.py) | 3 | Lỗi môi trường, strict runtime, suite rỗng/skip/fail |
-| [test_measurement.py](test_measurement.py) | 3 | Crosscheck affine bằng gdalinfo, nhận diện metadata sai và tương thích scalar |
+| [test_measurement.py](test_measurement.py) | 10 | Affine/gdalinfo, độ phủ benchmark, worker cũ/mới, output cũ và lỗi đo lường |
 | [test_schema.py](test_schema.py) | 6 | Schema offline, ba dạng record, batch và lỗi cấu trúc |
 
 `expected/` chứa JSON tham khảo, nhưng test hiện chủ yếu assert trực tiếp giá trị; không tự động nạp hết các file expected. `output/` là kết quả đã lưu, không phải kết quả lần chạy mới. Một số test skip khi thiếu fixture; phải đọc tổng kết test.

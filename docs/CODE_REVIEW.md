@@ -2,7 +2,7 @@
 
 Mốc: `a7735d7`. Đọc 8 module lõi, 5 file unit test; kiểm tra các luồng sinh/chấm dữ liệu và tái lập báo cáo liên quan. **CR-01–CR-07 đã sửa trên nhánh review; mô tả bên dưới lưu lại hiện tượng ở mốc ban đầu.** P1: ưu tiên cao vì có thể bỏ lỗi QA hoặc xuất metadata vị trí sai; P2: cần xử lý tiếp.
 
-Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng bên dưới là vị trí tại thời điểm phát hiện, tra theo symbol khi sửa. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite hiện có 77 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
+Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng bên dưới là vị trí tại thời điểm phát hiện, tra theo symbol khi sửa. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite hiện có 84 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
 
 ## Kết quả xác minh
 

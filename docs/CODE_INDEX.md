@@ -50,7 +50,7 @@ C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_che
 | T03 | [test_batch_processor.py](../tests/test_batch_processor.py) | 7 test normalizer/batch/CLI |
 | T04 | [test_vector_quality_checker.py](../tests/test_vector_quality_checker.py) | 10 test vector QA |
 | T05 | [test_raster_quality_and_report.py](../tests/test_raster_quality_and_report.py) | 13 test raster QA/HTML/CLI |
-| T19 | [test_measurement.py](../tests/test_measurement.py) | 3 test crosscheck raster, affine và metadata sai |
+| T19 | [test_measurement.py](../tests/test_measurement.py) | 10 test crosscheck affine, độ phủ benchmark và worker cũ/mới |
 | T18 | [test_schema.py](../tests/test_schema.py), [SCHEMA.md](SCHEMA.md) | 6 test schema, ba dạng record và batch; schema tại [metadata](../schemas/metadata.schema.json), [batch](../schemas/batch.schema.json) |
 | T17 | [scripts/check.py](../scripts/check.py), [test_checks.py](../tests/test_checks.py) | Cổng môi trường/lint/test và 3 test runner |
 | T16 | [test_generators.py](../tests/test_generators.py) | 3 test import/CLI/helper generator cũ và mới |
