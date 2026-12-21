@@ -8,7 +8,7 @@ Công cụ CLI trích metadata và kiểm tra sơ bộ chất lượng GIS mỏ 
 
 `python -m src → cli → BatchMetadataProcessor → extractors → quality → MetadataNormalizer → JSON / reports.html`
 
-- 8 module logic lõi; 5 module tương thích import cũ; 7 file unit test với 58 test; 12 script hỗ trợ đặt tại `scripts/`.
+- 8 module logic lõi + 2 module dùng chung; 5 module tương thích import cũ; 8 file unit test với 60 test; 12 script hỗ trợ đặt tại `scripts/`.
 - Schema `1.0`: `identification`, `spatial_reference`, `extent`, `schema`, `statistics`, `quality` và `schema_version`.
 - GPKG có thể sinh nhiều bản ghi, mỗi layer một bản ghi. Raster sinh một bản ghi, thống kê/QA đọc band 1.
 - Batch cô lập ngoại lệ từng tệp; chỉ `ERROR` được tính trong `error_records`. `WARNING` vẫn thuộc số bản ghi vector/raster.
@@ -26,7 +26,7 @@ Công cụ CLI trích metadata và kiểm tra sơ bộ chất lượng GIS mỏ 
 
 ## Trạng thái đã kiểm chứng
 
-- **58/58 test PASS, không skip** sau tổ chức lại code, gồm 7 test tương thích/entrypoint mới; runtime QGIS: Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4**.
+- **60/60 test PASS, không skip** sau tổ chức lại code, gồm 7 test tương thích/entrypoint mới; runtime QGIS: Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4**.
 - Chạy mới bộ `data/03_error_cases`: **21/21** khớp status + rule; TP=23, FP=0, TN=2, FN=0. Kết quả thử lưu tạm, không ghi đè báo cáo đã lưu.
 - **7 phát hiện đã sửa** trong review, gồm mất lỗi QA vector, thiếu GeoTransform, raster xoay, thiếu cột bắt buộc, làm tròn NoData, mã CRS và báo cáo crash isolation.
 - Chưa có `environment.yml`; chưa có thư mục `data/ha_tu_gis_pilot_v1/` trong checkout này. Không suy ra dữ liệu gốc Tầng 3 hiện có chỉ từ báo cáo cũ.

@@ -1,7 +1,8 @@
 import json
 import math
 import os
-from src.spatial import pixel_size, raster_bounds
+from src.records import build_record, error_record, quality_block
+from src.spatial import crs_details, pixel_size, raster_bounds
 from typing import Optional
 from osgeo import gdal
 
@@ -25,58 +26,13 @@ class RasterMetadataExtractor:
         self.source_url = source_url
 
     def _build_error_record(self, rule_id: str, status: str, message: str) -> dict:
-        """Tạo bản ghi chuẩn schema khi gặp lỗi đọc tệp để không làm sập chương trình."""
-        dataset_name = os.path.splitext(os.path.basename(self.file_path))[0]
-        ext = os.path.splitext(self.file_path)[1].lower()
-        file_size_kb = (
-            round(os.path.getsize(self.file_path) / 1024, 2)
-            if os.path.isfile(self.file_path)
-            else 0
+        """Tạo lỗi đọc tệp theo schema chung, giữ mặc định của extractor."""
+        file_size_kb = round(os.path.getsize(self.file_path) / 1024, 2) if os.path.isfile(self.file_path) else 0
+        return error_record(
+            self.file_path, self.provenance_type, rule_id, status, message,
+            source_url=self.source_url, schema_version=self.SCHEMA_VERSION,
+            file_size_kb=file_size_kb, missing_georeference=True,
         )
-
-        return {
-            "schema_version": self.SCHEMA_VERSION,
-            "identification": {
-                "dataset_name": dataset_name,
-                "layer_name": None,
-                "file_path": self.file_path,
-                "file_format": ext.lstrip(".").upper() if ext else "UNKNOWN",
-                "file_size_kb": file_size_kb,
-                "provenance_type": self.provenance_type,
-                "source_url": self.source_url,
-            },
-            "spatial_reference": {
-                "crs_name": None,
-                "epsg_code": None,
-                "wkt": None,
-                "is_projected": False,
-                "units": None,
-            },
-            "extent": {"xmin": None, "ymin": None, "xmax": None, "ymax": None},
-            "schema": {"geometry_type": None, "has_z": None, "fields": []},
-            "statistics": {
-                "feature_count": None,
-                "raster_width": None,
-                "raster_height": None,
-                "band_count": None,
-                "data_type": None,
-                "pixel_resolution": None,
-                "nodata_value": None,
-                "min_value": None,
-                "max_value": None,
-            },
-            "quality": {
-                "missing_crs": True,
-                "empty_geometry_count": 0,
-                "invalid_geometry_count": 0,
-                "null_attributes_count": 0,
-                "duplicate_id_count": 0,
-                "missing_georeference": True,
-                "checks": [
-                    {"rule_id": rule_id, "status": status, "message": message}
-                ],
-            },
-        }
 
     def extract(self) -> dict:
         """Đọc tệp GeoTIFF an toàn, không crash khi gặp tệp lỗi hoặc không tồn tại."""
@@ -122,21 +78,8 @@ class RasterMetadataExtractor:
 
             # 4. Hệ tọa độ (CRS) - nếu thiếu giữ None, ghi cảnh báo R01
             srs = ds.GetSpatialRef()
-            if srs:
-                crs_name = srs.GetName()
-                auth_name = srs.GetAuthorityName(None)
-                auth_code = srs.GetAuthorityCode(None)
-                epsg_code = f"{auth_name}:{auth_code}" if auth_name and auth_code else None
-                wkt = srs.ExportToWkt()
-                is_projected = srs.IsProjected() == 1
-                units = (
-                    srs.GetLinearUnitsName()
-                    if is_projected
-                    else srs.GetAngularUnitsName()
-                )
-            else:
-                crs_name = epsg_code = wkt = units = None
-                is_projected = False
+            spatial_reference = crs_details(srs)
+            if not srs:
                 checks.append(
                     {
                         "rule_id": "R01",
@@ -176,51 +119,22 @@ class RasterMetadataExtractor:
             except Exception:
                 min_value = max_value = None
 
-            return {
-                "schema_version": self.SCHEMA_VERSION,
-                "identification": {
-                    "dataset_name": dataset_name,
-                    "layer_name": None,
-                    "file_path": self.file_path,
-                    "file_format": driver_name,
-                    "file_size_kb": file_size_kb,
-                    "provenance_type": self.provenance_type,
-                    "source_url": self.source_url,
-                },
-                "spatial_reference": {
-                    "crs_name": crs_name,
-                    "epsg_code": epsg_code,
-                    "wkt": wkt,
-                    "is_projected": is_projected,
-                    "units": units,
-                },
-                "extent": extent,
-                "schema": {
-                    "geometry_type": None,
-                    "has_z": None,
-                    "fields": [],
-                },
-                "statistics": {
-                    "feature_count": None,
-                    "raster_width": width,
-                    "raster_height": height,
-                    "band_count": band_count,
-                    "data_type": data_type,
-                    "pixel_resolution": pixel_resolution,
-                    "nodata_value": nodata_value,
-                    "min_value": min_value,
-                    "max_value": max_value,
-                },
-                "quality": {
-                    "missing_crs": srs is None,
-                    "empty_geometry_count": 0,
-                    "invalid_geometry_count": 0,
-                    "null_attributes_count": 0,
-                    "duplicate_id_count": 0,
-                    "missing_georeference": missing_georeference,
-                    "checks": checks,
-                },
-            }
+            record = build_record(
+                self.file_path, self.provenance_type, self.source_url,
+                schema_version=self.SCHEMA_VERSION, dataset_name=dataset_name,
+                file_format=driver_name, file_size_kb=file_size_kb,
+            )
+            record["spatial_reference"] = spatial_reference
+            record["extent"] = extent
+            record["statistics"].update(
+                raster_width=width, raster_height=height, band_count=band_count,
+                data_type=data_type, pixel_resolution=pixel_resolution,
+                nodata_value=nodata_value, min_value=min_value, max_value=max_value,
+            )
+            record["quality"] = quality_block(
+                missing_crs=srs is None, missing_georeference=missing_georeference, checks=checks,
+            )
+            return record
 
         except Exception as e:
             return self._build_error_record(

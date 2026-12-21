@@ -2,6 +2,23 @@
 from math import hypot
 
 
+def crs_details(srs) -> dict:
+    """Đọc CRS từ đối tượng spatial reference của OGR/GDAL; thiếu giữ None."""
+    if not srs:
+        return {"crs_name": None, "epsg_code": None, "wkt": None,
+                "is_projected": False, "units": None}
+    auth_name = srs.GetAuthorityName(None)
+    auth_code = srs.GetAuthorityCode(None)
+    projected = srs.IsProjected() == 1
+    return {
+        "crs_name": srs.GetName(),
+        "epsg_code": f"{auth_name}:{auth_code}" if auth_name and auth_code else None,
+        "wkt": srs.ExportToWkt(),
+        "is_projected": projected,
+        "units": srs.GetLinearUnitsName() if projected else srs.GetAngularUnitsName(),
+    }
+
+
 def pixel_size(transform) -> list[float]:
     """Độ dài hai vector pixel, kể cả affine có xoay hoặc xiên."""
     return [hypot(transform[1], transform[4]), hypot(transform[2], transform[5])]

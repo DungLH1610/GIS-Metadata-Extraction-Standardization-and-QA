@@ -31,9 +31,11 @@ Các package có `__init__.py` nhẹ, không nạp trước module con: [src](..
 
 Các module tương thích chỉ re-export class và chuyển tiếp demo cũ: [vector_extractor.py](../src/vector_extractor.py), [raster_extractor.py](../src/raster_extractor.py), [vector_quality_checker.py](../src/vector_quality_checker.py), [raster_quality_checker.py](../src/raster_quality_checker.py), [html_report_generator.py](../src/html_report_generator.py). Sửa implementation ở bảng C01–C08.
 
-C09: [spatial.py](../src/spatial.py), `pixel_size`/`raster_bounds`: affine raster dùng chung; test T14.
+C09: [spatial.py](../src/spatial.py), `crs_details`/`pixel_size`/`raster_bounds`: affine raster dùng chung; test T14.
 
-## T01–T14: test và công cụ thực nghiệm
+C10: [records.py](../src/records.py), `build_record`/`error_record`/`quality_block`: schema dùng chung; test T15.
+
+## T01–T15: test và công cụ thực nghiệm
 
 | ID | File | Mục đích |
 | --- | --- | --- |
@@ -42,6 +44,7 @@ C09: [spatial.py](../src/spatial.py), `pixel_size`/`raster_bounds`: affine raste
 | T03 | [test_batch_processor.py](../tests/test_batch_processor.py) | 7 test normalizer/batch/CLI |
 | T04 | [test_vector_quality_checker.py](../tests/test_vector_quality_checker.py) | 10 test vector QA |
 | T05 | [test_raster_quality_and_report.py](../tests/test_raster_quality_and_report.py) | 13 test raster QA/HTML/CLI |
+| T15 | [test_pipeline_contract.py](../tests/test_pipeline_contract.py) | 2 test hợp đồng record và cô lập lỗi giữa layer |
 | T14 | [test_regressions.py](../tests/test_regressions.py) | 10 test CR-01–CR-07 |
 | T13 | [test_entrypoints.py](../tests/test_entrypoints.py) | 7 test tương thích import/CLI/benchmark worker/evaluator |
 | T06 | [create_qa_vector_samples.py](../scripts/create_qa_vector_samples.py), [create_qa_raster_samples.py](../scripts/create_qa_raster_samples.py) | Sinh fixture QA, có ghi dữ liệu khi import |

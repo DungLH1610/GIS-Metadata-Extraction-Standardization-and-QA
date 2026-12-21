@@ -5,6 +5,7 @@
 ## Vị trí implementation
 
 - `extractors/vector.py`, `extractors/raster.py`: đọc metadata; `quality/vector.py`, `quality/raster.py`: QA; `reports/html.py`: báo cáo.
+- `records.py`: factory record/quality/lỗi độc lập; `spatial.py`: CRS và affine dùng chung.
 - `batch_processor.py`, `normalizer.py`, `cli.py`: điều phối và giao diện. `__main__.py` cho phép `python -m src`; `python src/cli.py` vẫn hoạt động.
 - `vector_extractor.py`, `raster_extractor.py`, `vector_quality_checker.py`, `raster_quality_checker.py`, `html_report_generator.py` ở gốc là adapter cho import/demo cũ, không chứa implementation riêng.
 - Các `__init__.py` không import sẵn GDAL hay module con; tìm và sửa logic tại đúng package thay vì adapter.
@@ -12,7 +13,7 @@
 ## Hợp đồng pipeline
 
 1. `cli.main(argv)` nhận `--input`, `--output`, `--html`, `--provenance`. Thành công vận hành trả `0`, lỗi đường dẫn/ghi báo cáo trả `1`; có lỗi QA trong dữ liệu vẫn có thể trả `0`.
-2. `BatchMetadataProcessor.run()` duyệt đệ quy, bỏ sidecar, phân tuyến theo phần mở rộng. File không hỗ trợ được ghi trong `batch_summary.unsupported_files`, không tạo dataset B02.
+2. `BatchMetadataProcessor.run()` điều phối `_iter_files` → `_process_file` → `_extract_records`, duyệt đệ quy, bỏ sidecar, phân tuyến theo phần mở rộng. File không hỗ trợ được ghi trong `batch_summary.unsupported_files`, không tạo dataset B02.
 3. `VectorMetadataExtractor.extract()` trả danh sách record theo layer; `RasterMetadataExtractor.extract()` trả một record. Lỗi đọc được biểu diễn trong `quality.checks`.
 4. Batch gọi QA nếu record đầu vector / record raster chưa có `ERROR`. `apply_to_records` ghép theo layer; `apply_to_record` thay khối quality.
 5. `MetadataNormalizer.normalize(record, data_type)` deepcopy, đổi tên format/unit/geometry, chuẩn đường dẫn `/`, thêm `identification.data_type`, lọc số không hữu hạn ở extent và một số thống kê.
@@ -20,6 +21,7 @@
 
 ## Dạng dữ liệu và cách đếm
 
+- Lỗi batch giữ ngoại lệ API cũ: không có `statistics.data_type`; lỗi extractor có khóa này. Không tự đồng nhất schema khi refactor.
 - Record: `schema_version="1.0"` + 6 khối. Xem [template](../metadata_schema_template.json); batch còn thêm `identification.data_type` chưa có trong template.
 - Batch: `schema_version`, `batch_summary`, `datasets`. `total_files_scanned` chỉ đếm file có phần mở rộng được hỗ trợ, kể cả file hỏng.
 - `total_records = vector_records + raster_records + error_records`; hai bộ đếm vector/raster loại record có `ERROR`, nhưng giữ record có `WARNING`/`INFO`.

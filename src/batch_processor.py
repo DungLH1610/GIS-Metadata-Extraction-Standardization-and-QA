@@ -6,6 +6,7 @@ from typing import Optional
 from src.extractors.raster import RasterMetadataExtractor
 from src.extractors.vector import VectorMetadataExtractor
 from src.normalizer import MetadataNormalizer
+from src.records import error_record
 from src.quality.raster import RasterQualityChecker
 from src.quality.vector import VectorQualityChecker
 
@@ -39,51 +40,13 @@ class BatchMetadataProcessor:
         return any(c.get("status") == "ERROR" for c in checks)
 
     def _build_batch_error_record(self, file_path: str, data_type: str, message: str) -> dict:
-        """Tạo bản ghi lỗi chuẩn 6 khối khi phát sinh ngoại lệ bất ngờ lúc xử lý tệp."""
-        dataset_name = os.path.splitext(os.path.basename(file_path))[0]
-        ext = os.path.splitext(file_path)[1].lower().lstrip(".").upper() or "UNKNOWN"
-        raw_record = {
-            "schema_version": self.SCHEMA_VERSION,
-            "identification": {
-                "dataset_name": dataset_name,
-                "layer_name": None,
-                "file_path": file_path,
-                "file_format": ext,
-                "file_size_kb": 0,
-                "provenance_type": self.provenance_type or "UNKNOWN",
-                "source_url": None,
-            },
-            "spatial_reference": {
-                "crs_name": None,
-                "epsg_code": None,
-                "wkt": None,
-                "is_projected": False,
-                "units": None,
-            },
-            "extent": {"xmin": None, "ymin": None, "xmax": None, "ymax": None},
-            "schema": {"geometry_type": None, "has_z": None, "fields": []},
-            "statistics": {
-                "feature_count": None,
-                "raster_width": None,
-                "raster_height": None,
-                "band_count": None,
-                "pixel_resolution": None,
-                "nodata_value": None,
-                "min_value": None,
-                "max_value": None,
-            },
-            "quality": {
-                "missing_crs": True,
-                "empty_geometry_count": 0,
-                "invalid_geometry_count": 0,
-                "null_attributes_count": 0,
-                "duplicate_id_count": 0,
-                "missing_georeference": data_type == "raster",
-                "checks": [
-                    {"rule_id": "B01", "status": "ERROR", "message": message}
-                ],
-            },
-        }
+        """Tạo lỗi batch bằng factory chung, giữ ngoại lệ schema của API cũ."""
+        raw_record = error_record(
+            file_path, self.provenance_type or "UNKNOWN", "B01", "ERROR", message,
+            schema_version=self.SCHEMA_VERSION, missing_georeference=data_type == "raster",
+        )
+        # Bản ghi lỗi batch cũ không có statistics.data_type; giữ nguyên hợp đồng.
+        raw_record["statistics"].pop("data_type")
         return MetadataNormalizer.normalize(raw_record, data_type=data_type)
 
     def _validate_input_dir(self) -> None:
@@ -95,71 +58,59 @@ class BatchMetadataProcessor:
                 f"Đường dẫn đầu vào phải là thư mục, không phải tệp: {self.input_dir}"
             )
 
-    def run(self) -> dict:
-        """Chạy quét đệ quy toàn bộ thư mục với cơ chế cô lập lỗi từng tệp."""
-        self._validate_input_dir()
+    def _iter_files(self):
+        """Duyệt tệp theo thứ tự cũ, bỏ sidecar trước khi phân tuyến."""
+        for root, _, files in os.walk(self.input_dir):
+            for filename in sorted(files):
+                ext = os.path.splitext(filename)[1].lower()
+                if not self._is_ignored_sidecar(filename, ext):
+                    yield os.path.join(root, filename), ext
 
+    def _extract_records(self, file_path: str, data_type: str) -> list[dict]:
+        """Trích metadata rồi ghép QA, giữ mặc định provenance từng extractor."""
+        kwargs = {"provenance_type": self.provenance_type} if self.provenance_type else {}
+        if data_type == "vector":
+            records = VectorMetadataExtractor(file_path, **kwargs).extract()
+            if records and not self._has_error(records[0]):
+                records = VectorQualityChecker(file_path).apply_to_records(records)
+            return records
+        record = RasterMetadataExtractor(file_path, **kwargs).extract()
+        if not self._has_error(record):
+            record = RasterQualityChecker(file_path).apply_to_record(record)
+        return [record]
+
+    def _process_file(self, file_path: str, data_type: str):
+        """Chuẩn hóa lần lượt để giữ các layer trước nếu layer sau phát sinh lỗi."""
+        for record in self._extract_records(file_path, data_type):
+            yield MetadataNormalizer.normalize(record, data_type=data_type)
+
+    def run(self) -> dict:
+        """Điều phối quét lô và đếm record; lỗi QA không làm dừng tệp kế tiếp."""
+        self._validate_input_dir()
         datasets = []
         unsupported_files = []
         total_files_scanned = 0
-        vector_records = 0
-        raster_records = 0
-        error_records = 0
-
-        for root, _, files in os.walk(self.input_dir):
-            for filename in sorted(files):
-                full_path = os.path.join(root, filename)
-                ext = os.path.splitext(filename)[1].lower()
-
-                if self._is_ignored_sidecar(filename, ext):
-                    continue
-
-                if ext in self.VECTOR_EXTENSIONS:
-                    total_files_scanned += 1
-                    try:
-                        kwargs = {"provenance_type": self.provenance_type} if self.provenance_type else {}
-                        raw_records = VectorMetadataExtractor(full_path, **kwargs).extract()
-                        if raw_records and not self._has_error(raw_records[0]):
-                            raw_records = VectorQualityChecker(full_path).apply_to_records(raw_records)
-                        for rec in raw_records:
-                            norm = MetadataNormalizer.normalize(rec, data_type="vector")
-                            datasets.append(norm)
-                            if self._has_error(norm):
-                                error_records += 1
-                            else:
-                                vector_records += 1
-                    except Exception as e:
-                        datasets.append(
-                            self._build_batch_error_record(
-                                full_path, "vector", f"Lỗi không mong muốn khi xử lý Vector: {e}"
-                            )
-                        )
-                        error_records += 1
-
-                elif ext in self.RASTER_EXTENSIONS:
-                    total_files_scanned += 1
-                    try:
-                        kwargs = {"provenance_type": self.provenance_type} if self.provenance_type else {}
-                        raw_record = RasterMetadataExtractor(full_path, **kwargs).extract()
-                        if not self._has_error(raw_record):
-                            raw_record = RasterQualityChecker(full_path).apply_to_record(raw_record)
-                        norm = MetadataNormalizer.normalize(raw_record, data_type="raster")
-                        datasets.append(norm)
-                        if self._has_error(norm):
-                            error_records += 1
-                        else:
-                            raster_records += 1
-                    except Exception as e:
-                        datasets.append(
-                            self._build_batch_error_record(
-                                full_path, "raster", f"Lỗi không mong muốn khi xử lý Raster: {e}"
-                            )
-                        )
-                        error_records += 1
-
-                else:
-                    unsupported_files.append(full_path.replace("\\", "/"))
-
+        counts = {"vector": 0, "raster": 0, "error": 0}
+        for full_path, ext in self._iter_files():
+            if ext in self.VECTOR_EXTENSIONS:
+                data_type = "vector"
+            elif ext in self.RASTER_EXTENSIONS:
+                data_type = "raster"
+            else:
+                unsupported_files.append(full_path.replace("\\", "/"))
+                continue
+            total_files_scanned += 1
+            try:
+                for record in self._process_file(full_path, data_type):
+                    datasets.append(record)
+                    counts["error" if self._has_error(record) else data_type] += 1
+            except Exception as exc:
+                # Bao cả bước đếm trạng thái, cùng ranh giới cô lập lỗi trước refactor.
+                datasets.append(self._build_batch_error_record(
+                    full_path, data_type,
+                    f"Lỗi không mong muốn khi xử lý {data_type.title()}: {exc}",
+                ))
+                counts["error"] += 1
         return {
             "schema_version": self.SCHEMA_VERSION,
             "batch_summary": {
@@ -167,9 +118,9 @@ class BatchMetadataProcessor:
                 "generated_at": datetime.now().isoformat(timespec="seconds"),
                 "total_files_scanned": total_files_scanned,
                 "total_records": len(datasets),
-                "vector_records": vector_records,
-                "raster_records": raster_records,
-                "error_records": error_records,
+                "vector_records": counts["vector"],
+                "raster_records": counts["raster"],
+                "error_records": counts["error"],
                 "unsupported_files": unsupported_files,
             },
             "datasets": datasets,

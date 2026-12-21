@@ -47,3 +47,11 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - CR-07: evaluator không tính ca MISSING là TN, báo độ phủ thực, bỏ kết luận crash isolation ghi cứng. Giữ hàm evaluate và các biến cấu hình/CLI cũ.
 - Giữ schema, chữ ký hàm/class, tham số và exit code. Các giá trị QA/metadata sai nói trên thay đổi có chủ đích. Cập nhật review/chỉ mục/context; chưa tái sinh fixture/báo cáo đã lưu.
 - Kiểm chứng: 58/58 test PASS, 0 skip; chạy mới bộ lỗi đạt 21/21 khớp, TP=23 FP=0 TN=2 FN=0, coverage 21/21, MISSING=0. Đầu ra trong thư mục tạm. Bộ batch_test_data nay có 5 ERROR thay vì 3 do phát hiện thêm thiếu cột bắt buộc, tổng vẫn 17 record. Patch đầu tiên không khớp một dòng, không áp dụng; đã đọc lại và sửa đúng. Commit local trên nhánh review, chưa push.
+
+## H006 — 2026-12-21 — Gom record/CRS và tách điều phối batch
+
+- Sau commit QA `e01587d`, thêm `src/records.py` dùng chung record, quality và lỗi; hai extractor dùng cùng hàm đọc CRS trong `src/spatial.py`. Giữ mặc định provenance, kiểu trả về, schema và chữ ký cũ; lỗi batch vẫn không có `statistics.data_type` như API trước đó.
+- Tách batch thành duyệt tệp, trích/ghép QA, chuẩn hóa từng record và điều phối/đếm. Giữ thứ tự, kiểm tra QA theo record đầu, record đã xử lý trước lỗi layer sau, và ranh giới cô lập ngoại lệ từng tệp gồm cả bước đếm.
+- Thêm 2 test hợp đồng: schema/mặc định/dict độc lập; lỗi chuẩn hóa layer giữa vẫn giữ layer trước và xử lý tệp kế tiếp. Suite 60/60 PASS, 0 skip; kiểm tra lại nhóm batch/pipeline sau rà soát phạm vi try-except.
+- Đối chiếu 55 record trên 4 bộ fixture (17 + 6 + 7 + 25) với snapshot tạm ở `e01587d`: đầu ra giống hoàn toàn sau bỏ timestamp. AST xác nhận 42 chữ ký hàm cũ không đổi. Snapshot nằm ngoài repo, không thay fixture/báo cáo.
+- Cập nhật context/chỉ mục. Một lệnh rg ban đầu dùng glob kiểu shell không chạy trên Windows; các tìm kiếm sau dùng `rg ... scripts -g '*.py'`. Commit local trên nhánh review; chưa push.
