@@ -10,6 +10,9 @@ from src.spatial import pixel_size
 
 gdal.UseExceptions()
 
+# Giới hạn mảng NumPy mỗi lượt đọc; không thay cache GDAL của tiến trình gọi.
+_WINDOW_SIZE = 512
+
 
 class RasterQualityChecker:
     """Kiểm tra chất lượng dữ liệu Raster (GeoTIFF) theo bộ luật R01 và RR01–RR04."""
@@ -126,13 +129,11 @@ class RasterQualityChecker:
                 return self._build_error_result(
                     "B01", "ERROR", "Không thể truy cập Band 1 của tệp Raster."
                 )
-            nodata_val = band.GetNoDataValue()
-            arr = band.ReadAsArray()
-            if arr is None or arr.size == 0:
+            nodata_ratio = self._check_band(band, width, height, checks)
+            if nodata_ratio is None:
                 return self._build_error_result(
                     "B01", "ERROR", "Không thể đọc dữ liệu pixel từ Band 1."
                 )
-            nodata_ratio = self._check_pixels(arr, nodata_val, checks)
         has_failure = any(c["status"] in ("WARNING", "ERROR") for c in checks)
         return {
             "file_path": self.file_path.replace("\\", "/"),
@@ -166,8 +167,33 @@ class RasterQualityChecker:
                 )
 
     def _check_pixels(self, arr, nodata_val, checks) -> float:
-        """RR03/RR04 trên band đã đọc; giữ tỷ lệ thực khi so ngưỡng."""
-        total_pixels = arr.size
+        """Giữ helper nhận mảng cũ; dùng cùng luật với luồng đọc từng cửa sổ."""
+        nodata_count, min_val, max_val = self._pixel_stats(arr, nodata_val)
+        return self._pixel_checks(arr.size, nodata_count, min_val, max_val, checks)
+
+    def _check_band(self, band, width, height, checks):
+        """Quét đủ band 1, chỉ giữ số đếm và cực trị giữa các cửa sổ."""
+        nodata_val = band.GetNoDataValue()
+        nodata_count = 0
+        min_val = max_val = None
+        for y in range(0, height, _WINDOW_SIZE):
+            rows = min(_WINDOW_SIZE, height - y)
+            for x in range(0, width, _WINDOW_SIZE):
+                cols = min(_WINDOW_SIZE, width - x)
+                arr = band.ReadAsArray(x, y, cols, rows)
+                if arr is None or arr.shape != (rows, cols):
+                    return None
+                count, low, high = self._pixel_stats(arr, nodata_val)
+                del arr
+                nodata_count += count
+                if low is not None:
+                    # Giữ kiểu NumPy tới cuối, tránh mất chính xác số nguyên lớn.
+                    min_val = low if min_val is None else np.minimum(min_val, low)
+                    max_val = high if max_val is None else np.maximum(max_val, high)
+        return self._pixel_checks(width * height, nodata_count, min_val, max_val, checks)
+
+    def _pixel_stats(self, arr, nodata_val):
+        """Thống kê một mảng; giữ cách nhận diện NoData/NaN cũ."""
         nodata_mask = np.zeros(arr.shape, dtype=bool)
         if nodata_val is not None:
             if np.isnan(nodata_val):
@@ -178,6 +204,13 @@ class RasterQualityChecker:
             nodata_mask |= np.isnan(arr)
 
         nodata_count = int(np.count_nonzero(nodata_mask))
+        valid_pixels = arr[~nodata_mask]
+        if valid_pixels.size == 0:
+            return nodata_count, None, None
+        return nodata_count, np.min(valid_pixels), np.max(valid_pixels)
+
+    def _pixel_checks(self, total_pixels, nodata_count, min_val, max_val, checks) -> float:
+        """RR03/RR04 tính một lần cho toàn ảnh, so ngưỡng trước khi làm tròn."""
         raw_ratio = (nodata_count / total_pixels) * 100.0
         nodata_ratio = round(raw_ratio, 2)
 
@@ -208,10 +241,9 @@ class RasterQualityChecker:
             )
 
         # RR04 - Ảnh phẳng bất thường (min == max trên các pixel hợp lệ)
-        valid_pixels = arr[~nodata_mask]
-        if valid_pixels.size > 0:
-            min_val = float(np.min(valid_pixels))
-            max_val = float(np.max(valid_pixels))
+        if min_val is not None:
+            min_val = float(min_val)
+            max_val = float(max_val)
             if min_val == max_val:
                 checks.append(
                     {

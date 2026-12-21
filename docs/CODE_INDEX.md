@@ -1,6 +1,6 @@
 # Chỉ mục code theo tác vụ
 
-Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09–C11 và T13–T19; vị trí mới dưới đây. Tìm theo symbol thay vì phụ thuộc số dòng dễ thay đổi.
+Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09–C11 và T13–T20; vị trí mới dưới đây. Tìm theo symbol thay vì phụ thuộc số dòng dễ thay đổi.
 
 ## Điểm vào context
 
@@ -25,7 +25,7 @@ Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09�
 | C03 | [extractors/vector.py](../src/extractors/vector.py): `VectorMetadataExtractor.extract`, `_extract_layer` | GPKG/SHP/GeoJSON, CRS, fields, extent, Z | T01 |
 | C04 | [extractors/raster.py](../src/extractors/raster.py): `RasterMetadataExtractor.extract` | GeoTIFF, GeoTransform, band 1, min/max | T02 |
 | C05 | [quality/vector.py](../src/quality/vector.py): `VectorQualityChecker.check`, `_evaluate_layer`, `apply_to_records` | R01/RV01–RV06, cột bắt buộc, ID, ghép theo layer | T04 |
-| C06 | [quality/raster.py](../src/quality/raster.py): `RasterQualityChecker.check`, `apply_to_record` | R01/RR01–RR04, NoData, resolution | T05 |
+| C06 | [quality/raster.py](../src/quality/raster.py): `RasterQualityChecker.check`, `apply_to_record` | R01/RR01–RR04, NoData, resolution, đọc theo cửa sổ | T05, T20 |
 | C07 | [normalizer.py](../src/normalizer.py): `MetadataNormalizer.normalize` | Format/unit/geometry, đường dẫn, NaN/Inf, data_type | T03 |
 | C08 | [reports/html.py](../src/reports/html.py): `HtmlReportGenerator.generate_html`, `save_html`, `generate_from_json_file` | HTML offline, badge, escape | T05 |
 
@@ -39,9 +39,9 @@ C10: [records.py](../src/records.py), `build_record`/`error_record`/`quality_blo
 
 C11: [constants.py](../src/constants.py), schema version/phần mở rộng dùng chung; class giữ set độc lập và override cũ; test T15.
 
-C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_checks`/`_evaluate_layer`. C06 tách `_check_spatial`, `_check_resolution`, `_check_pixels` dưới `_evaluate_dataset`; `check` giữ ranh giới ngoại lệ và vòng đời datasource.
+C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_checks`/`_evaluate_layer`. C06 tách `_check_spatial`, `_check_resolution`, `_check_band` dưới `_evaluate_dataset`; `_pixel_stats` gom số đếm/cực trị từng cửa sổ, `_pixel_checks` phát luật toàn ảnh, `_check_pixels` giữ helper cũ; `check` giữ ranh giới ngoại lệ và vòng đời datasource.
 
-## T01–T19: test và công cụ thực nghiệm
+## T01–T20: test và công cụ thực nghiệm
 
 | ID | File | Mục đích |
 | --- | --- | --- |
@@ -50,6 +50,7 @@ C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_che
 | T03 | [test_batch_processor.py](../tests/test_batch_processor.py) | 7 test normalizer/batch/CLI |
 | T04 | [test_vector_quality_checker.py](../tests/test_vector_quality_checker.py) | 10 test vector QA |
 | T05 | [test_raster_quality_and_report.py](../tests/test_raster_quality_and_report.py) | 13 test raster QA/HTML/CLI |
+| T20 | [test_raster_windows.py](../tests/test_raster_windows.py) | 6 test QA raster theo cửa sổ, biên ảnh, ngưỡng toàn ảnh, lỗi đọc và layout GeoTIFF |
 | T19 | [test_measurement.py](../tests/test_measurement.py) | 10 test crosscheck affine, độ phủ benchmark và worker cũ/mới |
 | T18 | [test_schema.py](../tests/test_schema.py), [SCHEMA.md](SCHEMA.md) | 6 test schema, ba dạng record và batch; schema tại [metadata](../schemas/metadata.schema.json), [batch](../schemas/batch.schema.json) |
 | T17 | [scripts/check.py](../scripts/check.py), [test_checks.py](../tests/test_checks.py) | Cổng môi trường/lint/test và 3 test runner |

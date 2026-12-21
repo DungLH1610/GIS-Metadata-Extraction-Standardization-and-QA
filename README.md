@@ -21,7 +21,7 @@
 │   ├── extractors/            # Đọc metadata vector/raster
 │   ├── quality/               # Luật QA vector/raster
 │   └── reports/               # Báo cáo HTML tĩnh
-├── tests/                     # 84 unit test + fixture/expected/output
+├── tests/                     # 90 unit test + fixture/expected/output
 ├── scripts/                   # 12 script sinh dữ liệu, đánh giá, benchmark/crosscheck
 ├── data/
 │   ├── 02_realistic_openpit/   # Tầng 2: Bộ dữ liệu bán mô phỏng OpenPit_Realistic_v1 (trên nền DEM Hà Tu)
@@ -73,7 +73,7 @@ python src/cli.py --input data/ha_tu_gis_pilot_v1/data/03_public --output output
 ```
 
 ## 5. Chạy kiểm thử và tái lập kết quả đánh giá
-- **Chạy toàn bộ 84 Unit Test tự động:**
+- **Chạy toàn bộ 90 Unit Test tự động:**
 ```bash
 python -B -X utf8 -m unittest discover -s tests -v
 ```
@@ -98,11 +98,11 @@ python scripts/crosscheck_raster.py
 
 ## 6. Tóm tắt kết quả kiểm thử chính
 
-Ngày 21/12/2026 đã xác minh **84/84 unit test** sau tổ chức lại code (gồm 43 test mới về tương thích, hồi quy, pipeline, generator, runner và schema), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả lịch sử. Lượt kiểm chứng mới được ghi riêng trong [VALIDATION.md](docs/VALIDATION.md); còn thiếu nguồn Tầng 3 và chưa có baseline hiệu năng cô lập. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
+Ngày 21/12/2026 đã xác minh **90/90 unit test** sau tổ chức lại code (gồm 49 test mới về tương thích, hồi quy, pipeline, generator, runner, schema, đo lường và đọc raster theo khối), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả lịch sử. Lượt kiểm chứng mới được ghi riêng trong [VALIDATION.md](docs/VALIDATION.md); còn thiếu nguồn Tầng 3 và chưa có baseline hiệu năng cô lập. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
 
 | Hạng mục kiểm thử | Kết quả đạt được |
 | :--- | :--- |
-| Unit Test toàn dự án | **84/84 PASS** |
+| Unit Test toàn dự án | **90/90 PASS** |
 | Phát hiện lỗi QA (21 ca EC01–EC21) | Precision **100%**, Recall **100%**, **21/21** ca khớp; pipeline chạy hoàn tất |
 | Tích hợp bán mô phỏng (`OpenPit_Realistic_v1`) | **9/9 bản ghi sạch** (4 định dạng, xác nhận `has_z: true`) |
 | Tương thích dữ liệu công khai Tầng 3 (`03_public`) | **9/9 bản ghi PASS** (3 hệ tọa độ khác nhau) |

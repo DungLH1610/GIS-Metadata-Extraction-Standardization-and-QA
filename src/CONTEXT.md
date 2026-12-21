@@ -5,7 +5,7 @@
 ## Vị trí implementation
 
 - `extractors/vector.py`, `extractors/raster.py`: đọc metadata; `quality/vector.py`, `quality/raster.py`: QA; `reports/html.py`: báo cáo.
-- Vector QA: `_layer_rules` lấy cấu hình, `_scan_features` duyệt một lượt, `_geometry_checks` xử lý RV03, `_evaluate_layer` tổng hợp. Raster QA: `check` quản lý mở/đóng tệp, `_evaluate_dataset` ghép `_check_spatial`, `_check_resolution`, `_check_pixels`.
+- Vector QA: `_layer_rules` lấy cấu hình, `_scan_features` duyệt một lượt, `_geometry_checks` xử lý RV03, `_evaluate_layer` tổng hợp. Raster QA: `check` quản lý mở/đóng tệp, `_evaluate_dataset` ghép `_check_spatial`, `_check_resolution`, `_check_band`; `_pixel_stats` thống kê từng cửa sổ, `_pixel_checks` phát luật một lần cho toàn ảnh. `_check_pixels` giữ helper nhận mảng cũ.
 - `constants.py`: schema version và phần mở rộng; class giữ set riêng và quyền override cũ.
 - `records.py`: factory record/quality/lỗi độc lập; `spatial.py`: CRS và affine dùng chung.
 - `batch_processor.py`, `normalizer.py`, `cli.py`: điều phối và giao diện. `__main__.py` cho phép `python -m src`; `python src/cli.py` vẫn hoạt động.
@@ -28,7 +28,7 @@
 - Batch: `schema_version`, `batch_summary`, `datasets`. `total_files_scanned` chỉ đếm file có phần mở rộng được hỗ trợ, kể cả file hỏng.
 - `total_records = vector_records + raster_records + error_records`; hai bộ đếm vector/raster loại record có `ERROR`, nhưng giữ record có `WARNING`/`INFO`.
 - Vector thô giữ tên driver/geometry OGR; normalizer đổi `GPKG→GeoPackage`, `GTiff→GeoTIFF`, `metre→meters`, `Line String→LineString`.
-- Raster dùng min/max chính xác band 1, resolution lấy độ dài vector pixel affine và làm tròn 4 chữ số. QA đọc cả band bằng NumPy; bộ nhớ tăng theo kích thước ảnh.
+- Raster dùng min/max chính xác band 1, resolution lấy độ dài vector pixel affine và làm tròn 4 chữ số. QA quét band 1 theo cửa sổ tối đa 512×512, giữ số đếm NoData và cực trị toàn ảnh. Mảng NumPy được giới hạn theo cửa sổ; cache/driver GDAL vẫn có thể dùng thêm RAM, code không thay cấu hình cache toàn tiến trình.
 - `nodata_ratio` nằm ở kết quả checker riêng, không được đưa vào record batch bởi `apply_to_record`.
 - Provenance mặc định: vector `SYNTHETIC`, raster `PUBLIC_ORIGINAL`. `--provenance` ghi đè cho toàn lô; CLI chưa đọc `provenance.csv` hay nhận `source_url`.
 

@@ -2,7 +2,7 @@
 
 Mốc: `a7735d7`. Đọc 8 module lõi, 5 file unit test; kiểm tra các luồng sinh/chấm dữ liệu và tái lập báo cáo liên quan. **CR-01–CR-07 đã sửa trên nhánh review; mô tả bên dưới lưu lại hiện tượng ở mốc ban đầu.** P1: ưu tiên cao vì có thể bỏ lỗi QA hoặc xuất metadata vị trí sai; P2: cần xử lý tiếp.
 
-Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng bên dưới là vị trí tại thời điểm phát hiện, tra theo symbol khi sửa. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite hiện có 84 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
+Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng bên dưới là vị trí tại thời điểm phát hiện, tra theo symbol khi sửa. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite hiện có 90 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
 
 ## Kết quả xác minh
 
@@ -101,7 +101,7 @@ Hướng xử lý: đếm MISSING riêng, kiểm tra coverage theo từng ca và
 - H012 đã thêm recipe `environment.yml`, runtime.json, công cụ ghim và runner kiểm tra; runtime QGIS đã xác minh. H017 đã tạo Conda mới đạt 74/74 test và xuất lockfile Windows 64-bit; xem [DEVELOPMENT.md](DEVELOPMENT.md).
 - Thiếu `data/ha_tu_gis_pilot_v1/`; chưa thể tái lập toàn bộ Tầng 3/crosscheck từ checkout này. Báo cáo cũ vẫn được giữ nguyên.
 - H013 bổ sung JSON Schema và test cho record thô/chuẩn hóa/lỗi batch. Template gốc giữ làm ví dụ thô; ví dụ chuẩn hóa riêng tại `schemas/normalized.example.json`. Xem [SCHEMA.md](SCHEMA.md).
-- Raster QA đọc cả band và tạo thêm mask/mảng pixel hợp lệ; chưa đánh giá lại giới hạn RAM ở raster lớn trong đợt này.
+- H021 chuyển raster QA sang cửa sổ tối đa 512×512, giữ nguyên kết quả trên 216 trường hợp pixel và 66 record pipeline. Mảng NumPy được giới hạn; cache/driver GDAL vẫn ảnh hưởng RAM tổng. Số đo trước/sau lưu riêng tại [VALIDATION.md](VALIDATION.md).
 - `provenance.csv` của bộ realistic dùng tên DEM khác file hiện có; chi tiết tại [data/CONTEXT.md](../data/CONTEXT.md).
 
 Trạng thái xác minh 2026-12-21: CR-01–CR-07 đã sửa; 10 test hồi quy mới trong [test_regressions.py](../tests/test_regressions.py). Chi tiết hành vi thay đổi và kiểm chứng nằm trong [HISTORY.md](../HISTORY.md), mục H005. Môi trường đã tái lập; các giới hạn nguồn dữ liệu/RAM nêu trên vẫn cần theo dõi. H015–H020 sửa phép đo RAM Windows, crosscheck affine và tỷ lệ benchmark ghi cứng; kết quả/phạm vi tại [VALIDATION.md](VALIDATION.md).

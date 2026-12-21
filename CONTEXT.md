@@ -8,7 +8,7 @@ Công cụ CLI trích metadata và kiểm tra sơ bộ chất lượng GIS mỏ 
 
 `python -m src → cli → BatchMetadataProcessor → extractors → quality → MetadataNormalizer → JSON / reports.html`
 
-- 8 module logic lõi + 3 module dùng chung; 5 module tương thích import cũ; 12 file unit test với 84 test; 13 script hỗ trợ đặt tại `scripts/`.
+- 8 module logic lõi + 3 module dùng chung; 5 module tương thích import cũ; 13 file unit test với 90 test; 13 script hỗ trợ đặt tại `scripts/`.
 - Schema `1.0`: `identification`, `spatial_reference`, `extent`, `schema`, `statistics`, `quality` và `schema_version`.
 - GPKG có thể sinh nhiều bản ghi, mỗi layer một bản ghi. Raster sinh một bản ghi, thống kê/QA đọc band 1.
 - Batch cô lập ngoại lệ từng tệp; chỉ `ERROR` được tính trong `error_records`. `WARNING` vẫn thuộc số bản ghi vector/raster.
@@ -26,10 +26,10 @@ Công cụ CLI trích metadata và kiểm tra sơ bộ chất lượng GIS mỏ 
 
 ## Trạng thái đã kiểm chứng
 
-- **84/84 test PASS, không skip** sau sửa lỗi/refactor, gồm kiểm thử tương thích, hồi quy, pipeline và generator; runtime QGIS: Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4**.
+- **90/90 test PASS, không skip** sau sửa lỗi/refactor, gồm kiểm thử tương thích, hồi quy, pipeline và generator; runtime QGIS: Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4**.
 - Chạy mới bộ `data/03_error_cases`: **21/21** khớp status + rule; TP=23, FP=0, TN=2, FN=0. Kết quả thử lưu tạm, không ghi đè báo cáo đã lưu.
 - **7 phát hiện đã sửa** trong review, gồm mất lỗi QA vector, thiếu GeoTransform, raster xoay, thiếu cột bắt buộc, làm tròn NoData, mã CRS và báo cáo crash isolation.
-- Đã có recipe `environment.yml` và runtime QGIS đã kiểm chứng; môi trường Conda mới cùng phiên bản đã đạt 84/84 test; có lockfile Windows 64-bit. Chưa có thư mục `data/ha_tu_gis_pilot_v1/` trong checkout này. Không suy ra dữ liệu gốc Tầng 3 hiện có chỉ từ báo cáo cũ.
+- Đã có recipe `environment.yml` và runtime QGIS đã kiểm chứng; môi trường Conda mới cùng phiên bản đã đạt 90/90 test; có lockfile Windows 64-bit. Chưa có thư mục `data/ha_tu_gis_pilot_v1/` trong checkout này. Không suy ra dữ liệu gốc Tầng 3 hiện có chỉ từ báo cáo cũ.
 - H020 chạy benchmark tuần tự 4 kịch bản × 3 lượt, độ phủ tệp đo được 100%; raster crosscheck 14/14, vector H016 40/40. [Kiểm chứng mới](docs/VALIDATION.md) ghi giới hạn cache/tiến trình nền; chưa phải thí nghiệm cache được kiểm soát. Môi trường báo cáo lịch sử khác runtime hiện tại.
 
 Thông tin sử dụng: [README.md](README.md). Phạm vi: [dac_ta_va_pham_vi.md](dac_ta_va_pham_vi.md). Lịch sử thao tác code: [HISTORY.md](HISTORY.md). Nhật ký luận văn: [nhat_ky_cong_viec.md](nhat_ky_cong_viec.md); chỉ đọc khi cần tiến độ/lịch sử.
