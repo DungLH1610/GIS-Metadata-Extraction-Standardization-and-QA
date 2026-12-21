@@ -35,9 +35,7 @@ class TestVectorMetadataExtractor(unittest.TestCase):
     def test_02_mine_boundary_matches_ground_truth(self):
         """Đối chiếu 100% thông số lớp mine_boundary với ground_truth.md."""
         results = VectorMetadataExtractor(self.GPKG_FILE).extract()
-        mine_layers = [
-            r for r in results if r["identification"]["layer_name"] == "mine_boundary"
-        ]
+        mine_layers = [r for r in results if r["identification"]["layer_name"] == "mine_boundary"]
         self.assertEqual(len(mine_layers), 1, "Không tìm thấy lớp mine_boundary")
         meta = mine_layers[0]
 

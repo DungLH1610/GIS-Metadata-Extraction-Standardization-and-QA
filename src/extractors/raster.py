@@ -1,10 +1,12 @@
 import json
 import math
 import os
+from typing import Optional
+
+from osgeo import gdal
+
 from src.records import build_record, error_record, quality_block
 from src.spatial import crs_details, pixel_size, raster_bounds
-from typing import Optional
-from osgeo import gdal
 
 gdal.UseExceptions()
 
@@ -27,20 +29,28 @@ class RasterMetadataExtractor:
 
     def _build_error_record(self, rule_id: str, status: str, message: str) -> dict:
         """Tạo lỗi đọc tệp theo schema chung, giữ mặc định của extractor."""
-        file_size_kb = round(os.path.getsize(self.file_path) / 1024, 2) if os.path.isfile(self.file_path) else 0
+        file_size_kb = (
+            round(os.path.getsize(self.file_path) / 1024, 2)
+            if os.path.isfile(self.file_path)
+            else 0
+        )
         return error_record(
-            self.file_path, self.provenance_type, rule_id, status, message,
-            source_url=self.source_url, schema_version=self.SCHEMA_VERSION,
-            file_size_kb=file_size_kb, missing_georeference=True,
+            self.file_path,
+            self.provenance_type,
+            rule_id,
+            status,
+            message,
+            source_url=self.source_url,
+            schema_version=self.SCHEMA_VERSION,
+            file_size_kb=file_size_kb,
+            missing_georeference=True,
         )
 
     def extract(self) -> dict:
         """Đọc tệp GeoTIFF an toàn, không crash khi gặp tệp lỗi hoặc không tồn tại."""
         # 1. Kiểm tra tệp tồn tại (luật B01)
         if not self.file_path or not os.path.isfile(self.file_path):
-            return self._build_error_record(
-                "B01", "ERROR", f"Không tìm thấy tệp: {self.file_path}"
-            )
+            return self._build_error_record("B01", "ERROR", f"Không tìm thấy tệp: {self.file_path}")
 
         # 2. Kiểm tra định dạng hỗ trợ (luật B02)
         ext = os.path.splitext(self.file_path)[1].lower()
@@ -120,26 +130,35 @@ class RasterMetadataExtractor:
                 min_value = max_value = None
 
             record = build_record(
-                self.file_path, self.provenance_type, self.source_url,
-                schema_version=self.SCHEMA_VERSION, dataset_name=dataset_name,
-                file_format=driver_name, file_size_kb=file_size_kb,
+                self.file_path,
+                self.provenance_type,
+                self.source_url,
+                schema_version=self.SCHEMA_VERSION,
+                dataset_name=dataset_name,
+                file_format=driver_name,
+                file_size_kb=file_size_kb,
             )
             record["spatial_reference"] = spatial_reference
             record["extent"] = extent
             record["statistics"].update(
-                raster_width=width, raster_height=height, band_count=band_count,
-                data_type=data_type, pixel_resolution=pixel_resolution,
-                nodata_value=nodata_value, min_value=min_value, max_value=max_value,
+                raster_width=width,
+                raster_height=height,
+                band_count=band_count,
+                data_type=data_type,
+                pixel_resolution=pixel_resolution,
+                nodata_value=nodata_value,
+                min_value=min_value,
+                max_value=max_value,
             )
             record["quality"] = quality_block(
-                missing_crs=srs is None, missing_georeference=missing_georeference, checks=checks,
+                missing_crs=srs is None,
+                missing_georeference=missing_georeference,
+                checks=checks,
             )
             return record
 
         except Exception as e:
-            return self._build_error_record(
-                "B01", "ERROR", f"Lỗi khi đọc tệp raster: {str(e)}"
-            )
+            return self._build_error_record("B01", "ERROR", f"Lỗi khi đọc tệp raster: {str(e)}")
         finally:
             ds = None  # Luôn giải phóng tài nguyên tệp
 

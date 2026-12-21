@@ -80,17 +80,13 @@ class TestVectorQualityChecker(unittest.TestCase):
 
         # Kiểm tra thêm trường hợp kiểu hình học không khớp kỳ vọng (Point nhưng kỳ vọng Polygon)
         empty_path = os.path.join(self.QA_DIR, "empty_geometry.gpkg")
-        res_unexpected = VectorQualityChecker(
-            empty_path, expected_geom_type="POLYGON"
-        ).check()[0]
+        res_unexpected = VectorQualityChecker(empty_path, expected_geom_type="POLYGON").check()[0]
         self.assertIn("RV03", [c["rule_id"] for c in res_unexpected["quality"]["checks"]])
 
     def test_06_rule_rv04_null_attributes(self):
         """Luật RV04: Đếm chính xác 2 giá trị NULL ở các trường bắt buộc."""
         path = os.path.join(self.QA_DIR, "null_attributes.gpkg")
-        res = VectorQualityChecker(
-            path, required_fields=["road_id", "status"]
-        ).check()[0]
+        res = VectorQualityChecker(path, required_fields=["road_id", "status"]).check()[0]
         self.assertEqual(res["status"], "FAIL")
         self.assertEqual(res["quality"]["null_attributes_count"], 2)
         rules = [c["rule_id"] for c in res["quality"]["checks"]]

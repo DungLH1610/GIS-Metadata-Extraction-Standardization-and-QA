@@ -3,6 +3,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.devtools/
+.ruff_cache/
 
 # Local CLI outputs and generated benchmark workloads
 /output/

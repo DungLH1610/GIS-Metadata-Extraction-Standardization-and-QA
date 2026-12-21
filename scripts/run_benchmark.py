@@ -26,6 +26,7 @@ NUM_RUNS = 3
 def get_peak_ram_mb() -> float | None:
     """Đọc Peak Working Set RAM (MB) của tiến trình hiện tại trên Windows (bao gồm cả C++ GDAL)."""
     try:
+
         class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
             _fields_ = [
                 ("cb", ctypes.c_ulong),
@@ -43,9 +44,7 @@ def get_peak_ram_mb() -> float | None:
         counters = PROCESS_MEMORY_COUNTERS()
         counters.cb = ctypes.sizeof(counters)
         h_proc = ctypes.windll.kernel32.GetCurrentProcess()
-        if ctypes.windll.psapi.GetProcessMemoryInfo(
-            h_proc, ctypes.byref(counters), counters.cb
-        ):
+        if ctypes.windll.psapi.GetProcessMemoryInfo(h_proc, ctypes.byref(counters), counters.cb):
             return round(counters.PeakWorkingSetSize / (1024 * 1024), 2)
     except Exception:
         pass
@@ -153,7 +152,9 @@ def run_all_benchmarks() -> None:
     for sc in scenarios:
         name = sc["batch_name"]
         in_dir = sc["directory"]
-        print(f"\n>> Đang đo kịch bản [{name}] ({sc['total_gis_datasets']} dataset, {sc['total_size_mb']} MB)...")
+        print(
+            f"\n>> Đang đo kịch bản [{name}] ({sc['total_gis_datasets']} dataset, {sc['total_size_mb']} MB)..."
+        )
 
         trials = []
         for r in range(1, NUM_RUNS + 1):

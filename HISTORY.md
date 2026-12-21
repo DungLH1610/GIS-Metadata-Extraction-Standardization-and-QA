@@ -88,3 +88,11 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Đề xuất theo phạm vi H009: Low/Light cho format/import/tài liệu; Medium cho môi trường, gom hằng và thực hiện vòng dọn; High cho schema, tương thích và ca lỗi khó. Chưa thấy cần Extra High/Max cho phạm vi hiện tại. Đây là đánh giá công việc, không phải cam kết benchmark giữa các mức.
 - Phiên hiện tại không có công cụ đổi model/mức suy luận của chính phiên đang chạy; người dùng chọn trong giao diện hoặc /model ở CLI. Có thể cấu hình model/mức riêng khi người dùng yêu cầu giao việc cho agent phụ; chưa tạo agent hay đổi thiết lập.
 - Chưa triển khai phần dọn mới, chưa chạy lại test. Chỉ lưu tư vấn vào HISTORY và commit local; chưa push.
+
+## H011 — 2026-12-21 — Cấu hình lint/format và chuẩn hóa mã nguồn
+
+- Người dùng duyệt thực hiện H009 theo thứ tự, đang chọn Medium; yêu cầu báo nếu cần đổi mức. Chưa phát sinh nhu cầu nâng mức, không đổi thiết lập model và không dùng agent phụ.
+- Thêm `pyproject.toml` cho Ruff (E4/E7/E9/F/I, dòng 100 ký tự, target Python 3.10), `.editorconfig`, `.gitattributes`; ngoại lệ E402 giới hạn ở entrypoint cần bootstrap sys.path. Không renormalize dữ liệu GIS/báo cáo cũ.
+- Cài công cụ vào `.devtools` riêng trong repo, không thay Python/QGIS hệ thống; thêm ignore. Lần tải đầu bị sandbox chặn socket, lần chạy với quyền mạng được duyệt đã thành công. Ghim Ruff 0.17.8, jsonschema 4.26.0 và dependency trong `requirements-dev.txt`; jsonschema chuẩn bị cho bước hợp đồng schema.
+- Ruff sửa 22 vấn đề: sắp xếp import, bỏ import Union không dùng và tiền tố f của chuỗi hằng; định dạng 31 file. Giữ tên/API, nội dung thông báo và thứ tự xử lý. Nguồn cấu hình: https://docs.astral.sh/ruff/configuration/.
+- Kiểm chứng: Ruff check PASS, format check 55 file PASS; AST 55 file giống trước sau khi bỏ import và quy chuỗi f hằng về chuỗi thường; suite QGIS **63/63 PASS, 0 skip**. Cập nhật quy ước/context, commit local trên nhánh review; chưa push.

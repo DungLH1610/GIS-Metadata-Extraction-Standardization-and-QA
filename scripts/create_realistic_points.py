@@ -1,4 +1,5 @@
 import os
+
 import numpy as np
 from osgeo import gdal, ogr, osr
 
@@ -142,7 +143,9 @@ def main() -> None:
 
     gpkg_ds = None
     print(f"Đã tạo {min(len(blast_candidates), 30)} lỗ khoan tại: {GEOJSON_PATH}")
-    print(f"Đã tạo {min(len(survey_candidates), 15)} điểm khảo sát 2.5D (PointZ) trong: {GPKG_PATH}")
+    print(
+        f"Đã tạo {min(len(survey_candidates), 15)} điểm khảo sát 2.5D (PointZ) trong: {GPKG_PATH}"
+    )
 
 
 if __name__ == "__main__":

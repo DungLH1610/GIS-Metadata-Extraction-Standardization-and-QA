@@ -35,9 +35,7 @@ BATCH_CONFIGS = [
 def verify_sources_exist() -> None:
     missing = [p for _, p in VALID_SOURCES + ERROR_SOURCES if not os.path.isfile(p)]
     if missing:
-        raise FileNotFoundError(
-            "Thiếu tệp nguồn để nhân bản Benchmark:\n- " + "\n- ".join(missing)
-        )
+        raise FileNotFoundError("Thiếu tệp nguồn để nhân bản Benchmark:\n- " + "\n- ".join(missing))
 
 
 def copy_dataset(src_path: str, dest_dir: str, new_stem: str) -> None:

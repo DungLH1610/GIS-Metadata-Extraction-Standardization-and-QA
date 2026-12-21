@@ -18,6 +18,7 @@
 - Phạm vi: CLI Python, GIS mỏ lộ thiên 2D/2.5D, GPKG/SHP/GeoJSON/GeoTIFF. Chi tiết: [đặc tả](dac_ta_va_pham_vi.md).
 - Chạy lệnh tại gốc repository. Dùng Python có `osgeo` và `numpy`; cách chạy đã xác minh nằm trong [tests/CONTEXT.md](tests/CONTEXT.md).
 - Khi sửa logic, chạy test liên quan; chạy đủ suite nếu thay pipeline/schema. Phân biệt lỗi môi trường, test thất bại và test bị skip.
+- Lint/format theo `pyproject.toml`, UTF-8/newline theo `.editorconfig` và `.gitattributes`. Giữ ngoại lệ bootstrap import của entrypoint cũ; không dùng autofix không an toàn.
 - Dùng `-B` khi chạy Python để hạn chế bytecode thừa; cache đã được bỏ khỏi Git và ignore. Đặt đầu ra thử nghiệm trong thư mục tạm, ngoài thư mục GIS đầu vào.
 - Giữ nguyên fixture, ground truth và báo cáo thực nghiệm trừ khi tác vụ yêu cầu cập nhật chúng. Script sinh dữ liệu có thể xóa/ghi đè dữ liệu cũ.
 

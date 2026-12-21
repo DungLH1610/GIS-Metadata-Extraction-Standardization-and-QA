@@ -1,4 +1,5 @@
 import os
+
 import numpy as np
 from osgeo import gdal, osr
 
@@ -79,7 +80,9 @@ def main() -> None:
     create_geotiff("raster_no_crs.tif", gradient_data, geotransform=normal_gt, projection_wkt=None)
     # 4. RR01 (+ R01) - Thiếu cả Georeference lẫn CRS
     create_geotiff("raster_no_georef.tif", gradient_data, geotransform=None, projection_wkt=None)
-    create_geotiff("raster_abnormal_res.tif", gradient_data, geotransform=abnormal_gt, projection_wkt=utm_wkt)
+    create_geotiff(
+        "raster_abnormal_res.tif", gradient_data, geotransform=abnormal_gt, projection_wkt=utm_wkt
+    )
     create_geotiff(
         "raster_all_nodata.tif",
         all_nodata,
@@ -87,7 +90,9 @@ def main() -> None:
         projection_wkt=utm_wkt,
         nodata=-9999.0,
     )
-    create_geotiff("raster_constant.tif", constant_data, geotransform=normal_gt, projection_wkt=utm_wkt)
+    create_geotiff(
+        "raster_constant.tif", constant_data, geotransform=normal_gt, projection_wkt=utm_wkt
+    )
     print(f"Đã tạo thành công 7 tệp Test Case Raster tại: {OUT_DIR}")
 
 

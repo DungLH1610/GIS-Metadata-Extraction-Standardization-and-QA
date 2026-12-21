@@ -119,7 +119,9 @@ def evaluate() -> None:
 
     print("\n--- CHỈ SỐ ĐỊNH LƯỢNG ---")
     print(f"Tổng số ca khớp hoàn toàn : {exact_case_matches}/{total_cases}")
-    print(f"Số ca có kết quả         : {covered_cases}/{total_cases} ({coverage:.2f}%) | MISSING = {missing_cases}")
+    print(
+        f"Số ca có kết quả         : {covered_cases}/{total_cases} ({coverage:.2f}%) | MISSING = {missing_cases}"
+    )
     print(f"TP = {tp} | FP = {fp} | TN = {tn} | FN = {fn}")
     print(f"Precision (Độ chính xác)  : {precision:.2f}% (Mục tiêu >= 90%)")
     print(f"Recall (Độ nhạy)          : {recall:.2f}% (Mục tiêu >= 90%)")

@@ -1,5 +1,6 @@
 import json
 import os
+
 from osgeo import ogr, osr
 
 ogr.UseExceptions()
@@ -13,7 +14,9 @@ def get_utm48n():
     return srs
 
 
-def create_gpkg(filename: str, layer_name: str, geom_type, srs, fields: list[tuple], features: list[tuple]):
+def create_gpkg(
+    filename: str, layer_name: str, geom_type, srs, fields: list[tuple], features: list[tuple]
+):
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, filename)
     if os.path.exists(path):

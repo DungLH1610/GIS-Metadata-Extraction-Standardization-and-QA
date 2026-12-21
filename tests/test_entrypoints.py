@@ -5,12 +5,11 @@ import importlib
 import importlib.util
 import io
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-
+from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
@@ -52,14 +51,18 @@ class TestEntrypoints(unittest.TestCase):
             input_dir.mkdir()
             # Một vector nhỏ giúp kiểm tra CLI thực sự đi qua extractor/QA.
             (input_dir / "point.geojson").write_text(
-                json.dumps({
-                    "type": "FeatureCollection",
-                    "features": [{
-                        "type": "Feature",
-                        "properties": {"id": 1},
-                        "geometry": {"type": "Point", "coordinates": [107.1, 21.0]},
-                    }],
-                }),
+                json.dumps(
+                    {
+                        "type": "FeatureCollection",
+                        "features": [
+                            {
+                                "type": "Feature",
+                                "properties": {"id": 1},
+                                "geometry": {"type": "Point", "coordinates": [107.1, 21.0]},
+                            }
+                        ],
+                    }
+                ),
                 encoding="utf-8",
             )
             reports = []
@@ -68,8 +71,15 @@ class TestEntrypoints(unittest.TestCase):
                     out_json = Path(tmp) / f"report_{idx}.json"
                     out_html = Path(tmp) / f"report_{idx}.html"
                     result = self.run_python(
-                        *entrypoint, "--input", input_dir, "--output", out_json,
-                        "--html", out_html, "--provenance", "SYNTHETIC",
+                        *entrypoint,
+                        "--input",
+                        input_dir,
+                        "--output",
+                        out_json,
+                        "--html",
+                        out_html,
+                        "--provenance",
+                        "SYNTHETIC",
                     )
                     self.assertEqual(result.returncode, 0, result.stderr)
                     report = json.loads(out_json.read_text(encoding="utf-8"))
@@ -86,7 +96,11 @@ class TestEntrypoints(unittest.TestCase):
                 with self.subTest(entrypoint=entrypoint):
                     output = Path(tmp) / "result.json"
                     result = self.run_python(
-                        *entrypoint, "--input", Path(tmp) / "missing", "--output", output,
+                        *entrypoint,
+                        "--input",
+                        Path(tmp) / "missing",
+                        "--output",
+                        output,
                     )
                     self.assertEqual(result.returncode, 1, result.stderr)
                     self.assertFalse(output.exists())
@@ -100,8 +114,14 @@ class TestEntrypoints(unittest.TestCase):
             for script in ("scripts/run_benchmark.py", "tests/run_benchmark.py"):
                 with self.subTest(script=script):
                     result = self.run_python(
-                        script, "--worker", "--input", input_dir,
-                        "--out-json", out_json, "--out-html", out_html,
+                        script,
+                        "--worker",
+                        "--input",
+                        input_dir,
+                        "--out-json",
+                        out_json,
+                        "--out-html",
+                        out_html,
                     )
                     self.assertEqual(result.returncode, 0, result.stderr)
                     payload = next(
@@ -115,17 +135,30 @@ class TestEntrypoints(unittest.TestCase):
 
     def test_cli_preserves_options_and_defaults(self):
         parser = build_parser()
-        for flags in (("-i", "input", "-o", "output"),
-                      ("--input", "input", "--output", "output")):
+        for flags in (("-i", "input", "-o", "output"), ("--input", "input", "--output", "output")):
             args = parser.parse_args(flags)
-            self.assertEqual(vars(args), {
-                "input": "input", "output": "output", "html": None, "provenance": None,
-            })
+            self.assertEqual(
+                vars(args),
+                {
+                    "input": "input",
+                    "output": "output",
+                    "html": None,
+                    "provenance": None,
+                },
+            )
         for provenance in ("SYNTHETIC", "PUBLIC_ORIGINAL", "PUBLIC_DERIVED"):
-            args = parser.parse_args([
-                "-i", "input", "-o", "output", "--html", "report.html",
-                "--provenance", provenance,
-            ])
+            args = parser.parse_args(
+                [
+                    "-i",
+                    "input",
+                    "-o",
+                    "output",
+                    "--html",
+                    "report.html",
+                    "--provenance",
+                    provenance,
+                ]
+            )
             self.assertEqual(args.html, "report.html")
             self.assertEqual(args.provenance, provenance)
 
@@ -138,7 +171,8 @@ class TestEntrypoints(unittest.TestCase):
 
     def test_legacy_evaluator_preserves_configurable_paths(self):
         spec = importlib.util.spec_from_file_location(
-            "legacy_evaluator", ROOT_DIR / "tests/evaluate_error_cases.py",
+            "legacy_evaluator",
+            ROOT_DIR / "tests/evaluate_error_cases.py",
         )
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -148,12 +182,22 @@ class TestEntrypoints(unittest.TestCase):
             summary = Path(tmp) / "summary.md"
             expected.write_text(
                 "case_id,relative_path,expected_status,expected_rules\n"
-                "CUSTOM,sample.geojson,PASS,\n", encoding="utf-8",
+                "CUSTOM,sample.geojson,PASS,\n",
+                encoding="utf-8",
             )
-            actual.write_text(json.dumps({"datasets": [{
-                "identification": {"file_path": "sample.geojson"},
-                "quality": {"checks": []},
-            }]}), encoding="utf-8")
+            actual.write_text(
+                json.dumps(
+                    {
+                        "datasets": [
+                            {
+                                "identification": {"file_path": "sample.geojson"},
+                                "quality": {"checks": []},
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
             module.EXPECTED_CSV = str(expected)
             module.ACTUAL_JSON = str(actual)
             module.SUMMARY_MD = str(summary)

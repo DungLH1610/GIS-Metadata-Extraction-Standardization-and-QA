@@ -4,6 +4,8 @@ Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: *
 
 ## Chạy test
 
+Lint/format dùng [pyproject.toml](../pyproject.toml), công cụ ghim tại [requirements-dev.txt](../requirements-dev.txt). Có thể cài bằng Python GIS vào thư mục local không theo dõi Git: `python -m pip install --target .devtools -r requirements-dev.txt`. Trên Windows, chạy `.devtools/bin/ruff.exe check src scripts tests` và `.devtools/bin/ruff.exe format --check src scripts tests`; chỉ bỏ `--check` khi chủ động định dạng. Lượt H011: 22 lỗi lint đã sửa, 55 file đúng format, 63/63 test PASS.
+
 Nếu Python trên PATH đã có `osgeo` và `numpy`:
 
 ```powershell

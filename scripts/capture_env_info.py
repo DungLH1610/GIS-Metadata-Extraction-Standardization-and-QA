@@ -4,12 +4,14 @@ import os
 import platform
 import sys
 from datetime import datetime
+
 from osgeo import gdal
 
 
 def get_total_ram_gb() -> float | None:
     """Lấy tổng dung lượng RAM vật lý (GB) trên Windows không cần thư viện ngoài."""
     try:
+
         class MEMORYSTATUSEX(ctypes.Structure):
             _fields_ = [
                 ("dwLength", ctypes.c_ulong),
@@ -26,7 +28,7 @@ def get_total_ram_gb() -> float | None:
         mem = MEMORYSTATUSEX()
         mem.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
         ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(mem))
-        return round(mem.ullTotalPhys / (1024 ** 3), 2)
+        return round(mem.ullTotalPhys / (1024**3), 2)
     except Exception:
         return None
 

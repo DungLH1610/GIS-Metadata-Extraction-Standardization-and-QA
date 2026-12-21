@@ -1,9 +1,11 @@
 import json
 import os
+
 import numpy as np
 from osgeo import gdal
-from src.spatial import pixel_size
+
 from src.records import quality_block
+from src.spatial import pixel_size
 
 gdal.UseExceptions()
 
@@ -25,17 +27,14 @@ class RasterQualityChecker:
 
     def _build_error_result(self, rule_id: str, status: str, message: str) -> dict:
         """Tạo kết quả lỗi chuẩn 7 khóa khối quality khi không thể đọc tệp Raster."""
-        safe_path = (
-            self.file_path.replace("\\", "/")
-            if isinstance(self.file_path, str)
-            else ""
-        )
+        safe_path = self.file_path.replace("\\", "/") if isinstance(self.file_path, str) else ""
         return {
             "file_path": safe_path,
             "status": "FAIL",
             "nodata_ratio": None,
             "quality": quality_block(
-                missing_crs=True, missing_georeference=True,
+                missing_crs=True,
+                missing_georeference=True,
                 checks=[{"rule_id": rule_id, "status": status, "message": message}],
             ),
         }
@@ -86,12 +85,22 @@ class RasterQualityChecker:
         except Exception:
             srs = None
         if srs is None:
-            checks.append({"rule_id": "R01", "status": "WARNING",
-                           "message": "Tệp Raster không khai báo hệ tọa độ (CRS)."})
+            checks.append(
+                {
+                    "rule_id": "R01",
+                    "status": "WARNING",
+                    "message": "Tệp Raster không khai báo hệ tọa độ (CRS).",
+                }
+            )
         gt = ds.GetGeoTransform(can_return_null=True)
         if gt is None:
-            checks.append({"rule_id": "RR01", "status": "ERROR",
-                           "message": "Tệp Raster thiếu tham chiếu địa lý affine (GeoTransform)."})
+            checks.append(
+                {
+                    "rule_id": "RR01",
+                    "status": "ERROR",
+                    "message": "Tệp Raster thiếu tham chiếu địa lý affine (GeoTransform).",
+                }
+            )
         else:
             self._check_resolution(gt, checks)
         return srs is None, gt is None
@@ -103,24 +112,34 @@ class RasterQualityChecker:
         missing_crs, missing_georeference = self._check_spatial(ds, checks)
         nodata_ratio = 0.0
         if width <= 0 or height <= 0 or band_count <= 0:
-            checks.append({"rule_id": "RR04", "status": "WARNING",
-                           "message": f"Kích thước ảnh hoặc số band bất thường ({width}x{height}, bands={band_count})."})
+            checks.append(
+                {
+                    "rule_id": "RR04",
+                    "status": "WARNING",
+                    "message": f"Kích thước ảnh hoặc số band bất thường ({width}x{height}, bands={band_count}).",
+                }
+            )
         else:
             band = ds.GetRasterBand(1)
             if band is None:
-                return self._build_error_result("B01", "ERROR", "Không thể truy cập Band 1 của tệp Raster.")
+                return self._build_error_result(
+                    "B01", "ERROR", "Không thể truy cập Band 1 của tệp Raster."
+                )
             nodata_val = band.GetNoDataValue()
             arr = band.ReadAsArray()
             if arr is None or arr.size == 0:
-                return self._build_error_result("B01", "ERROR", "Không thể đọc dữ liệu pixel từ Band 1.")
+                return self._build_error_result(
+                    "B01", "ERROR", "Không thể đọc dữ liệu pixel từ Band 1."
+                )
             nodata_ratio = self._check_pixels(arr, nodata_val, checks)
         has_failure = any(c["status"] in ("WARNING", "ERROR") for c in checks)
         return {
             "file_path": self.file_path.replace("\\", "/"),
             "status": "FAIL" if has_failure else "PASS",
             "nodata_ratio": nodata_ratio,
-            "quality": quality_block(missing_crs=missing_crs,
-                                     missing_georeference=missing_georeference, checks=checks),
+            "quality": quality_block(
+                missing_crs=missing_crs, missing_georeference=missing_georeference, checks=checks
+            ),
         }
 
     def _check_resolution(self, gt, checks) -> None:
@@ -144,7 +163,6 @@ class RasterQualityChecker:
                         "message": f"Tỷ lệ độ phân giải X/Y bất thường ({round(res_x, 4)} vs {round(res_y, 4)}).",
                     }
                 )
-
 
     def _check_pixels(self, arr, nodata_val, checks) -> float:
         """RR03/RR04 trên band đã đọc; giữ tỷ lệ thực khi so ngưỡng."""
@@ -203,7 +221,6 @@ class RasterQualityChecker:
                 )
 
         return nodata_ratio
-
 
     def apply_to_record(self, record: dict) -> dict:
         """Gắn khối quality vào bản ghi metadata sinh ra từ RasterMetadataExtractor."""

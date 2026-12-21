@@ -38,9 +38,7 @@ class TestWeek5BatchAndCLI(unittest.TestCase):
 
         self.assertEqual(norm["identification"]["data_type"], "vector")
         self.assertEqual(norm["identification"]["file_format"], "Shapefile")
-        self.assertEqual(
-            norm["identification"]["file_path"], "tests/batch_test_data/test_mine.shp"
-        )
+        self.assertEqual(norm["identification"]["file_path"], "tests/batch_test_data/test_mine.shp")
         self.assertEqual(norm["spatial_reference"]["units"], "meters")
         self.assertEqual(norm["schema"]["geometry_type"], "LineString")
         self.assertIsNone(norm["extent"]["xmin"])
@@ -63,9 +61,7 @@ class TestWeek5BatchAndCLI(unittest.TestCase):
 
         # 2. Đọc được đủ 4 định dạng chuẩn hóa
         formats_found = {
-            d["identification"]["file_format"]
-            for d in datasets
-            if not d["quality"]["checks"]
+            d["identification"]["file_format"] for d in datasets if not d["quality"]["checks"]
         }
         for expected_fmt in ("GeoPackage", "Shapefile", "GeoJSON", "GeoTIFF"):
             self.assertIn(expected_fmt, formats_found)
@@ -130,9 +126,7 @@ class TestWeek5BatchAndCLI(unittest.TestCase):
         """Kiểm tra CLI không crash khi truyền thư mục sai, trả về mã lỗi 1."""
         with tempfile.TemporaryDirectory() as tmp_dir:
             out_file = os.path.join(tmp_dir, "err.json")
-            exit_code = cli_main(
-                ["--input", "tests/thu_muc_ao", "--output", out_file]
-            )
+            exit_code = cli_main(["--input", "tests/thu_muc_ao", "--output", out_file])
             self.assertEqual(exit_code, 1)
             self.assertFalse(os.path.exists(out_file))
 

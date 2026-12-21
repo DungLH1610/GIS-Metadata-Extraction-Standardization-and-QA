@@ -12,8 +12,7 @@ def classify_result(checks: list[dict]) -> tuple[str, str]:
 
     statuses = {c.get("status") for c in checks}
     details = "; ".join(
-        f"[{c.get('rule_id')}-{c.get('status')}] {c.get('message', '')}"
-        for c in checks
+        f"[{c.get('rule_id')}-{c.get('status')}] {c.get('message', '')}" for c in checks
     )
 
     if "ERROR" in statuses:
@@ -72,9 +71,7 @@ def main() -> None:
         result_label, problem = classify_result(checks)
         # Tránh làm vỡ bảng Markdown nếu thông báo có ký tự '|'
         problem = problem.replace("|", "/")
-        lines.append(
-            f"| {label} | {fmt} | `{crs}` | {scale} | **{result_label}** | {problem} |"
-        )
+        lines.append(f"| {label} | {fmt} | `{crs}` | {scale} | **{result_label}** | {problem} |")
 
     with open(OUTPUT_MD, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

@@ -1,0 +1,10 @@
+# Chỉ chuẩn hóa mã nguồn/cấu hình; không renormalize dữ liệu GIS và bằng chứng cũ.
+*.py text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+.editorconfig text eol=lf
+.gitattributes text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

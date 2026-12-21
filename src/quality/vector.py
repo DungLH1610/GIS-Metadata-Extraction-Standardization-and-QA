@@ -2,7 +2,9 @@ import json
 import os
 from copy import deepcopy
 from typing import Optional
+
 from osgeo import ogr
+
 from src.records import quality_block
 
 ogr.UseExceptions()
@@ -53,9 +55,7 @@ class VectorQualityChecker:
             return checks, has_critical_missing
 
         base_path = os.path.splitext(self.file_path)[0]
-        missing_critical = [
-            ext for ext in (".shx", ".dbf") if not os.path.isfile(base_path + ext)
-        ]
+        missing_critical = [ext for ext in (".shx", ".dbf") if not os.path.isfile(base_path + ext)]
         if missing_critical:
             has_critical_missing = True
             checks.append(
@@ -79,10 +79,11 @@ class VectorQualityChecker:
     def _layer_rules(self, layer):
         """Ghép cấu hình caller với mặc định theo tên layer, không đổi ưu tiên cũ."""
         layer_defn = layer.GetLayerDefn()
-        existing_fields = {
-            layer_defn.GetFieldDefn(idx).GetName()
-            for idx in range(layer_defn.GetFieldCount())
-        } if layer_defn else set()
+        existing_fields = (
+            {layer_defn.GetFieldDefn(idx).GetName() for idx in range(layer_defn.GetFieldCount())}
+            if layer_defn
+            else set()
+        )
         layer_key = (layer.GetName() or "").strip().lower()
         defaults = self.DEFAULT_LAYER_RULES.get(layer_key, {})
         required_fields = self.required_fields or defaults.get("required_fields", [])
@@ -142,7 +143,9 @@ class VectorQualityChecker:
             actual_type = next(iter(observed_types))
             if actual_type.upper() == self.expected_geom_type.upper():
                 return []
-            message = f"Kiểu hình học '{actual_type}' không khớp kỳ vọng '{self.expected_geom_type}'."
+            message = (
+                f"Kiểu hình học '{actual_type}' không khớp kỳ vọng '{self.expected_geom_type}'."
+            )
         else:
             return []
         return [{"rule_id": "RV03", "status": "WARNING", "message": message}]
@@ -155,8 +158,13 @@ class VectorQualityChecker:
         except Exception:
             srs = None
         if srs is None:
-            checks.append({"rule_id": "R01", "status": "WARNING",
-                           "message": "Layer không khai báo hệ tọa độ (CRS)."})
+            checks.append(
+                {
+                    "rule_id": "R01",
+                    "status": "WARNING",
+                    "message": "Layer không khai báo hệ tọa độ (CRS).",
+                }
+            )
         required_fields, id_field, existing_fields = self._layer_rules(layer)
         required_columns = set(required_fields)
         if id_field:
@@ -164,34 +172,65 @@ class VectorQualityChecker:
         missing_fields = sorted(required_columns - existing_fields)
         if missing_fields:
             # Thiếu cột không làm tăng số ô NULL hay số ID trùng.
-            checks.append({"rule_id": "RV04", "status": "ERROR",
-                           "message": f"Thiếu cột bắt buộc trong schema: {', '.join(missing_fields)}."})
-        quality, observed_types = self._scan_features(layer, required_fields, id_field, existing_fields)
+            checks.append(
+                {
+                    "rule_id": "RV04",
+                    "status": "ERROR",
+                    "message": f"Thiếu cột bắt buộc trong schema: {', '.join(missing_fields)}.",
+                }
+            )
+        quality, observed_types = self._scan_features(
+            layer, required_fields, id_field, existing_fields
+        )
         quality["missing_crs"] = srs is None
         empty_count = quality["empty_geometry_count"]
         invalid_count = quality["invalid_geometry_count"]
         null_count = quality["null_attributes_count"]
         duplicate_count = quality["duplicate_id_count"]
         if empty_count:
-            checks.append({"rule_id": "RV01", "status": "ERROR",
-                           "message": f"Phát hiện {empty_count} đối tượng có hình học rỗng."})
+            checks.append(
+                {
+                    "rule_id": "RV01",
+                    "status": "ERROR",
+                    "message": f"Phát hiện {empty_count} đối tượng có hình học rỗng.",
+                }
+            )
         if invalid_count:
-            checks.append({"rule_id": "RV02", "status": "ERROR",
-                           "message": f"Phát hiện {invalid_count} đối tượng có hình học không hợp lệ."})
+            checks.append(
+                {
+                    "rule_id": "RV02",
+                    "status": "ERROR",
+                    "message": f"Phát hiện {invalid_count} đối tượng có hình học không hợp lệ.",
+                }
+            )
         checks.extend(self._geometry_checks(observed_types))
         if null_count:
-            checks.append({"rule_id": "RV04", "status": "ERROR",
-                           "message": f"Phát hiện {null_count} giá trị NULL ở các trường bắt buộc {required_fields}."})
+            checks.append(
+                {
+                    "rule_id": "RV04",
+                    "status": "ERROR",
+                    "message": f"Phát hiện {null_count} giá trị NULL ở các trường bắt buộc {required_fields}.",
+                }
+            )
         if duplicate_count:
-            checks.append({"rule_id": "RV05", "status": "ERROR",
-                           "message": f"Phát hiện {duplicate_count} bản ghi trùng lặp khóa '{id_field}'."})
+            checks.append(
+                {
+                    "rule_id": "RV05",
+                    "status": "ERROR",
+                    "message": f"Phát hiện {duplicate_count} bản ghi trùng lặp khóa '{id_field}'.",
+                }
+            )
         quality["checks"] = checks
         return quality
 
     def check(self) -> list[dict]:
         """Chạy kiểm tra chất lượng an toàn, không crash khi gặp tệp lỗi hoặc không tồn tại."""
         # 1. Kiểm tra đường dẫn tệp tồn tại (B01)
-        if not self.file_path or not isinstance(self.file_path, str) or not os.path.isfile(self.file_path):
+        if (
+            not self.file_path
+            or not isinstance(self.file_path, str)
+            or not os.path.isfile(self.file_path)
+        ):
             return [
                 self._build_error_result(
                     "B01", "ERROR", f"Không tìm thấy tệp vector: {self.file_path}"

@@ -8,9 +8,9 @@ import unittest
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from src.cli import main as cli_main
-from src.reports.html import HtmlReportGenerator
 from src.extractors.raster import RasterMetadataExtractor
 from src.quality.raster import RasterQualityChecker
+from src.reports.html import HtmlReportGenerator
 
 
 class TestRasterQualityChecker(unittest.TestCase):
@@ -94,9 +94,7 @@ class TestRasterQualityChecker(unittest.TestCase):
         self.assertEqual(res["status"], "FAIL")
         self.assertEqual(res["nodata_ratio"], 100.0)
         checks = res["quality"]["checks"]
-        self.assertTrue(
-            any(c["rule_id"] == "RR03" and c["status"] == "ERROR" for c in checks)
-        )
+        self.assertTrue(any(c["rule_id"] == "RR03" and c["status"] == "ERROR" for c in checks))
 
     def test_07_rule_rr04_constant_raster(self):
         """Luật RR04: Phát hiện ảnh phẳng bất thường (min == max)."""
@@ -105,9 +103,7 @@ class TestRasterQualityChecker(unittest.TestCase):
 
         self.assertEqual(res["status"], "FAIL")
         checks = res["quality"]["checks"]
-        self.assertTrue(
-            any(c["rule_id"] == "RR04" and c["status"] == "WARNING" for c in checks)
-        )
+        self.assertTrue(any(c["rule_id"] == "RR04" and c["status"] == "WARNING" for c in checks))
 
     def test_08_real_dem_mo_ha_tu_pass_with_info(self):
         """Kiểm tra DEM thực tế mo_ha_tu.tiff bắt đúng NaN vùng viền (~32.85%) mức INFO."""
@@ -120,9 +116,7 @@ class TestRasterQualityChecker(unittest.TestCase):
         self.assertFalse(res["quality"]["missing_georeference"])
         self.assertAlmostEqual(res["nodata_ratio"], 32.85, delta=1.0)
         checks = res["quality"]["checks"]
-        self.assertTrue(
-            any(c["rule_id"] == "RR03" and c["status"] == "INFO" for c in checks)
-        )
+        self.assertTrue(any(c["rule_id"] == "RR03" and c["status"] == "INFO" for c in checks))
 
     def test_09_exceptions_apply_and_save_json(self):
         """Kiểm tra chống crash (B01, B02, tệp hỏng), apply_to_record và save_to_json."""
@@ -151,9 +145,7 @@ class TestRasterQualityChecker(unittest.TestCase):
             raw_record = RasterMetadataExtractor(sample_path).extract()
             checker = RasterQualityChecker(sample_path)
             updated = checker.apply_to_record(raw_record)
-            self.assertTrue(
-                any(c["rule_id"] == "RR04" for c in updated["quality"]["checks"])
-            )
+            self.assertTrue(any(c["rule_id"] == "RR04" for c in updated["quality"]["checks"]))
 
             out_json = os.path.join(tmp_dir, "raster_qa.json")
             checker.save_to_json(out_json)

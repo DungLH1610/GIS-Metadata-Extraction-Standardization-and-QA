@@ -1,7 +1,6 @@
 import html
 import json
 import os
-from typing import Union
 
 
 class HtmlReportGenerator:
@@ -57,8 +56,7 @@ class HtmlReportGenerator:
         count = stats.get("feature_count")
         fields_n = len(schema.get("fields", []))
         return (
-            f"Hình học: {cls._escape(geom)} | "
-            f"Đối tượng: {cls._escape(count)} | Trường: {fields_n}"
+            f"Hình học: {cls._escape(geom)} | Đối tượng: {cls._escape(count)} | Trường: {fields_n}"
         )
 
     @classmethod
@@ -93,15 +91,15 @@ class HtmlReportGenerator:
                 <tr>
                     <td>{idx}</td>
                     <td>
-                        <strong>{cls._escape(ident.get('dataset_name'))}</strong><br>
+                        <strong>{cls._escape(ident.get("dataset_name"))}</strong><br>
                         <span class="muted">Layer: {cls._escape(layer_str)}</span><br>
-                        <span class="path">{cls._escape(ident.get('file_path'))}</span>
+                        <span class="path">{cls._escape(ident.get("file_path"))}</span>
                     </td>
-                    <td>{cls._escape(ident.get('file_format'))}<br><span class="muted">{cls._escape(ident.get('provenance_type'))}</span></td>
-                    <td>{cls._escape(crs_str)}<br><span class="muted">Đơn vị: {cls._escape(srs.get('units'))}</span></td>
+                    <td>{cls._escape(ident.get("file_format"))}<br><span class="muted">{cls._escape(ident.get("provenance_type"))}</span></td>
+                    <td>{cls._escape(crs_str)}<br><span class="muted">Đơn vị: {cls._escape(srs.get("units"))}</span></td>
                     <td>{cls._render_stats_summary(rec)}</td>
                     <td><span class="badge {badge_cls}">{status_label}</span></td>
-                    <td>{cls._render_checks(rec.get('quality', {}).get('checks', []))}</td>
+                    <td>{cls._render_checks(rec.get("quality", {}).get("checks", []))}</td>
                 </tr>
                 """
             )
@@ -155,15 +153,15 @@ class HtmlReportGenerator:
 <body>
     <header>
         <h1>Báo cáo Metadata &amp; Đánh giá Chất lượng Dữ liệu GIS Mỏ Lộ Thiên</h1>
-        <p>Thư mục nguồn: {cls._escape(summary.get('input_directory'))} | Thời gian xuất: {cls._escape(summary.get('generated_at'))} | Schema v{cls._escape(report_data.get('schema_version'))}</p>
+        <p>Thư mục nguồn: {cls._escape(summary.get("input_directory"))} | Thời gian xuất: {cls._escape(summary.get("generated_at"))} | Schema v{cls._escape(report_data.get("schema_version"))}</p>
     </header>
 
     <section class="summary-grid">
-        <div class="stat-box"><div class="label">Tổng tệp GIS quét</div><div class="value">{cls._escape(summary.get('total_files_scanned', 0))}</div></div>
-        <div class="stat-box"><div class="label">Tổng bản ghi</div><div class="value">{cls._escape(summary.get('total_records', 0))}</div></div>
-        <div class="stat-box"><div class="label">Bản ghi Vector</div><div class="value">{cls._escape(summary.get('vector_records', 0))}</div></div>
-        <div class="stat-box"><div class="label">Bản ghi Raster</div><div class="value">{cls._escape(summary.get('raster_records', 0))}</div></div>
-        <div class="stat-box"><div class="label">Bản ghi lỗi (ERROR)</div><div class="value" style="color:#991b1b;">{cls._escape(summary.get('error_records', 0))}</div></div>
+        <div class="stat-box"><div class="label">Tổng tệp GIS quét</div><div class="value">{cls._escape(summary.get("total_files_scanned", 0))}</div></div>
+        <div class="stat-box"><div class="label">Tổng bản ghi</div><div class="value">{cls._escape(summary.get("total_records", 0))}</div></div>
+        <div class="stat-box"><div class="label">Bản ghi Vector</div><div class="value">{cls._escape(summary.get("vector_records", 0))}</div></div>
+        <div class="stat-box"><div class="label">Bản ghi Raster</div><div class="value">{cls._escape(summary.get("raster_records", 0))}</div></div>
+        <div class="stat-box"><div class="label">Bản ghi lỗi (ERROR)</div><div class="value" style="color:#991b1b;">{cls._escape(summary.get("error_records", 0))}</div></div>
     </section>
 
     <section class="card">
@@ -207,7 +205,11 @@ class HtmlReportGenerator:
     @classmethod
     def save_html(cls, report_data: dict, html_output_path: str) -> str:
         """Ghi nội dung báo cáo HTML ra tệp đĩa an toàn."""
-        if not html_output_path or not isinstance(html_output_path, str) or os.path.isdir(html_output_path):
+        if (
+            not html_output_path
+            or not isinstance(html_output_path, str)
+            or os.path.isdir(html_output_path)
+        ):
             raise IsADirectoryError(
                 f"Đường dẫn báo cáo HTML phải là tên tệp .html, không phải thư mục: {html_output_path}"
             )
@@ -219,6 +221,7 @@ class HtmlReportGenerator:
         with open(html_output_path, "w", encoding="utf-8") as f:
             f.write(html_content)
         return html_output_path
+
 
 if __name__ == "__main__":
     sample_json = "tests/output/batch_metadata.json"

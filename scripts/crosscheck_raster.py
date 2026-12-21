@@ -67,6 +67,7 @@ def approx_equal(a, b, tol: float = TOLERANCE) -> bool:
 
 def compare_nodata(tool_nd, ref_nd) -> bool:
     """So sánh giá trị NoData (xử lý an toàn None và NaN)."""
+
     def is_nan_val(v) -> bool:
         if isinstance(v, float) and math.isnan(v):
             return True
@@ -86,10 +87,13 @@ def compare_nodata(tool_nd, ref_nd) -> bool:
 def compare_resolution(tool_res, ref_res_pair: tuple[float, float]) -> bool:
     """Hỗ trợ cả 2 quy ước lưu pixel_resolution: cặp [rx, ry] hoặc 1 số float."""
     if isinstance(tool_res, (list, tuple)) and len(tool_res) >= 2:
-        return approx_equal(tool_res[0], ref_res_pair[0]) and approx_equal(tool_res[1], ref_res_pair[1])
+        return approx_equal(tool_res[0], ref_res_pair[0]) and approx_equal(
+            tool_res[1], ref_res_pair[1]
+        )
     if isinstance(tool_res, (int, float)):
         return approx_equal(tool_res, ref_res_pair[0])
     return False
+
 
 def extract_exact_minmax(band: dict) -> tuple[float | None, float | None]:
     """Ưu tiên STATISTICS_MINIMUM/MAXIMUM đủ chữ số thập phân thay vì minimum/maximum làm tròn 3 chữ số."""
@@ -105,6 +109,7 @@ def extract_exact_minmax(band: dict) -> tuple[float | None, float | None]:
     except (TypeError, ValueError):
         max_v = None
     return min_v, max_v
+
 
 def main() -> None:
     os.makedirs(RAW_LOGS_DIR, exist_ok=True)
@@ -195,9 +200,9 @@ def main() -> None:
             ref_ext = None
 
         # So khớp 7 nhóm tiêu chí
-        c_crs = (t_crs == ref_crs)
+        c_crs = t_crs == ref_crs
         c_dim = (t_w == ref_w) and (t_h == ref_h) and (t_bands == ref_bands)
-        c_dtype = (str(t_dtype).lower() == str(ref_dtype).lower())
+        c_dtype = str(t_dtype).lower() == str(ref_dtype).lower()
         c_nodata = compare_nodata(t_nodata, ref_nodata)
         c_res = compare_resolution(t_res, ref_res_pair)
         c_ext = bool(ref_ext) and all(
@@ -213,7 +218,9 @@ def main() -> None:
         if not c_crs:
             notes.append(f"CRS: tool={t_crs} vs ref={ref_crs}")
         if not c_dim:
-            notes.append(f"Dim/Band: tool=({t_w}x{t_h},{t_bands}) vs ref=({ref_w}x{ref_h},{ref_bands})")
+            notes.append(
+                f"Dim/Band: tool=({t_w}x{t_h},{t_bands}) vs ref=({ref_w}x{ref_h},{ref_bands})"
+            )
         if not c_dtype:
             notes.append(f"DataType: tool={t_dtype} vs ref={ref_dtype}")
         if not c_nodata:
@@ -231,23 +238,26 @@ def main() -> None:
             f"CRS:{'OK' if c_crs else 'NO'} Dim:{'OK' if c_dim else 'NO'} "
             f"Type:{'OK' if c_dtype else 'NO'} ND:{'OK' if c_nodata else 'NO'} "
             f"Res:{'OK' if c_res else 'NO'} Ext:{'OK' if c_ext else 'NO'} "
-            f"MinMax:{'OK' if c_minmax else 'NO'}"
-            + (f" -> {'; '.join(notes)}" if notes else "")
+            f"MinMax:{'OK' if c_minmax else 'NO'}" + (f" -> {'; '.join(notes)}" if notes else "")
         )
 
-        rows.append({
-            "sample_id": code,
-            "file": os.path.basename(rel_path),
-            "crs_match": "KHỚP" if c_crs else "LỆCH",
-            "dim_band_match": "KHỚP" if c_dim else "LỆCH",
-            "dtype_match": "KHỚP" if c_dtype else "LỆCH",
-            "nodata_match": "KHỚP" if c_nodata else "LỆCH",
-            "res_match": "KHỚP" if c_res else "LỆCH",
-            "extent_match": "KHỚP" if c_ext else "LỆCH",
-            "minmax_match": "KHỚP" if c_minmax else "LỆCH",
-            "overall": overall,
-            "note": "; ".join(notes) if notes else f"{t_crs}, {t_w}x{t_h}, {t_dtype}, [{t_min}, {t_max}]",
-        })
+        rows.append(
+            {
+                "sample_id": code,
+                "file": os.path.basename(rel_path),
+                "crs_match": "KHỚP" if c_crs else "LỆCH",
+                "dim_band_match": "KHỚP" if c_dim else "LỆCH",
+                "dtype_match": "KHỚP" if c_dtype else "LỆCH",
+                "nodata_match": "KHỚP" if c_nodata else "LỆCH",
+                "res_match": "KHỚP" if c_res else "LỆCH",
+                "extent_match": "KHỚP" if c_ext else "LỆCH",
+                "minmax_match": "KHỚP" if c_minmax else "LỆCH",
+                "overall": overall,
+                "note": "; ".join(notes)
+                if notes
+                else f"{t_crs}, {t_w}x{t_h}, {t_dtype}, [{t_min}, {t_max}]",
+            }
+        )
 
     accuracy = (passed_checks / total_checks * 100.0) if total_checks else 0.0
     matched_files = sum(1 for r in rows if r["overall"] == "KHỚP")
@@ -262,8 +272,8 @@ def main() -> None:
         f"- **Tổng số tệp Raster đối chiếu:** {len(rows)} tệp (`R1–R4`, phủ đủ 3 tầng dữ liệu)",
         f"- **Số tệp khớp hoàn toàn (7/7 tiêu chí):** **{matched_files}/{len(rows)}**",
         f"- **Tỷ lệ khớp cấp trường tiêu chí:** **{passed_checks}/{total_checks} ({accuracy:.2f}%)**",
-        f"- **Ngưỡng dung sai số thực (Extent, Pixel Size, Min/Max):** $\\pm 10^{{-4}}$",
-        f"- **Log gốc độc lập:** `data/06_crosscheck_results/raw_logs/R1_gdalinfo.json` … `R4_gdalinfo.json`\n",
+        "- **Ngưỡng dung sai số thực (Extent, Pixel Size, Min/Max):** $\\pm 10^{-4}$",
+        "- **Log gốc độc lập:** `data/06_crosscheck_results/raw_logs/R1_gdalinfo.json` … `R4_gdalinfo.json`\n",
         "| Mã | Tệp Raster | CRS | Kích thước & Band | Data Type | NoData | Pixel Size | Extent | Min / Max | Kết luận | Ghi chú |",
         "| :---: | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |",
     ]
@@ -277,7 +287,9 @@ def main() -> None:
     with open(MD_OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(md_lines) + "\n")
 
-    print(f"\nTổng kết Raster: {matched_files}/{len(rows)} tệp khớp hoàn toàn | Tiêu chí: {passed_checks}/{total_checks} ({accuracy:.2f}%)")
+    print(
+        f"\nTổng kết Raster: {matched_files}/{len(rows)} tệp khớp hoàn toàn | Tiêu chí: {passed_checks}/{total_checks} ({accuracy:.2f}%)"
+    )
     print(f"- CSV : {CSV_OUT}")
     print(f"- MD  : {MD_OUT}")
 

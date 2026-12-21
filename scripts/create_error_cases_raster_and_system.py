@@ -1,4 +1,5 @@
 import os
+
 import numpy as np
 from osgeo import gdal, osr
 
@@ -136,15 +137,11 @@ def build_raster_and_system_error_cases() -> None:
         f.write(b"CORRUPT_GEOTIFF_HEADER_DATA_NOT_READABLE")
 
     # EC20: Tệp .geojson cắt cụt cú pháp JSON (B01 - ERROR)
-    with open(
-        os.path.join(SYSTEM_DIR, "s_corrupt_geojson.geojson"), "w", encoding="utf-8"
-    ) as f:
+    with open(os.path.join(SYSTEM_DIR, "s_corrupt_geojson.geojson"), "w", encoding="utf-8") as f:
         f.write('{"type": "FeatureCollection", "features": [{"type": "Feature"')
 
     # EC21: Tệp văn bản không thuộc định dạng GIS hỗ trợ (B02 - UNSUPPORTED)
-    with open(
-        os.path.join(SYSTEM_DIR, "s_unsupported_doc.txt"), "w", encoding="utf-8"
-    ) as f:
+    with open(os.path.join(SYSTEM_DIR, "s_unsupported_doc.txt"), "w", encoding="utf-8") as f:
         f.write("Tep ghi chu khong phai du lieu GIS dung de kiem thu luat B02.\n")
 
     print(f"Đã tạo thành công 8 ca Raster (EC11–EC18) tại: {RASTER_DIR}")

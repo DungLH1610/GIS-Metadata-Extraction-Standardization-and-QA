@@ -95,10 +95,32 @@ def parse_ogrinfo_output(raw_text: str) -> dict[str, dict]:
                 in_wkt = True
                 continue
             if in_wkt:
-                if line.startswith((" ", "\t", "PROJCRS", "GEOGCRS", "GEOGCS", "PROJCS", "COMPOUNDCRS", "BOUNDCRS", "(unknown)")):
+                if line.startswith(
+                    (
+                        " ",
+                        "\t",
+                        "PROJCRS",
+                        "GEOGCRS",
+                        "GEOGCS",
+                        "PROJCS",
+                        "COMPOUNDCRS",
+                        "BOUNDCRS",
+                        "(unknown)",
+                    )
+                ):
                     continue
                 in_wkt = False
-            if line.startswith(("Layer name:", "Geometry:", "Feature Count:", "Extent:", "Metadata:", "FID Column", "Geometry Column")):
+            if line.startswith(
+                (
+                    "Layer name:",
+                    "Geometry:",
+                    "Feature Count:",
+                    "Extent:",
+                    "Metadata:",
+                    "FID Column",
+                    "Geometry Column",
+                )
+            ):
                 continue
             m_field = FIELD_LINE_RE.match(line)
             if m_field:
@@ -183,18 +205,20 @@ def main() -> None:
                     break
 
             if matched_rec is None:
-                rows.append({
-                    "sample_id": code,
-                    "file": os.path.basename(rel_path),
-                    "layer": lname,
-                    "crs_match": "MISS",
-                    "geom_match": "MISS",
-                    "count_match": "MISS",
-                    "extent_match": "MISS",
-                    "fields_match": "MISS",
-                    "overall": "LỆCH (Không thấy bản ghi)",
-                    "note": "Thiếu bản ghi trong JSON công cụ",
-                })
+                rows.append(
+                    {
+                        "sample_id": code,
+                        "file": os.path.basename(rel_path),
+                        "layer": lname,
+                        "crs_match": "MISS",
+                        "geom_match": "MISS",
+                        "count_match": "MISS",
+                        "extent_match": "MISS",
+                        "fields_match": "MISS",
+                        "overall": "LỆCH (Không thấy bản ghi)",
+                        "note": "Thiếu bản ghi trong JSON công cụ",
+                    }
+                )
                 total_checks += 5
                 continue
 
@@ -203,16 +227,18 @@ def main() -> None:
             t_has_z = bool((matched_rec.get("schema") or {}).get("has_z"))
             t_count = (matched_rec.get("statistics") or {}).get("feature_count")
             t_ext = matched_rec.get("extent")
-            t_fields = [f.get("name") for f in (matched_rec.get("schema") or {}).get("fields") or []]
+            t_fields = [
+                f.get("name") for f in (matched_rec.get("schema") or {}).get("fields") or []
+            ]
 
             ref_geom_norm, ref_has_z = normalize_geom(ref["geometry_raw"])
             t_geom_norm, _ = normalize_geom(t_geom_raw)
 
-            c_crs = (t_crs == ref["epsg_code"])
+            c_crs = t_crs == ref["epsg_code"]
             c_geom = (t_geom_norm == ref_geom_norm) and (t_has_z == ref_has_z)
-            c_count = (t_count == ref["feature_count"])
+            c_count = t_count == ref["feature_count"]
             c_ext = compare_extent(t_ext, ref["extent"])
-            c_fields = (set(t_fields) == set(ref["fields"]))
+            c_fields = set(t_fields) == set(ref["fields"])
 
             checks = [c_crs, c_geom, c_count, c_ext, c_fields]
             total_checks += len(checks)
@@ -222,7 +248,9 @@ def main() -> None:
             if not c_crs:
                 notes.append(f"CRS: tool={t_crs} vs ref={ref['epsg_code']}")
             if not c_geom:
-                notes.append(f"Geom/Z: tool=({t_geom_raw},Z={t_has_z}) vs ref=({ref['geometry_raw']},Z={ref_has_z})")
+                notes.append(
+                    f"Geom/Z: tool=({t_geom_raw},Z={t_has_z}) vs ref=({ref['geometry_raw']},Z={ref_has_z})"
+                )
             if not c_count:
                 notes.append(f"Count: tool={t_count} vs ref={ref['feature_count']}")
             if not c_ext:
@@ -239,18 +267,20 @@ def main() -> None:
                 + (f" -> {'; '.join(notes)}" if notes else "")
             )
 
-            rows.append({
-                "sample_id": code,
-                "file": os.path.basename(rel_path),
-                "layer": lname,
-                "crs_match": "KHỚP" if c_crs else "LỆCH",
-                "geom_match": "KHỚP" if c_geom else "LỆCH",
-                "count_match": "KHỚP" if c_count else "LỆCH",
-                "extent_match": "KHỚP" if c_ext else "LỆCH",
-                "fields_match": "KHỚP" if c_fields else "LỆCH",
-                "overall": overall,
-                "note": "; ".join(notes) if notes else f"CRS={t_crs}, n={t_count}, Z={t_has_z}",
-            })
+            rows.append(
+                {
+                    "sample_id": code,
+                    "file": os.path.basename(rel_path),
+                    "layer": lname,
+                    "crs_match": "KHỚP" if c_crs else "LỆCH",
+                    "geom_match": "KHỚP" if c_geom else "LỆCH",
+                    "count_match": "KHỚP" if c_count else "LỆCH",
+                    "extent_match": "KHỚP" if c_ext else "LỆCH",
+                    "fields_match": "KHỚP" if c_fields else "LỆCH",
+                    "overall": overall,
+                    "note": "; ".join(notes) if notes else f"CRS={t_crs}, n={t_count}, Z={t_has_z}",
+                }
+            )
 
     accuracy = (passed_checks / total_checks * 100.0) if total_checks else 0.0
     matched_layers = sum(1 for r in rows if r["overall"] == "KHỚP")
@@ -265,8 +295,8 @@ def main() -> None:
         f"- **Tổng số tệp mẫu / lớp đối chiếu:** {len(VECTOR_SAMPLES)} tệp / {len(rows)} lớp Vector",
         f"- **Số lớp khớp hoàn toàn (5/5 tiêu chí):** **{matched_layers}/{len(rows)}**",
         f"- **Tỷ lệ khớp cấp trường tiêu chí:** **{passed_checks}/{total_checks} ({accuracy:.2f}%)**",
-        f"- **Ngưỡng dung sai tọa độ Extent:** $\\pm 10^{{-4}}$",
-        f"- **Log gốc độc lập:** `data/06_crosscheck_results/raw_logs/V1_ogrinfo.txt` … `V6_ogrinfo.txt`\n",
+        "- **Ngưỡng dung sai tọa độ Extent:** $\\pm 10^{-4}$",
+        "- **Log gốc độc lập:** `data/06_crosscheck_results/raw_logs/V1_ogrinfo.txt` … `V6_ogrinfo.txt`\n",
         "| Mã | Tệp dữ liệu | Lớp (Layer) | CRS | Geom & Z | Feature Count | Extent | Fields | Kết luận | Ghi chú |",
         "| :---: | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |",
     ]
@@ -280,7 +310,9 @@ def main() -> None:
     with open(MD_OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(md_lines) + "\n")
 
-    print(f"\nTổng kết Vector: {matched_layers}/{len(rows)} lớp khớp hoàn toàn | Tiêu chí: {passed_checks}/{total_checks} ({accuracy:.2f}%)")
+    print(
+        f"\nTổng kết Vector: {matched_layers}/{len(rows)} lớp khớp hoàn toàn | Tiêu chí: {passed_checks}/{total_checks} ({accuracy:.2f}%)"
+    )
     print(f"- CSV : {CSV_OUT}")
     print(f"- MD  : {MD_OUT}")
 

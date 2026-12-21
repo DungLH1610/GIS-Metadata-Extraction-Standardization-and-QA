@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+
 from osgeo import ogr, osr
 
 ogr.UseExceptions()
@@ -61,9 +62,7 @@ def build_all_vector_error_cases() -> None:
     if os.path.isfile(CLEAN_SOURCE_GPKG):
         shutil.copy2(CLEAN_SOURCE_GPKG, ec01_path)
     else:
-        raise FileNotFoundError(
-            f"Không tìm thấy tệp đối chứng sạch tại {CLEAN_SOURCE_GPKG}"
-        )
+        raise FileNotFoundError(f"Không tìm thấy tệp đối chứng sạch tại {CLEAN_SOURCE_GPKG}")
 
     # EC02: Thiếu khai báo CRS (R01 - WARNING)
     create_vector_file(
@@ -74,7 +73,10 @@ def build_all_vector_error_cases() -> None:
         srs=None,
         fields=[("pit_id", ogr.OFTString)],
         features=[
-            ("POLYGON ((722000 2321000, 723000 2321000, 723000 2322000, 722000 2322000, 722000 2321000))", {"pit_id": "M01"})
+            (
+                "POLYGON ((722000 2321000, 723000 2321000, 723000 2322000, 722000 2322000, 722000 2321000))",
+                {"pit_id": "M01"},
+            )
         ],
     )
 

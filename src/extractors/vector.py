@@ -1,9 +1,11 @@
 import json
-import os
-from src.records import build_record, error_record, quality_block
-from typing import Optional
-from osgeo import ogr
 import math
+import os
+from typing import Optional
+
+from osgeo import ogr
+
+from src.records import build_record, error_record, quality_block
 from src.spatial import crs_details
 
 ogr.UseExceptions()
@@ -27,19 +29,27 @@ class VectorMetadataExtractor:
 
     def _build_error_record(self, rule_id: str, status: str, message: str) -> dict:
         """Tạo lỗi đọc tệp theo schema chung, giữ mặc định của extractor."""
-        file_size_kb = round(os.path.getsize(self.file_path) / 1024, 2) if os.path.isfile(self.file_path) else 0
+        file_size_kb = (
+            round(os.path.getsize(self.file_path) / 1024, 2)
+            if os.path.isfile(self.file_path)
+            else 0
+        )
         return error_record(
-            self.file_path, self.provenance_type, rule_id, status, message,
-            source_url=self.source_url, schema_version=self.SCHEMA_VERSION,
-            file_size_kb=file_size_kb, missing_georeference=False,
+            self.file_path,
+            self.provenance_type,
+            rule_id,
+            status,
+            message,
+            source_url=self.source_url,
+            schema_version=self.SCHEMA_VERSION,
+            file_size_kb=file_size_kb,
+            missing_georeference=False,
         )
 
     def _check_shapefile_sidecars(self) -> Optional[str]:
         """Kiểm tra các tệp phụ bắt buộc (.shx, .dbf) của Shapefile (luật RV06)."""
         base_path = os.path.splitext(self.file_path)[0]
-        missing = [
-            ext for ext in (".shx", ".dbf") if not os.path.isfile(base_path + ext)
-        ]
+        missing = [ext for ext in (".shx", ".dbf") if not os.path.isfile(base_path + ext)]
         if missing:
             return f"Thiếu tệp phụ bắt buộc của Shapefile: {', '.join(missing)}"
         return None
@@ -49,9 +59,7 @@ class VectorMetadataExtractor:
         # 1. Kiểm tra tệp tồn tại
         if not self.file_path or not os.path.isfile(self.file_path):
             return [
-                self._build_error_record(
-                    "B01", "ERROR", f"Không tìm thấy tệp: {self.file_path}"
-                )
+                self._build_error_record("B01", "ERROR", f"Không tìm thấy tệp: {self.file_path}")
             ]
 
         # 2. Kiểm tra định dạng hỗ trợ (luật B02)
@@ -99,17 +107,11 @@ class VectorMetadataExtractor:
                 layer = ds.GetLayerByIndex(i)
                 if layer is None:
                     continue
-                results.append(
-                    self._extract_layer(layer, dataset_name, driver_name, file_size_kb)
-                )
+                results.append(self._extract_layer(layer, dataset_name, driver_name, file_size_kb))
             return results
 
         except Exception as e:
-            return [
-                self._build_error_record(
-                    "B01", "ERROR", f"Lỗi khi đọc tệp vector: {str(e)}"
-                )
-            ]
+            return [self._build_error_record("B01", "ERROR", f"Lỗi khi đọc tệp vector: {str(e)}")]
         finally:
             ds = None  # Luôn giải phóng tài nguyên tệp
 
@@ -171,9 +173,14 @@ class VectorMetadataExtractor:
             feature_count = None
 
         record = build_record(
-            self.file_path, self.provenance_type, self.source_url,
-            schema_version=self.SCHEMA_VERSION, dataset_name=dataset_name,
-            layer_name=layer.GetName(), file_format=driver_name, file_size_kb=file_size_kb,
+            self.file_path,
+            self.provenance_type,
+            self.source_url,
+            schema_version=self.SCHEMA_VERSION,
+            dataset_name=dataset_name,
+            layer_name=layer.GetName(),
+            file_format=driver_name,
+            file_size_kb=file_size_kb,
         )
         record["spatial_reference"] = spatial_reference
         record["extent"] = {"xmin": xmin, "ymin": ymin, "xmax": xmax, "ymax": ymax}
@@ -201,4 +208,6 @@ if __name__ == "__main__":
     ]
     for path in test_cases:
         result = VectorMetadataExtractor(path).extract()
-        print(f"File: {path} -> Số bản ghi: {len(result)} | Checks: {result[0]['quality']['checks']}")
+        print(
+            f"File: {path} -> Số bản ghi: {len(result)} | Checks: {result[0]['quality']['checks']}"
+        )

@@ -1,14 +1,14 @@
-from datetime import datetime
 import json
 import os
+from datetime import datetime
 from typing import Optional
 
 from src.extractors.raster import RasterMetadataExtractor
 from src.extractors.vector import VectorMetadataExtractor
 from src.normalizer import MetadataNormalizer
-from src.records import error_record
 from src.quality.raster import RasterQualityChecker
 from src.quality.vector import VectorQualityChecker
+from src.records import error_record
 
 
 class BatchMetadataProcessor:
@@ -18,8 +18,20 @@ class BatchMetadataProcessor:
     VECTOR_EXTENSIONS = {".gpkg", ".shp", ".geojson"}
     RASTER_EXTENSIONS = {".tif", ".tiff"}
     IGNORED_SIDECAR_EXTENSIONS = {
-        ".shx", ".dbf", ".prj", ".cpg", ".qmd", ".sbn", ".sbx",
-        ".qpj", ".fix", ".ovr", ".tfw", ".xml", ".gpkg-shm", ".gpkg-wal",
+        ".shx",
+        ".dbf",
+        ".prj",
+        ".cpg",
+        ".qmd",
+        ".sbn",
+        ".sbx",
+        ".qpj",
+        ".fix",
+        ".ovr",
+        ".tfw",
+        ".xml",
+        ".gpkg-shm",
+        ".gpkg-wal",
     }
 
     def __init__(
@@ -42,8 +54,13 @@ class BatchMetadataProcessor:
     def _build_batch_error_record(self, file_path: str, data_type: str, message: str) -> dict:
         """Tạo lỗi batch bằng factory chung, giữ ngoại lệ schema của API cũ."""
         raw_record = error_record(
-            file_path, self.provenance_type or "UNKNOWN", "B01", "ERROR", message,
-            schema_version=self.SCHEMA_VERSION, missing_georeference=data_type == "raster",
+            file_path,
+            self.provenance_type or "UNKNOWN",
+            "B01",
+            "ERROR",
+            message,
+            schema_version=self.SCHEMA_VERSION,
+            missing_georeference=data_type == "raster",
         )
         # Bản ghi lỗi batch cũ không có statistics.data_type; giữ nguyên hợp đồng.
         raw_record["statistics"].pop("data_type")
@@ -106,10 +123,13 @@ class BatchMetadataProcessor:
                     counts["error" if self._has_error(record) else data_type] += 1
             except Exception as exc:
                 # Bao cả bước đếm trạng thái, cùng ranh giới cô lập lỗi trước refactor.
-                datasets.append(self._build_batch_error_record(
-                    full_path, data_type,
-                    f"Lỗi không mong muốn khi xử lý {data_type.title()}: {exc}",
-                ))
+                datasets.append(
+                    self._build_batch_error_record(
+                        full_path,
+                        data_type,
+                        f"Lỗi không mong muốn khi xử lý {data_type.title()}: {exc}",
+                    )
+                )
                 counts["error"] += 1
         return {
             "schema_version": self.SCHEMA_VERSION,
