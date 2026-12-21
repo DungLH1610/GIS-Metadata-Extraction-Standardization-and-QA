@@ -2,6 +2,8 @@
 
 Đồ án Tốt nghiệp — Công cụ dòng lệnh (CLI) viết bằng Python và GDAL/OGR giúp quét thư mục dữ liệu GIS mỏ lộ thiên đa định dạng, trích rút & chuẩn hóa metadata về một lược đồ JSON 6 khối thống nhất, đánh giá sơ bộ chất lượng (QA) theo bộ quy tắc nghiệp vụ và xuất báo cáo HTML tĩnh trực quan.
 
+**Tra cứu nhanh:** [Chỉ mục code](docs/CODE_INDEX.md) · [Context dự án](CONTEXT.md) · [Quy ước agent](AGENTS.md) · [Rà soát code 21/12/2026](docs/CODE_REVIEW.md). Context chi tiết đặt tại `src/`, `tests/`, `data/`; chỉ đọc phần liên quan đến tác vụ.
+
 ## 1. Phạm vi & Tính năng chính
 - **Định dạng hỗ trợ (4/4 định dạng bắt buộc):** GeoPackage (`.gpkg` — hỗ trợ đa lớp), Shapefile (`.shp` — kèm kiểm tra cụm tệp phụ `.shx/.dbf/.prj`), GeoJSON (`.geojson`), GeoTIFF (`.tif`, `.tiff`).
 - **Dữ liệu hỗ trợ:** Dữ liệu không gian mỏ lộ thiên 2D và 2.5D (`has_z: true` như `PointZ`).
@@ -10,7 +12,7 @@
   - *Dùng chung & Hệ thống:* `B01` (tệp hỏng/không đọc được), `B02` (định dạng không hỗ trợ), `R01` (thiếu CRS).
   - *Vector:* `RV01` (hình học rỗng), `RV02` (hình học không hợp lệ), `RV03` (trộn kiểu hình học), `RV04` (NULL trường bắt buộc), `RV05` (trùng khóa ID), `RV06` (thiếu tệp phụ Shapefile).
   - *Raster:* `RR01` (thiếu Georeference), `RR02` (độ phân giải X/Y bất thường), `RR03` (tỷ lệ NoData cao/100%, phân biệt mức `INFO` cho NoData vùng viền), `RR04` (ảnh phẳng `min == max`).
-- **Xử lý theo lô (Batch) & Báo cáo:** Duyệt đệ quy thư mục, cô lập lỗi từng tệp (Crash Isolation 100%), xuất JSON tổng hợp và báo cáo HTML tĩnh không phụ thuộc internet.
+- **Xử lý theo lô (Batch) & Báo cáo:** Duyệt đệ quy thư mục, cô lập lỗi từng tệp, xuất JSON tổng hợp và báo cáo HTML tĩnh không phụ thuộc internet.
 
 ## 2. Cấu trúc thư mục dự án
 ```text
@@ -23,25 +25,26 @@
 │   ├── 04_expected_results/    # Bảng đáp án chuẩn và kết quả chấm điểm Precision/Recall (Tuần 8)
 │   ├── 05_benchmark_results/   # Kết quả đo hiệu năng 10–100–500 tệp & tương thích Tầng 3 (Tuần 10)
 │   ├── 06_crosscheck_results/  # Kết quả đối chiếu chéo với ogrinfo, gdalinfo & QGIS (Tuần 11)
-│   └── ha_tu_gis_pilot_v1/     # Tầng 3: Bộ dữ liệu công khai độc lập khu vực mỏ Hà Tu
+│   └── ha_tu_gis_pilot_v1/     # Tầng 3: nguồn được dẫn trong báo cáo, hiện chưa có trong checkout
+├── docs/                      # Chỉ mục code và kết quả rà soát
+├── AGENTS.md                  # Quy ước đọc/sửa repository cho agent
+├── CONTEXT.md                 # Trạng thái và đường dẫn tới context theo tác vụ
 ├── metadata_schema_template.json
-├── environment.yml
 └── README.md
 ```
 
 ## 3. Cài đặt môi trường
-Yêu cầu: **Miniconda / Anaconda** (Python 3.11, GDAL/OGR 3.x).
+Môi trường thực nghiệm cũ dùng Python 3.11 và GDAL/OGR 3.x. Repository hiện **chưa có `environment.yml`**, nên chưa thể tạo môi trường bằng `conda env create -f environment.yml`. Cần dùng một môi trường Python đã có GDAL/OGR (`osgeo`) và NumPy tương thích.
 
 ```bash
-# 1. Tạo môi trường từ tệp cấu hình
-conda env create -f environment.yml
-
-# 2. Kích hoạt môi trường
+# Nếu đã có môi trường gis_env trên máy
 conda activate gis_env
 
-# 3. Kiểm tra nhanh phiên bản GDAL
-python -c "from osgeo import gdal; print('GDAL:', gdal.__version__)"
+# Kiểm tra thư viện trước khi chạy
+python -c "import sys, numpy; from osgeo import gdal; print(sys.version); print('GDAL:', gdal.__version__); print('NumPy:', numpy.__version__)"
 ```
+
+Ngày 21/12/2026 đã chạy thành công bằng Python đi kèm QGIS trên máy hiện tại; xem [lệnh chạy và phiên bản đã xác minh](tests/CONTEXT.md). Chạy các lệnh của dự án từ thư mục gốc repository.
 
 ## 4. Hướng dẫn sử dụng (CLI)
 Cú pháp chung:
@@ -59,6 +62,8 @@ python src/cli.py --input data/02_realistic_openpit/OpenPit_Realistic_v1 --outpu
 python src/cli.py --input data/03_error_cases --output output/error_cases_batch.json --html output/error_cases_report.html
 ```
 3. **Chạy trên dữ liệu công khai độc lập (Tầng 3 — `03_public`):**
+
+   Cần bổ sung đúng dữ liệu nguồn trước; đường dẫn bên dưới hiện chưa tồn tại trong checkout này.
 ```bash
 python src/cli.py --input data/ha_tu_gis_pilot_v1/data/03_public --output output/public_batch.json --html output/public_report.html --provenance PUBLIC_ORIGINAL
 ```
@@ -66,10 +71,14 @@ python src/cli.py --input data/ha_tu_gis_pilot_v1/data/03_public --output output
 ## 5. Chạy kiểm thử và tái lập kết quả đánh giá
 - **Chạy toàn bộ 41 Unit Test tự động:**
 ```bash
-python -m unittest discover -s tests -v
+python -B -X utf8 -m unittest discover -s tests -v
 ```
 - **Chấm điểm tự động 21 ca lỗi (Precision / Recall):**
+
+Lệnh dưới tạo lại JSON trước khi chấm và cập nhật các báo cáo đã lưu trong `data/04_expected_results/`. Nếu chỉ kiểm tra code, dùng đầu ra tạm theo [tests/CONTEXT.md](tests/CONTEXT.md).
+
 ```bash
+python src/cli.py --input data/03_error_cases --output data/04_expected_results/error_cases_batch.json --html data/04_expected_results/error_cases_report.html
 python tests/evaluate_error_cases.py
 ```
 - **Tái lập Benchmark hiệu năng (10 – 100 – 500 tệp):**
@@ -84,10 +93,13 @@ python tests/crosscheck_raster.py
 ```
 
 ## 6. Tóm tắt kết quả kiểm thử chính
+
+Ngày 21/12/2026 đã xác minh lại **41/41 unit test** và **21/21 ca lỗi**. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả đã lưu từ các đợt trước, chưa chạy lại trong lần rà soát này. Phát hiện ca biên còn mở được ghi trong [CODE_REVIEW.md](docs/CODE_REVIEW.md); chỉ số crash isolation trong script chấm hiện ghi cứng, cần sửa cách đo.
+
 | Hạng mục kiểm thử | Kết quả đạt được |
 | :--- | :--- |
 | Unit Test toàn dự án | **41/41 PASS** |
-| Phát hiện lỗi QA (21 ca EC01–EC21) | Precision **100%**, Recall **100%**, Crash Isolation **100%** |
+| Phát hiện lỗi QA (21 ca EC01–EC21) | Precision **100%**, Recall **100%**, **21/21** ca khớp; pipeline chạy hoàn tất |
 | Tích hợp bán mô phỏng (`OpenPit_Realistic_v1`) | **9/9 bản ghi sạch** (4 định dạng, xác nhận `has_z: true`) |
 | Tương thích dữ liệu công khai Tầng 3 (`03_public`) | **9/9 bản ghi PASS** (3 hệ tọa độ khác nhau) |
 | Đối chiếu chéo độc lập (`ogrinfo` & `gdalinfo`) | Raster **28/28 (100%)**; Vector khớp 100% các tiêu chí cốt lõi |

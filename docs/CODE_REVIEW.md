@@ -1,0 +1,91 @@
+# Rà soát code ngày 2026-12-21
+
+Mốc: `a7735d7`. Đọc 8 module lõi, 5 file unit test; kiểm tra các luồng sinh/chấm dữ liệu và tái lập báo cáo liên quan. **Các phát hiện dưới đây còn mở; đợt này chưa sửa logic ứng dụng.** P1: ưu tiên cao vì có thể bỏ lỗi QA hoặc xuất metadata vị trí sai; P2: cần xử lý tiếp.
+
+## Kết quả xác minh
+
+- Lệnh: `& 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 -m unittest discover -s tests -v`.
+- Runtime đo được: Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4**. **41/41 PASS, 0 skip**. GDAL có cảnh báo geometry từ fixture; suite vẫn thành công.
+- Tạo JSON mới bằng `BatchMetadataProcessor('data/03_error_cases')`, chấm với CSV đáp án: **21/21** khớp, TP=23, FP=0, TN=2, FN=0, precision/recall **100%** trên bộ này.
+- Các ca bổ sung dùng dữ liệu nhỏ trong `TemporaryDirectory`; CR-01 dùng fault injection ở kết quả checker. Không ghi đè fixture hoặc báo cáo đã lưu. Các probe là kiểm tra một lần, chưa được thêm vào suite.
+- Không chạy lại benchmark/crosscheck/Tầng 3; không suy rộng PASS của 41 test thành bảo đảm mọi đầu vào GIS đều đúng.
+
+## CR-01 — P1: lỗi QA cấp tệp bị bỏ khi ghép layer
+
+Vị trí: [vector_quality_checker.py](../src/vector_quality_checker.py), `apply_to_records`, dòng 317–326.
+
+`check()` trả lỗi cấp tệp với `layer_name=None`, nhưng `qa_by_layer` loại mọi kết quả không có layer. Nếu metadata đã đọc được rồi QA lỗi, record giữ quality cũ, có thể không có cảnh báo và được báo PASS.
+
+Tái hiện: đọc một GPKG hợp lệ, thay kết quả `checker.check()` bằng `[checker._build_error_result('B01', 'ERROR', 'simulated QA read failure')]`, rồi gọi `apply_to_records(raw_records)`. Quan sát `quality.checks=[]` thay vì B01/ERROR.
+
+Hướng xử lý: truyền lỗi QA cấp tệp vào các record liên quan hoặc chuyển thành lỗi batch rõ ràng; thêm regression test cho lỗi xảy ra sau bước extract.
+
+## CR-02 — P1: có CRS nhưng thiếu GeoTransform vẫn PASS
+
+Vị trí: [raster_extractor.py](../src/raster_extractor.py), dòng 148–168; [raster_quality_checker.py](../src/raster_quality_checker.py), dòng 100–113.
+
+Cả hai module chỉ nhận thiếu georeference khi transform mặc định **và** không có CRS. CRS không cung cấp vị trí pixel. GeoTIFF chỉ gán projection, không gán GeoTransform, bị chấp nhận và xuất extent theo tọa độ pixel như tọa độ bản đồ.
+
+Tái hiện: tạo Float32 2×3 với giá trị 0..5, EPSG:32648, không gọi `SetGeoTransform`. GDAL đọc transform nullable được `None`; checker trả PASS, `missing_georeference=False`, extractor trả extent `(0, 0, 2, 3)`.
+
+Hướng xử lý: kiểm tra sự hiện diện georeference độc lập với CRS, thống nhất extractor/checker và bổ sung test CRS-only; nếu hỗ trợ GCP/RPC phải có chính sách rõ ràng.
+
+## CR-03 — P2: extent raster xoay bị tính sai
+
+Vị trí: [raster_extractor.py](../src/raster_extractor.py), dòng 164–169; cùng giả định độ phân giải trong [raster_quality_checker.py](../src/raster_quality_checker.py).
+
+Công thức extent bỏ qua `gt[2]`/`gt[4]` và chỉ xét hai góc. Với affine có xoay/shear, bbox không bao trọn raster; resolution cũng chỉ dùng các thành phần trên đường chéo.
+
+Tái hiện: raster width=2, height=3, `gt=(100, 2, 1, 200, 0.5, -3)`. Kết quả `(xmin,ymin,xmax,ymax)=(100,191,104,200)`; biến đổi đủ bốn góc cho `(100,191,107,201)`.
+
+Hướng xử lý: tính bốn góc bằng đủ sáu hệ số affine, lấy min/max; thống nhất định nghĩa pixel resolution với checker. Thêm test rotated/sheared raster.
+
+## CR-04 — P2: thiếu hẳn cột bắt buộc nhưng QA báo PASS
+
+Vị trí: [vector_quality_checker.py](../src/vector_quality_checker.py), `_evaluate_layer`, dòng 147–170.
+
+RV04/RV05 chỉ chạy khi tên cột tồn tại. Cấu hình yêu cầu cột bị bỏ qua nếu schema thiếu cột, khiến PASS không phản ánh việc chưa kiểm tra được yêu cầu nghiệp vụ.
+
+Tái hiện: GPKG layer `haul_roads`, một LineString hợp lệ, EPSG:32648, không tạo cột thuộc tính. Truyền `required_fields=['road_id','status']`, `id_field='road_id'`: kết quả PASS, checks rỗng.
+
+Hướng xử lý: kiểm tra cột bắt buộc/ID trước khi lặp feature; xác định mã luật cho thiếu cột và bổ sung test. Không nhập nhằng số cột thiếu với số giá trị NULL nếu chưa chốt hợp đồng.
+
+## CR-05 — P2: làm tròn NoData gây báo ảnh rỗng sai
+
+Vị trí: [raster_quality_checker.py](../src/raster_quality_checker.py), dòng 170–181.
+
+Tỷ lệ được làm tròn hai chữ số trước khi so ngưỡng. Ảnh vẫn còn pixel hợp lệ có thể bị phân loại 100% NoData/ERROR; gần ngưỡng warning cũng có sai lệch tương tự.
+
+Tái hiện: raster 200×200, 39.999 pixel bằng NoData `-9999`, một pixel bằng `10`. Tỷ lệ thật **99,9975%**, giá trị báo cáo **100,0%**, RR03 **ERROR**; RR04 WARNING cũng xuất hiện vì chỉ còn một giá trị hợp lệ. RR03 phải là WARNING theo ngưỡng 90%, không phải kết luận ảnh rỗng.
+
+Hướng xử lý: dùng số đếm chính xác để xác định toàn NoData và tỷ lệ chưa làm tròn để so ngưỡng; chỉ làm tròn khi hiển thị. Test cận 100% và cận ngưỡng warning.
+
+## CR-06 — P2: mã thiếu CRS khác nhau giữa extractor và checker
+
+Vị trí: [vector_extractor.py](../src/vector_extractor.py), dòng 193; [vector_quality_checker.py](../src/vector_quality_checker.py), nhánh R01.
+
+API extractor xuất `V01`, trong khi checker và bộ luật dùng `R01`. Batch thường thay quality nên che sai lệch này; người gọi extractor trực tiếp nhận mã khác.
+
+Tái hiện: tạo Shapefile Point không gán CRS, đủ `.shp/.shx/.dbf`. Extractor trả `V01`; checker trả `RV06` (thiếu `.prj`) và `R01`.
+
+Hướng xử lý: thống nhất mã R01 và test cả API trực tiếp lẫn pipeline batch.
+
+## CR-07 — P2: báo cáo crash isolation ghi cứng
+
+Vị trí: [evaluate_error_cases.py](../tests/evaluate_error_cases.py), dòng 81–82 và 130.
+
+Báo cáo luôn ghi crash isolation 100% / xử lý 21/21, không dựa trên số ca có kết quả. Ca sạch bị thiếu còn được cộng TN vì hai tập rule đều rỗng. Script chỉ đọc JSON đã lưu, không chứng minh tiến trình hiện tại chạy hoàn tất.
+
+Tái hiện: gán `ACTUAL_JSON` tới JSON có `datasets=[]`, `unsupported_files=[]`, giữ CSV 21 ca, ghi summary vào thư mục tạm. Báo cáo đồng thời ghi **0/21 khớp** và **100% crash isolation / 21/21 đã xử lý**.
+
+Hướng xử lý: đếm MISSING riêng, kiểm tra coverage theo từng ca và chỉ công bố crash isolation khi có bằng chứng chạy tương ứng. Test cả báo cáo rỗng/thiếu ca. Precision/recall vừa chạy đạt 100% không loại bỏ lỗi đo lường này.
+
+## Khoảng trống tái lập và tài liệu
+
+- Chưa có `environment.yml` dù README trước review hướng dẫn tạo môi trường từ file đó. README đã được chỉnh để nói rõ điều kiện môi trường và dẫn tới lệnh QGIS đã xác minh; chưa tạo lockfile/môi trường mới.
+- Thiếu `data/ha_tu_gis_pilot_v1/`; chưa thể tái lập toàn bộ Tầng 3/crosscheck từ checkout này. Báo cáo cũ vẫn được giữ nguyên.
+- Template record chưa có `identification.data_type` được normalizer thêm, và chưa có JSON Schema validator. Đây là điểm cần cập nhật khi chuẩn hóa hợp đồng schema.
+- Raster QA đọc cả band và tạo thêm mask/mảng pixel hợp lệ; chưa đánh giá lại giới hạn RAM ở raster lớn trong đợt này.
+- `provenance.csv` của bộ realistic dùng tên DEM khác file hiện có; chi tiết tại [data/CONTEXT.md](../data/CONTEXT.md).
+
+Ưu tiên sửa CR-01/CR-02 trước, sau đó CR-03–CR-07 kèm regression test; cập nhật trạng thái từng mục và ngày xác minh sau khi sửa, không xóa dấu vết phát hiện chỉ vì suite cũ vẫn PASS.
