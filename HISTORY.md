@@ -1,0 +1,39 @@
+# Lịch sử thao tác
+
+Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự; Git là nguồn đối chiếu diff. Mỗi phần triển khai cập nhật file này trong cùng commit. Xem commit của mục mới bằng `git log --oneline -- HISTORY.md`; không ghi mã commit chưa tồn tại.
+
+## H001 — 2026-12-21 — Rà soát và lập chỉ mục
+
+- Kiểm tra repository có sẵn tại `a7735d7`; đọc quy ước cấp trên, 8 module lõi, 5 file test và công cụ thực nghiệm liên quan.
+- Tạo `AGENTS.md`/`CONTEXT.md` ở gốc, `src/`, `tests/`, `data/`, cùng `docs/CODE_INDEX.md`, `docs/CODE_REVIEW.md`; cập nhật README về môi trường/dữ liệu thiếu và kết quả thực nghiệm.
+- Tìm runtime dùng được: Python của QGIS tại `C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat`; Python 3.12.16, GDAL 3.13.3, NumPy 2.5.4. Python/conda không trên PATH; Miniconda base thiếu thư viện GIS.
+- Kiểm chứng: `-B -X utf8 -m unittest discover -s tests -v` đạt 41/41, không skip; chạy mới và chấm 21 ca lỗi đạt 21/21, TP=23, FP=0, TN=2, FN=0; kiểm tra 97 link và chỉ mục 25 file Python.
+- Tái hiện 7 vấn đề CR-01–CR-07 bằng dữ liệu tạm/fault injection; chi tiết trong CODE_REVIEW. Chưa sửa logic ở giai đoạn này. Không ghi đè fixture/báo cáo thực nghiệm.
+- Chưa có `environment.yml` và dữ liệu nguồn Tầng 3; chưa chạy lại benchmark/crosscheck đầy đủ. Ghi nhận lệch tên DEM trong provenance.
+- Các tài liệu được lưu bằng commit local `f7b05c1` ở giai đoạn H002.
+
+## H002 — 2026-12-21 — Tạo nhánh và tổ chức code
+
+- Dùng Git local hiện có, tạo/chuyển sang `review/reorganize-code` từ `main` (`a7735d7`); không khởi tạo lại repository.
+- Commit `f7b05c1`: chỉ mục, quy ước agent, context và review từ H001.
+- Chuyển 5 implementation vào `src/extractors/`, `src/quality/`, `src/reports/`; giữ 5 adapter import/demo cũ. Thêm package/`python -m src`, giữ `python src/cli.py`.
+- Chuyển 12 script thực nghiệm từ `tests/` sang `scripts/`. Tại thời điểm commit này chưa có adapter cho 12 lệnh script cũ; H004 bổ sung để đáp ứng yêu cầu tương thích đầy đủ.
+- Thêm 4 test entrypoint, cập nhật import, chỉ mục/context/README, thêm hướng dẫn `docs/REORGANIZATION.md`, quy ước/context cho `scripts/`.
+- Bỏ 5 `.pyc` khỏi Git index (giữ file local); thêm ignore cache, `.venv`, `output/`, `benchmark_workspace/`.
+- Kiểm chứng: 45/45 test, không skip; 21/21 ca lỗi; 135 link, chỉ mục/syntax 36 file Python. Đối chiếu implementation và thân hàm với `a7735d7`: giữ logic, chỉ đổi import/path/entrypoint.
+- Kiểm tra tĩnh ban đầu vướng PATH của QGIS không tìm thấy Git và khác newline cuối file; đã dùng đường dẫn Git tuyệt đối, chuẩn hóa newline khi so sánh và kiểm tra lại đạt.
+- Commit `b92d1d4`: tổ chức module/script. Working tree sạch sau commit; `main` giữ nguyên; chưa push. 7 lỗi QA còn mở tại thời điểm này.
+
+## H003 — 2026-12-21 — Đánh giá nhu cầu tách nhỏ tiếp
+
+- Đọc lại cấu trúc/module; đề xuất gom record và logic không gian, tách QA/batch theo trách nhiệm, đưa generator vào `main()`.
+- Đề xuất ưu tiên regression test và 7 lỗi đã review trước; HTML/CSS tách sau khi cần.
+- Đây là bước tư vấn, chưa thay đổi file hoặc tạo commit; không ghi nhận các đề xuất là đã hoàn thành.
+
+## H004 — 2026-12-21 — Giữ tương thích và ghi lịch sử
+
+- Người dùng chốt giữ CLI, tham số, interface cũ; mọi đợt thao tác cập nhật HISTORY. Sau đó duyệt triển khai, yêu cầu commit local thường xuyên với title/body phù hợp, ưu tiên comment tiếng Việt, tên code tiếng Anh.
+- Bổ sung các nguyên tắc vào AGENTS; tạo HISTORY và ghi lại H001–H003 từ kết quả đã quan sát.
+- Khôi phục 12 đường dẫn `tests/<script>.py` bằng adapter vào `scripts/`; loader giữ argv, main guard và namespace để cấu hình biến toàn cục qua API cũ vẫn có tác dụng.
+- Bổ sung kiểm thử tên cờ/default/choices CLI, exit code lỗi tham số, API evaluator ở đường dẫn cũ; kiểm thử benchmark worker qua cả đường dẫn cũ và mới.
+- Kiểm chứng: 48/48 test PASS, 0 skip bằng QGIS Python; kiểm tra chuyển tiếp 12 adapter bằng mock, không chạy generator. Cập nhật README/context/chỉ mục. Bảy lỗi QA vẫn mở, sẽ sửa trong các commit tiếp theo trên `review/reorganize-code`; chưa push.

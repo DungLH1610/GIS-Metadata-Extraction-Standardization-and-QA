@@ -12,6 +12,9 @@
 ## Quy ước làm việc
 
 - Trao đổi và viết tài liệu bằng tiếng Việt UTF-8; giữ tên API/code hiện có.
+- Comment/docstring và title/body commit ưu tiên tiếng Việt; tên file, hàm, lớp, biến dùng tiếng Anh ngắn gọn, theo quy tắc Python hiện có.
+- Giữ CLI và interface cũ: đường dẫn gọi, cờ ngắn/dài, tham số bắt buộc, giá trị mặc định/choices, exit code, import, chữ ký hàm/lớp và cấu trúc đầu ra. Khi di chuyển phải có adapter tương thích; sửa lỗi nghiệp vụ cần regression test và ghi rõ hành vi thay đổi.
+- Commit local theo từng phần hoàn chỉnh, có title/body mô tả thay đổi và kiểm chứng; tiếp tục trên nhánh review, chưa push.
 - Phạm vi: CLI Python, GIS mỏ lộ thiên 2D/2.5D, GPKG/SHP/GeoJSON/GeoTIFF. Chi tiết: [đặc tả](dac_ta_va_pham_vi.md).
 - Chạy lệnh tại gốc repository. Dùng Python có `osgeo` và `numpy`; cách chạy đã xác minh nằm trong [tests/CONTEXT.md](tests/CONTEXT.md).
 - Khi sửa logic, chạy test liên quan; chạy đủ suite nếu thay pipeline/schema. Phân biệt lỗi môi trường, test thất bại và test bị skip.
@@ -24,3 +27,5 @@
 - Khi đổi API, luồng xử lý hoặc fixture, chỉ cập nhật context/chỉ mục liên quan. Ghi ngày và môi trường cho kết quả kiểm thử.
 - Giữ `AGENTS.md` ngắn, chỉ chứa quy ước; kiến trúc đặt ở context, phát hiện lỗi đặt ở [CODE_REVIEW.md](docs/CODE_REVIEW.md).
 - Không sao chép toàn bộ code, log hoặc lịch sử hội thoại vào context; không tạo một context cho mỗi file.
+- Mọi đợt thao tác phải cập nhật [HISTORY.md](HISTORY.md) trong cùng commit: ngày, phạm vi/file, thay đổi, tương thích, lệnh/kết quả kiểm tra, lỗi hoặc giới hạn còn lại, nhánh/commit. Ghi mã commit đã có; commit chứa mục mới tra bằng `git log -- HISTORY.md`, không tự ghi mã commit chưa tồn tại.
+- HISTORY là nhật ký hành động và kết quả, không chép suy nghĩ nội bộ/log dài; chỉ đọc phần cuối hoặc mục liên quan để tiết kiệm context. Phân biệt việc đã làm với đề xuất chưa triển khai.

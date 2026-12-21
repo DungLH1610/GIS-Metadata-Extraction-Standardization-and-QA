@@ -33,7 +33,7 @@ python -B -X utf8 -m unittest discover -s tests -v
 ```
 
 - Lệnh `python src/cli.py ...` và import `from src.vector_extractor import VectorMetadataExtractor` vẫn dùng được; tương tự bốn module tương thích còn lại.
-- Script thực nghiệm chuyển từ `python tests/<ten_script>.py` sang `python scripts/<ten_script>.py`; không tạo adapter cho các đường dẫn script cũ. Danh sách đủ tại [CODE_INDEX.md](CODE_INDEX.md).
+- Implementation script thực nghiệm ở `scripts/`; cả `python tests/<ten_script>.py` và `python scripts/<ten_script>.py` đều được hỗ trợ qua adapter giữ argv và namespace. Danh sách đủ tại [CODE_INDEX.md](CODE_INDEX.md).
 - Chạy từ gốc repository. Dữ liệu, fixture, schema và đầu ra thực nghiệm giữ nguyên đường dẫn; tài liệu lịch sử chưa viết lại hàng loạt.
 - `scripts/` có quy ước/context riêng; cần đọc tác động ghi dữ liệu trước khi chạy generator hoặc benchmark.
 
@@ -54,3 +54,5 @@ git diff --color-moved main...review/reorganize-code -- src tests scripts
 ```
 
 Ưu tiên kiểm tra import/adapter/entrypoint, các đường dẫn script và cập nhật chỉ mục. Logic extractor/checker/report đã chuyển có thể đối chiếu trực tiếp với bản cũ ở `main`; không cần review lại toàn bộ dữ liệu GIS.
+
+Bổ sung tương thích (H004): 48/48 test PASS, 0 skip; kiểm tra cả benchmark worker cũ/mới, cấu hình evaluator qua module cũ, cờ/default/choices và exit code CLI. Chi tiết các đợt thao tác: [HISTORY.md](../HISTORY.md).

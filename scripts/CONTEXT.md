@@ -1,6 +1,6 @@
 # Context script thực nghiệm
 
-Cập nhật 2026-12-21. 12 script chuyển từ `tests/` sang `scripts/`, giữ tên file và đường dẫn dữ liệu đầu vào/đầu ra. Chạy từ gốc repository; tài liệu thực nghiệm cũ có thể còn ghi đường dẫn `tests/<script>.py`.
+Cập nhật 2026-12-21. 12 script chuyển từ `tests/` sang `scripts/`, giữ tên file và đường dẫn dữ liệu đầu vào/đầu ra. Chạy từ gốc repository; 12 đường dẫn cũ `tests/<script>.py` vẫn chạy qua adapter dùng [loader chung](_compat.py). Loader giữ argv và namespace để các biến đường dẫn có thể cấu hình như trước.
 
 | Nhóm | Script | Tác động |
 | --- | --- | --- |

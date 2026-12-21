@@ -1,6 +1,6 @@
 # Context kiểm thử và môi trường
 
-Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **45 test PASS, 0 skip** (41 test nghiệp vụ cũ + 4 test tương thích/entrypoint). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
+Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **48 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
 
 ## Chạy test
 
@@ -28,13 +28,13 @@ Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về
 | [test_batch_processor.py](test_batch_processor.py) | 7 | Normalizer, batch, JSON CLI; `batch_test_data/` |
 | [test_vector_quality_checker.py](test_vector_quality_checker.py) | 10 | R01/RV01–RV06, apply/save; `qa_vector_data/` |
 | [test_raster_quality_and_report.py](test_raster_quality_and_report.py) | 13 | 9 raster QA + 4 HTML/CLI; `qa_raster_data/`, `batch_test_data/` |
-| [test_entrypoints.py](test_entrypoints.py) | 4 | Import cũ/mới, hai lệnh CLI, exit code, benchmark worker tại đường dẫn mới; dữ liệu tạm |
+| [test_entrypoints.py](test_entrypoints.py) | 7 | Import cũ/mới, hai lệnh CLI, exit code, benchmark worker cũ/mới, tham số CLI và cấu hình evaluator cũ; dữ liệu tạm |
 
 `expected/` chứa JSON tham khảo, nhưng test hiện chủ yếu assert trực tiếp giá trị; không tự động nạp hết các file expected. `output/` là kết quả đã lưu, không phải kết quả lần chạy mới. Một số test skip khi thiếu fixture; phải đọc tổng kết test.
 
 ## Script hỗ trợ
 
-12 script thực nghiệm đã chuyển từ `tests/` sang `scripts/`. Lệnh mới, đầu vào/đầu ra và tác động ghi dữ liệu nằm tại [scripts/CONTEXT.md](../scripts/CONTEXT.md). `tests/` giữ unit test và fixture; cache Python không còn được Git theo dõi.
+12 script thực nghiệm đã chuyển từ `tests/` sang `scripts/`. Lệnh mới, đầu vào/đầu ra và tác động ghi dữ liệu nằm tại [scripts/CONTEXT.md](../scripts/CONTEXT.md). `tests/` giữ unit test, fixture và 12 adapter cho script cũ; cache Python không còn được Git theo dõi.
 
 ## Tái lập đúng kết quả đánh giá
 
@@ -42,4 +42,4 @@ Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về
 - Nếu không cập nhật baseline: gọi `BatchMetadataProcessor(...).save_to_json(temp_path)`, nạp `scripts/evaluate_error_cases.py` bằng `importlib.util.spec_from_file_location`/`module_from_spec`/`exec_module`, gán `ACTUAL_JSON` và `SUMMARY_MD` trên module sang thư mục tạm rồi gọi `module.evaluate()`.
 - Đợt review đã dùng cách lưu tạm này. Chỉ số crash isolation trong evaluator hiện ghi cứng; xem mục CR-07 trong [review](../docs/CODE_REVIEW.md).
 - Chưa chạy lại benchmark và crosscheck; nguồn Tầng 3 `data/ha_tu_gis_pilot_v1/` đang thiếu. Không chạy generator để thay thế bằng dữ liệu khác rồi coi là tái lập.
-- Các ca biên trong [review](../docs/CODE_REVIEW.md) vẫn chưa nằm trong 45 test; cần regression test khi sửa lỗi tương ứng.
+- Các ca biên trong [review](../docs/CODE_REVIEW.md) vẫn chưa nằm trong 48 test; cần regression test khi sửa lỗi tương ứng.

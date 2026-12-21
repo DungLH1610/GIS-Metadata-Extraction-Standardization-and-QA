@@ -40,7 +40,7 @@ Các module tương thích chỉ re-export class và chuyển tiếp demo cũ: [
 | T03 | [test_batch_processor.py](../tests/test_batch_processor.py) | 7 test normalizer/batch/CLI |
 | T04 | [test_vector_quality_checker.py](../tests/test_vector_quality_checker.py) | 10 test vector QA |
 | T05 | [test_raster_quality_and_report.py](../tests/test_raster_quality_and_report.py) | 13 test raster QA/HTML/CLI |
-| T13 | [test_entrypoints.py](../tests/test_entrypoints.py) | 4 test tương thích import/CLI/benchmark worker |
+| T13 | [test_entrypoints.py](../tests/test_entrypoints.py) | 7 test tương thích import/CLI/benchmark worker/evaluator |
 | T06 | [create_qa_vector_samples.py](../scripts/create_qa_vector_samples.py), [create_qa_raster_samples.py](../scripts/create_qa_raster_samples.py) | Sinh fixture QA, có ghi dữ liệu khi import |
 | T07 | [create_error_cases_vector.py](../scripts/create_error_cases_vector.py), [create_error_cases_raster_and_system.py](../scripts/create_error_cases_raster_and_system.py) | Sinh 21 ca lỗi |
 | T08 | [create_realistic_points.py](../scripts/create_realistic_points.py) | Sinh điểm theo DEM/bộ realistic |
@@ -48,6 +48,8 @@ Các module tương thích chỉ re-export class và chuyển tiếp demo cũ: [
 | T10 | [generate_benchmark_datasets.py](../scripts/generate_benchmark_datasets.py), [run_benchmark.py](../scripts/run_benchmark.py), [capture_env_info.py](../scripts/capture_env_info.py) | Sinh lô / đo 3 lượt / ghi môi trường |
 | T11 | [crosscheck_vector.py](../scripts/crosscheck_vector.py), [crosscheck_raster.py](../scripts/crosscheck_raster.py) | Đối chiếu với ogrinfo/gdalinfo |
 | T12 | [generate_compatibility_table.py](../scripts/generate_compatibility_table.py) | Tổng hợp tương thích từ JSON Tầng 3 đã lưu |
+
+Các script T06–T12 có adapter cùng tên trong `tests/` cho 12 lệnh cũ; loader chung tại [scripts/_compat.py](../scripts/_compat.py), package tại [scripts/__init__.py](../scripts/__init__.py). Lịch sử mọi đợt sửa: [HISTORY.md](../HISTORY.md).
 
 ## Tài liệu nghiệp vụ: chỉ đọc khi tác vụ cần
 

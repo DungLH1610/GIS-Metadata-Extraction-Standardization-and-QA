@@ -2,7 +2,7 @@
 
 Đồ án Tốt nghiệp — Công cụ dòng lệnh (CLI) viết bằng Python và GDAL/OGR giúp quét thư mục dữ liệu GIS mỏ lộ thiên đa định dạng, trích rút & chuẩn hóa metadata về một lược đồ JSON 6 khối thống nhất, đánh giá sơ bộ chất lượng (QA) theo bộ quy tắc nghiệp vụ và xuất báo cáo HTML tĩnh trực quan.
 
-**Tra cứu nhanh:** [Chỉ mục code](docs/CODE_INDEX.md) · [Context dự án](CONTEXT.md) · [Quy ước agent](AGENTS.md) · [Rà soát code](docs/CODE_REVIEW.md) · [Cấu trúc mới và cách review](docs/REORGANIZATION.md). Context chi tiết đặt tại `src/`, `tests/`, `scripts/`, `data/`; chỉ đọc phần liên quan đến tác vụ.
+**Tra cứu nhanh:** [Lịch sử thao tác](HISTORY.md) · [Chỉ mục code](docs/CODE_INDEX.md) · [Context dự án](CONTEXT.md) · [Quy ước agent](AGENTS.md) · [Rà soát code](docs/CODE_REVIEW.md) · [Cấu trúc mới và cách review](docs/REORGANIZATION.md). Context chi tiết đặt tại `src/`, `tests/`, `scripts/`, `data/`; chỉ đọc phần liên quan đến tác vụ.
 
 ## 1. Phạm vi & Tính năng chính
 - **Định dạng hỗ trợ (4/4 định dạng bắt buộc):** GeoPackage (`.gpkg` — hỗ trợ đa lớp), Shapefile (`.shp` — kèm kiểm tra cụm tệp phụ `.shx/.dbf/.prj`), GeoJSON (`.geojson`), GeoTIFF (`.tif`, `.tiff`).
@@ -21,7 +21,7 @@
 │   ├── extractors/            # Đọc metadata vector/raster
 │   ├── quality/               # Luật QA vector/raster
 │   └── reports/               # Báo cáo HTML tĩnh
-├── tests/                     # 45 unit test + fixture/expected/output
+├── tests/                     # 48 unit test + fixture/expected/output
 ├── scripts/                   # 12 script sinh dữ liệu, đánh giá, benchmark/crosscheck
 ├── data/
 │   ├── 02_realistic_openpit/   # Tầng 2: Bộ dữ liệu bán mô phỏng OpenPit_Realistic_v1 (trên nền DEM Hà Tu)
@@ -56,7 +56,7 @@ Cú pháp chung:
 python -m src --input <thu_muc_du_lieu> --output <tep_json_dau_ra> [--html <tep_html_dau_ra>] [--provenance <SYNTHETIC|PUBLIC_ORIGINAL|PUBLIC_DERIVED>]
 ```
 
-Lệnh cũ `python src/cli.py ...` vẫn được hỗ trợ. Các script thực nghiệm đã chuyển từ `tests/` sang `scripts/`; dữ liệu đầu vào/đầu ra giữ nguyên đường dẫn.
+Lệnh cũ `python src/cli.py ...` vẫn được hỗ trợ. Implementation của script thực nghiệm ở `scripts/`; 12 lệnh cũ `python tests/<script>.py` vẫn được chuyển tiếp. Tham số, giá trị mặc định, mã thoát và dữ liệu đầu vào/đầu ra được giữ nguyên.
 
 ### Ví dụ chạy nhanh trên 3 kịch bản demo:
 1. **Chạy trên bộ dữ liệu bán mô phỏng (`OpenPit_Realistic_v1`):**
@@ -75,7 +75,7 @@ python src/cli.py --input data/ha_tu_gis_pilot_v1/data/03_public --output output
 ```
 
 ## 5. Chạy kiểm thử và tái lập kết quả đánh giá
-- **Chạy toàn bộ 45 Unit Test tự động:**
+- **Chạy toàn bộ 48 Unit Test tự động:**
 ```bash
 python -B -X utf8 -m unittest discover -s tests -v
 ```
@@ -100,11 +100,11 @@ python scripts/crosscheck_raster.py
 
 ## 6. Tóm tắt kết quả kiểm thử chính
 
-Ngày 21/12/2026 đã xác minh **45/45 unit test** sau tổ chức lại code (gồm 4 test tương thích mới), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả đã lưu từ các đợt trước, chưa chạy lại đầy đủ. Phát hiện ca biên còn mở được ghi trong [CODE_REVIEW.md](docs/CODE_REVIEW.md); chỉ số crash isolation trong script chấm hiện ghi cứng, cần sửa cách đo.
+Ngày 21/12/2026 đã xác minh **48/48 unit test** sau tổ chức lại code (gồm 7 test tương thích mới), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả đã lưu từ các đợt trước, chưa chạy lại đầy đủ. Phát hiện ca biên còn mở được ghi trong [CODE_REVIEW.md](docs/CODE_REVIEW.md); chỉ số crash isolation trong script chấm hiện ghi cứng, cần sửa cách đo.
 
 | Hạng mục kiểm thử | Kết quả đạt được |
 | :--- | :--- |
-| Unit Test toàn dự án | **45/45 PASS** |
+| Unit Test toàn dự án | **48/48 PASS** |
 | Phát hiện lỗi QA (21 ca EC01–EC21) | Precision **100%**, Recall **100%**, **21/21** ca khớp; pipeline chạy hoàn tất |
 | Tích hợp bán mô phỏng (`OpenPit_Realistic_v1`) | **9/9 bản ghi sạch** (4 định dạng, xác nhận `has_z: true`) |
 | Tương thích dữ liệu công khai Tầng 3 (`03_public`) | **9/9 bản ghi PASS** (3 hệ tọa độ khác nhau) |

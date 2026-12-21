@@ -1,6 +1,9 @@
 """Kiểm tra tương thích import và lệnh chạy sau khi tổ chức lại package."""
 
+import contextlib
 import importlib
+import importlib.util
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -11,6 +14,8 @@ import unittest
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
+
+from src.cli import build_parser
 
 
 class TestEntrypoints(unittest.TestCase):
@@ -92,19 +97,69 @@ class TestEntrypoints(unittest.TestCase):
             input_dir.mkdir()
             out_json = Path(tmp) / "batch.json"
             out_html = Path(tmp) / "report.html"
-            result = self.run_python(
-                "scripts/run_benchmark.py", "--worker", "--input", input_dir,
-                "--out-json", out_json, "--out-html", out_html,
+            for script in ("scripts/run_benchmark.py", "tests/run_benchmark.py"):
+                with self.subTest(script=script):
+                    result = self.run_python(
+                        script, "--worker", "--input", input_dir,
+                        "--out-json", out_json, "--out-html", out_html,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    payload = next(
+                        line.removeprefix("BENCHMARK_RESULT:")
+                        for line in result.stdout.splitlines()
+                        if line.startswith("BENCHMARK_RESULT:")
+                    )
+                    self.assertEqual(json.loads(payload)["total_files_scanned"], 0)
+                    self.assertTrue(out_json.is_file())
+                    self.assertTrue(out_html.is_file())
+
+    def test_cli_preserves_options_and_defaults(self):
+        parser = build_parser()
+        for flags in (("-i", "input", "-o", "output"),
+                      ("--input", "input", "--output", "output")):
+            args = parser.parse_args(flags)
+            self.assertEqual(vars(args), {
+                "input": "input", "output": "output", "html": None, "provenance": None,
+            })
+        for provenance in ("SYNTHETIC", "PUBLIC_ORIGINAL", "PUBLIC_DERIVED"):
+            args = parser.parse_args([
+                "-i", "input", "-o", "output", "--html", "report.html",
+                "--provenance", provenance,
+            ])
+            self.assertEqual(args.html, "report.html")
+            self.assertEqual(args.provenance, provenance)
+
+    def test_cli_preserves_argument_error_exit_code(self):
+        for entrypoint in self.CLI_ENTRYPOINTS:
+            for args in ((), ("-i", "input", "-o", "output", "--provenance", "INVALID")):
+                with self.subTest(entrypoint=entrypoint, args=args):
+                    result = self.run_python(*entrypoint, *args)
+                    self.assertEqual(result.returncode, 2)
+
+    def test_legacy_evaluator_preserves_configurable_paths(self):
+        spec = importlib.util.spec_from_file_location(
+            "legacy_evaluator", ROOT_DIR / "tests/evaluate_error_cases.py",
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as tmp:
+            expected = Path(tmp) / "expected.csv"
+            actual = Path(tmp) / "actual.json"
+            summary = Path(tmp) / "summary.md"
+            expected.write_text(
+                "case_id,relative_path,expected_status,expected_rules\n"
+                "CUSTOM,sample.geojson,PASS,\n", encoding="utf-8",
             )
-            self.assertEqual(result.returncode, 0, result.stderr)
-            payload = next(
-                line.removeprefix("BENCHMARK_RESULT:")
-                for line in result.stdout.splitlines()
-                if line.startswith("BENCHMARK_RESULT:")
-            )
-            self.assertEqual(json.loads(payload)["total_files_scanned"], 0)
-            self.assertTrue(out_json.is_file())
-            self.assertTrue(out_html.is_file())
+            actual.write_text(json.dumps({"datasets": [{
+                "identification": {"file_path": "sample.geojson"},
+                "quality": {"checks": []},
+            }]}), encoding="utf-8")
+            module.EXPECTED_CSV = str(expected)
+            module.ACTUAL_JSON = str(actual)
+            module.SUMMARY_MD = str(summary)
+            with contextlib.redirect_stdout(io.StringIO()):
+                module.evaluate()
+            self.assertIn("CUSTOM", summary.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
