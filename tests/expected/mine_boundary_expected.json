@@ -1,0 +1,34 @@
+{
+  "identification": {
+    "dataset_name": "mine_boundary",
+    "file_path": "tests/test_data/test_1.gpkg",
+    "file_format": "GPKG",
+    "file_size_kb": 200.0
+  },
+  "spatial_reference": {
+    "crs_name": "WGS 84 / UTM zone 48N",
+    "epsg_code": "EPSG:32648",
+    "is_projected": true,
+    "units": "meters"
+  },
+  "extent": {
+    "xmin": -6459903.5,
+    "ymin": 16666120.0,
+    "xmax": -1671740.5,
+    "ymax": 20988880.0
+  },
+  "schema": {
+    "geometry_type": "Polygon",
+    "has_z": false,
+    "fields": [
+      {
+        "name": "ten_mo",
+        "type": "String"
+      }
+    ]
+  },
+  "statistics": {
+    "feature_count": 1
+  },
+  "quality": {}
+}

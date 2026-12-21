@@ -1,0 +1,330 @@
+[
+  {
+    "schema_version": "1.0",
+    "identification": {
+      "dataset_name": "test_1",
+      "layer_name": "mine_boundary",
+      "file_path": "tests/test_data/test_1.gpkg",
+      "file_format": "GPKG",
+      "file_size_kb": 200.0,
+      "provenance_type": "SYNTHETIC",
+      "source_url": null
+    },
+    "spatial_reference": {
+      "crs_name": "WGS 84 / UTM zone 48N",
+      "epsg_code": "EPSG:32648",
+      "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+      "is_projected": true,
+      "units": "metre"
+    },
+    "extent": {
+      "xmin": -6459903.5,
+      "ymin": 16666120.0,
+      "xmax": -1671740.5,
+      "ymax": 20988880.0
+    },
+    "schema": {
+      "geometry_type": "Polygon",
+      "has_z": false,
+      "fields": []
+    },
+    "statistics": {
+      "feature_count": 1,
+      "raster_width": null,
+      "raster_height": null,
+      "band_count": null,
+      "pixel_resolution": null,
+      "nodata_value": null,
+      "min_value": null,
+      "max_value": null
+    },
+    "quality": {
+      "missing_crs": false,
+      "empty_geometry_count": 0,
+      "invalid_geometry_count": 0,
+      "null_attributes_count": 0,
+      "duplicate_id_count": 0,
+      "missing_georeference": false,
+      "checks": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "identification": {
+      "dataset_name": "test_1",
+      "layer_name": "pit_boundary",
+      "file_path": "tests/test_data/test_1.gpkg",
+      "file_format": "GPKG",
+      "file_size_kb": 200.0,
+      "provenance_type": "SYNTHETIC",
+      "source_url": null
+    },
+    "spatial_reference": {
+      "crs_name": "WGS 84 / UTM zone 48N",
+      "epsg_code": "EPSG:32648",
+      "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+      "is_projected": true,
+      "units": "metre"
+    },
+    "extent": {
+      "xmin": -5773626.5,
+      "ymin": 17383950.0,
+      "xmax": -2586776.5,
+      "ymax": 20420928.0
+    },
+    "schema": {
+      "geometry_type": "Polygon",
+      "has_z": false,
+      "fields": []
+    },
+    "statistics": {
+      "feature_count": 1,
+      "raster_width": null,
+      "raster_height": null,
+      "band_count": null,
+      "pixel_resolution": null,
+      "nodata_value": null,
+      "min_value": null,
+      "max_value": null
+    },
+    "quality": {
+      "missing_crs": false,
+      "empty_geometry_count": 0,
+      "invalid_geometry_count": 0,
+      "null_attributes_count": 0,
+      "duplicate_id_count": 0,
+      "missing_georeference": false,
+      "checks": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "identification": {
+      "dataset_name": "test_1",
+      "layer_name": "haul_roads",
+      "file_path": "tests/test_data/test_1.gpkg",
+      "file_format": "GPKG",
+      "file_size_kb": 200.0,
+      "provenance_type": "SYNTHETIC",
+      "source_url": null
+    },
+    "spatial_reference": {
+      "crs_name": "WGS 84 / UTM zone 48N",
+      "epsg_code": "EPSG:32648",
+      "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+      "is_projected": true,
+      "units": "metre"
+    },
+    "extent": {
+      "xmin": -5765738.5,
+      "ymin": 17407616.0,
+      "xmax": -2539447.25,
+      "ymax": 20444590.0
+    },
+    "schema": {
+      "geometry_type": "Line String",
+      "has_z": false,
+      "fields": [
+        {
+          "name": "road_id",
+          "type": "Integer"
+        },
+        {
+          "name": "width",
+          "type": "Real"
+        },
+        {
+          "name": "slope",
+          "type": "Real"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        }
+      ]
+    },
+    "statistics": {
+      "feature_count": 1,
+      "raster_width": null,
+      "raster_height": null,
+      "band_count": null,
+      "pixel_resolution": null,
+      "nodata_value": null,
+      "min_value": null,
+      "max_value": null
+    },
+    "quality": {
+      "missing_crs": false,
+      "empty_geometry_count": 0,
+      "invalid_geometry_count": 0,
+      "null_attributes_count": 0,
+      "duplicate_id_count": 0,
+      "missing_georeference": false,
+      "checks": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "identification": {
+      "dataset_name": "test_1",
+      "layer_name": "blast_holes",
+      "file_path": "tests/test_data/test_1.gpkg",
+      "file_format": "GPKG",
+      "file_size_kb": 200.0,
+      "provenance_type": "SYNTHETIC",
+      "source_url": null
+    },
+    "spatial_reference": {
+      "crs_name": "WGS 84 / UTM zone 48N",
+      "epsg_code": "EPSG:32648",
+      "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+      "is_projected": true,
+      "units": "metre"
+    },
+    "extent": {
+      "xmin": -4913808.0,
+      "ymin": 18661846.0,
+      "xmax": -4377407.5,
+      "ymax": 19269242.0
+    },
+    "schema": {
+      "geometry_type": "Point",
+      "has_z": false,
+      "fields": [
+        {
+          "name": "hole_id",
+          "type": "Integer"
+        },
+        {
+          "name": "depth",
+          "type": "Real"
+        },
+        {
+          "name": "diameter",
+          "type": "Real"
+        },
+        {
+          "name": "elevation",
+          "type": "Real"
+        }
+      ]
+    },
+    "statistics": {
+      "feature_count": 3,
+      "raster_width": null,
+      "raster_height": null,
+      "band_count": null,
+      "pixel_resolution": null,
+      "nodata_value": null,
+      "min_value": null,
+      "max_value": null
+    },
+    "quality": {
+      "missing_crs": false,
+      "empty_geometry_count": 0,
+      "invalid_geometry_count": 0,
+      "null_attributes_count": 0,
+      "duplicate_id_count": 0,
+      "missing_georeference": false,
+      "checks": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "identification": {
+      "dataset_name": "test_1",
+      "layer_name": "stockpiles",
+      "file_path": "tests/test_data/test_1.gpkg",
+      "file_format": "GPKG",
+      "file_size_kb": 200.0,
+      "provenance_type": "SYNTHETIC",
+      "source_url": null
+    },
+    "spatial_reference": {
+      "crs_name": "WGS 84 / UTM zone 48N",
+      "epsg_code": "EPSG:32648",
+      "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+      "is_projected": true,
+      "units": "metre"
+    },
+    "extent": {
+      "xmin": -2839200.5,
+      "ymin": 17190688.0,
+      "xmax": -2184476.25,
+      "ymax": 18129392.0
+    },
+    "schema": {
+      "geometry_type": "Polygon",
+      "has_z": false,
+      "fields": []
+    },
+    "statistics": {
+      "feature_count": 1,
+      "raster_width": null,
+      "raster_height": null,
+      "band_count": null,
+      "pixel_resolution": null,
+      "nodata_value": null,
+      "min_value": null,
+      "max_value": null
+    },
+    "quality": {
+      "missing_crs": false,
+      "empty_geometry_count": 0,
+      "invalid_geometry_count": 0,
+      "null_attributes_count": 0,
+      "duplicate_id_count": 0,
+      "missing_georeference": false,
+      "checks": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "identification": {
+      "dataset_name": "test_1",
+      "layer_name": "benches",
+      "file_path": "tests/test_data/test_1.gpkg",
+      "file_format": "GPKG",
+      "file_size_kb": 200.0,
+      "provenance_type": "SYNTHETIC",
+      "source_url": null
+    },
+    "spatial_reference": {
+      "crs_name": "WGS 84 / UTM zone 48N",
+      "epsg_code": "EPSG:32648",
+      "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+      "is_projected": true,
+      "units": "metre"
+    },
+    "extent": {
+      "xmin": -6128598.0,
+      "ymin": 16855438.0,
+      "xmax": -5126790.0,
+      "ymax": 18306878.0
+    },
+    "schema": {
+      "geometry_type": "Polygon",
+      "has_z": false,
+      "fields": []
+    },
+    "statistics": {
+      "feature_count": 1,
+      "raster_width": null,
+      "raster_height": null,
+      "band_count": null,
+      "pixel_resolution": null,
+      "nodata_value": null,
+      "min_value": null,
+      "max_value": null
+    },
+    "quality": {
+      "missing_crs": false,
+      "empty_geometry_count": 0,
+      "invalid_geometry_count": 0,
+      "null_attributes_count": 0,
+      "duplicate_id_count": 0,
+      "missing_georeference": false,
+      "checks": []
+    }
+  }
+]

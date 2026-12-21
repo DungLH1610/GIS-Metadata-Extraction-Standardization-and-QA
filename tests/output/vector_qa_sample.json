@@ -1,0 +1,22 @@
+[
+  {
+    "file_path": "tests/qa_vector_data/null_attributes.gpkg",
+    "layer_name": "haul_roads",
+    "status": "FAIL",
+    "quality": {
+      "missing_crs": false,
+      "empty_geometry_count": 0,
+      "invalid_geometry_count": 0,
+      "null_attributes_count": 2,
+      "duplicate_id_count": 0,
+      "missing_georeference": false,
+      "checks": [
+        {
+          "rule_id": "RV04",
+          "status": "ERROR",
+          "message": "Phát hiện 2 giá trị NULL ở các trường bắt buộc ['road_id', 'status']."
+        }
+      ]
+    }
+  }
+]

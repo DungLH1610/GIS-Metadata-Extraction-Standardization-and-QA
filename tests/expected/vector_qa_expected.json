@@ -1,0 +1,38 @@
+{
+  "pass_case": {
+    "file": "tests/test_data/Synthetic_OpenPit_v1.gpkg",
+    "expected_missing_crs": false,
+    "expected_empty_geometry_count": 0,
+    "expected_invalid_geometry_count": 0,
+    "expected_null_attributes_count": 0,
+    "expected_duplicate_id_count": 0,
+    "expected_rules_triggered": []
+  },
+  "fail_cases": {
+    "missing_crs.gpkg": {
+      "expected_missing_crs": true,
+      "expected_rules_triggered": ["R01"]
+    },
+    "empty_geometry.gpkg": {
+      "expected_empty_geometry_count": 1,
+      "expected_rules_triggered": ["RV01"]
+    },
+    "invalid_polygon.gpkg": {
+      "expected_invalid_geometry_count": 1,
+      "expected_rules_triggered": ["RV02"]
+    },
+    "mixed_geometry.geojson": {
+      "expected_rules_triggered": ["RV03"]
+    },
+    "null_attributes.gpkg": {
+      "required_fields": ["road_id", "status"],
+      "expected_null_attributes_count": 2,
+      "expected_rules_triggered": ["RV04"]
+    },
+    "duplicate_id.gpkg": {
+      "id_field": "hole_id",
+      "expected_duplicate_id_count": 1,
+      "expected_rules_triggered": ["RV05"]
+    }
+  }
+}

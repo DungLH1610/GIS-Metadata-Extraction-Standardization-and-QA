@@ -1,0 +1,11 @@
+{
+  "captured_at": "2026-12-15T11:48:59",
+  "os": "Windows 10 (10.0.26300)",
+  "architecture": "AMD64",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "cpu_logical_cores": 12,
+  "total_ram_gb": 7.36,
+  "python_version": "3.11.18",
+  "gdal_version": "3.12.4",
+  "conda_env": "gis_env"
+}

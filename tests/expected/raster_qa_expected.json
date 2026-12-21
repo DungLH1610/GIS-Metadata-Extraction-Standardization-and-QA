@@ -1,0 +1,41 @@
+{
+  "pass_cases": {
+    "clean_dem.tif": {
+      "expected_status": "PASS",
+      "expected_missing_crs": false,
+      "expected_missing_georeference": false,
+      "expected_rules_triggered": []
+    },
+    "raster_partial_nodata.tif": {
+      "expected_status": "PASS",
+      "expected_missing_crs": false,
+      "expected_missing_georeference": false,
+      "expected_info_rules": ["RR03"]
+    }
+  },
+  "fail_cases": {
+    "raster_no_crs.tif": {
+      "expected_status": "FAIL",
+      "expected_missing_crs": true,
+      "expected_rules_triggered": ["R01"]
+    },
+    "raster_no_georef.tif": {
+      "expected_status": "FAIL",
+      "expected_missing_crs": true,
+      "expected_missing_georeference": true,
+      "expected_rules_triggered": ["R01", "RR01"]
+    },
+    "raster_abnormal_res.tif": {
+      "expected_status": "FAIL",
+      "expected_rules_triggered": ["RR02"]
+    },
+    "raster_all_nodata.tif": {
+      "expected_status": "FAIL",
+      "expected_rules_triggered": ["RR03"]
+    },
+    "raster_constant.tif": {
+      "expected_status": "FAIL",
+      "expected_rules_triggered": ["RR04"]
+    }
+  }
+}

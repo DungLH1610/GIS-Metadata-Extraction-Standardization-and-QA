@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "blast_holes",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::32648" } },
+"features": [
+{ "type": "Feature", "id": 1, "properties": { "hole_id": 1, "depth": 12.0, "diameter": 12.0, "elevation": 2.0 }, "geometry": { "type": "Point", "coordinates": [ -4377407.541853161528707, 19237688.609237194061279 ] } },
+{ "type": "Feature", "id": 2, "properties": { "hole_id": 2, "depth": null, "diameter": 12.0, "elevation": 12.0 }, "geometry": { "type": "Point", "coordinates": [ -4913807.963791886344552, 19269241.575233589857817 ] } },
+{ "type": "Feature", "id": 3, "properties": { "hole_id": 3, "depth": null, "diameter": 12.0, "elevation": 12.0 }, "geometry": { "type": "Point", "coordinates": [ -4621943.028325228020549, 18661846.979802973568439 ] } }
+]
+}

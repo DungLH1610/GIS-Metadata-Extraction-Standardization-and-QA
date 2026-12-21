@@ -1,0 +1,20 @@
+{
+  "file_path": "tests/qa_raster_data/raster_all_nodata.tif",
+  "status": "FAIL",
+  "nodata_ratio": 100.0,
+  "quality": {
+    "missing_crs": false,
+    "empty_geometry_count": 0,
+    "invalid_geometry_count": 0,
+    "null_attributes_count": 0,
+    "duplicate_id_count": 0,
+    "missing_georeference": false,
+    "checks": [
+      {
+        "rule_id": "RR03",
+        "status": "ERROR",
+        "message": "Toàn bộ 100% pixel của ảnh là NoData/NaN (ảnh rỗng)."
+      }
+    ]
+  }
+}
