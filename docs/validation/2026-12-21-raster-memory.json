@@ -1,0 +1,623 @@
+{
+  "verified_on": "2026-12-21",
+  "baseline_commit": "c34d458",
+  "optimized_commit": "bdfd6e3",
+  "runtime": {
+    "verified_on": "2026-12-21",
+    "provider": "QGIS 3.44.16",
+    "platform": "win32",
+    "python": "3.12.16",
+    "gdal": "3.13.3",
+    "numpy": "2.5.4"
+  },
+  "scope": "RasterQualityChecker.check only; peak is whole worker process working set, including imports and GDAL cache.",
+  "method": {
+    "worker": "Fresh QGIS Python process per trial. Import old checker snapshot or current checker. PAM disabled for both. perf_counter around check; Windows PeakWorkingSetSize via scripts.run_benchmark.get_peak_ram_mb.",
+    "order": "For each sample, alternate old/new within each of 3 trials. No deliberate OS cache flush or background process control.",
+    "cache": "64 MiB set in each first-series worker; second series leaves GDAL cache default. Application code does not change GDAL cache.",
+    "synthetic": "Square Float32 GeoTIFF, sizes 2048/4096/8192 tiled 256x256; also 4096 striped. DEFLATE/PREDICTOR=3. Value = row*13+column, replaced by -9999 when divisible by 37. NoData=-9999, EPSG:32648, transform=[100,2,0,200,0,-2]. Generated in 256x256 windows in ignored workspace.",
+    "real_dem": "Unmodified tests/test_data/mo_ha_tu.tiff",
+    "comparison": "Full QA dictionaries identical for each sample across old/new and cache settings. Common results below omit only the local file_path."
+  },
+  "limitations": [
+    "QA-only measurements, not full pipeline throughput or total batch RAM.",
+    "Five available samples, not a worst-case driver/layout bound or all Tier 3 data.",
+    "Window bounds NumPy arrays; GDAL block cache/driver allocations remain outside this bound.",
+    "OS file cache and background workloads uncontrolled; timing is exploratory, not a publication speedup claim.",
+    "Old checker and probe copies remain in local ignored workspace, not required by the unit suite."
+  ],
+  "local_workspace": "benchmark_workspace/raster_obvlk59d",
+  "compatibility": {
+    "existing_method_signatures": 9,
+    "pixel_comparisons": 216,
+    "pipeline_records": 66,
+    "pipeline_folders": [
+      "tests/test_data",
+      "tests/batch_test_data",
+      "tests/qa_raster_data",
+      "data/03_error_cases"
+    ]
+  },
+  "validation": {
+    "qgis_tests": {
+      "passed": 90,
+      "skipped": 0
+    },
+    "conda_tests": {
+      "passed": 90,
+      "skipped": 0
+    },
+    "lint_passed": true,
+    "formatted_python_files": 61
+  },
+  "summary": [
+    {
+      "sample": "2048_tiled.tif",
+      "cache_setting": "64_mib",
+      "old": {
+        "median_seconds": 0.11547839996637776,
+        "max_peak_ram_mib": 119.01
+      },
+      "new": {
+        "median_seconds": 0.10981530003482476,
+        "max_peak_ram_mib": 81.73
+      },
+      "peak_reduction_pct": 31.33
+    },
+    {
+      "sample": "4096_striped.tif",
+      "cache_setting": "64_mib",
+      "old": {
+        "median_seconds": 0.3677167000132613,
+        "max_peak_ram_mib": 286.99
+      },
+      "new": {
+        "median_seconds": 0.38967180001782253,
+        "max_peak_ram_mib": 131.39
+      },
+      "peak_reduction_pct": 54.22
+    },
+    {
+      "sample": "4096_tiled.tif",
+      "cache_setting": "64_mib",
+      "old": {
+        "median_seconds": 0.4249792000046,
+        "max_peak_ram_mib": 285.71
+      },
+      "new": {
+        "median_seconds": 0.35048680001636967,
+        "max_peak_ram_mib": 133.69
+      },
+      "peak_reduction_pct": 53.21
+    },
+    {
+      "sample": "8192_tiled.tif",
+      "cache_setting": "64_mib",
+      "old": {
+        "median_seconds": 1.3672519999672659,
+        "max_peak_ram_mib": 760.85
+      },
+      "new": {
+        "median_seconds": 1.1128102000220679,
+        "max_peak_ram_mib": 133.59
+      },
+      "peak_reduction_pct": 82.44
+    },
+    {
+      "sample": "mo_ha_tu.tiff",
+      "cache_setting": "64_mib",
+      "old": {
+        "median_seconds": 0.19261609995737672,
+        "max_peak_ram_mib": 135.2
+      },
+      "new": {
+        "median_seconds": 0.18618609994882718,
+        "max_peak_ram_mib": 88.97
+      },
+      "peak_reduction_pct": 34.19
+    },
+    {
+      "sample": "8192_tiled.tif",
+      "cache_setting": "default",
+      "old": {
+        "median_seconds": 1.4439433999941684,
+        "max_peak_ram_mib": 953.62
+      },
+      "new": {
+        "median_seconds": 1.2369173999759369,
+        "max_peak_ram_mib": 338.53
+      },
+      "peak_reduction_pct": 64.5
+    },
+    {
+      "sample": "mo_ha_tu.tiff",
+      "cache_setting": "default",
+      "old": {
+        "median_seconds": 0.20710940001299605,
+        "max_peak_ram_mib": 135.25
+      },
+      "new": {
+        "median_seconds": 0.19174189999466762,
+        "max_peak_ram_mib": 88.87
+      },
+      "peak_reduction_pct": 34.29
+    }
+  ],
+  "common_qa_results": {
+    "2048_tiled.tif": {
+      "status": "PASS",
+      "nodata_ratio": 2.7,
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "INFO",
+            "message": "Ảnh có 2.70271% pixel NoData/NaN (trong ngưỡng bình thường)."
+          }
+        ]
+      }
+    },
+    "4096_striped.tif": {
+      "status": "PASS",
+      "nodata_ratio": 2.7,
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "INFO",
+            "message": "Ảnh có 2.70271% pixel NoData/NaN (trong ngưỡng bình thường)."
+          }
+        ]
+      }
+    },
+    "4096_tiled.tif": {
+      "status": "PASS",
+      "nodata_ratio": 2.7,
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "INFO",
+            "message": "Ảnh có 2.70271% pixel NoData/NaN (trong ngưỡng bình thường)."
+          }
+        ]
+      }
+    },
+    "8192_tiled.tif": {
+      "status": "PASS",
+      "nodata_ratio": 2.7,
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "INFO",
+            "message": "Ảnh có 2.7027% pixel NoData/NaN (trong ngưỡng bình thường)."
+          }
+        ]
+      }
+    },
+    "mo_ha_tu.tiff": {
+      "status": "PASS",
+      "nodata_ratio": 32.85,
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "INFO",
+            "message": "Ảnh có 32.8478% pixel NoData/NaN (trong ngưỡng bình thường)."
+          }
+        ]
+      }
+    }
+  },
+  "trials": [
+    {
+      "seconds": 0.11772879998898134,
+      "peak_ram_mib": 118.5,
+      "sample": "2048_tiled.tif",
+      "mode": "old",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.10981530003482476,
+      "peak_ram_mib": 81.6,
+      "sample": "2048_tiled.tif",
+      "mode": "new",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.11157579999417067,
+      "peak_ram_mib": 118.9,
+      "sample": "2048_tiled.tif",
+      "mode": "old",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.11927480000304058,
+      "peak_ram_mib": 81.39,
+      "sample": "2048_tiled.tif",
+      "mode": "new",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.11547839996637776,
+      "peak_ram_mib": 119.01,
+      "sample": "2048_tiled.tif",
+      "mode": "old",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.10246600001119077,
+      "peak_ram_mib": 81.73,
+      "sample": "2048_tiled.tif",
+      "mode": "new",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.42873270000563934,
+      "peak_ram_mib": 286.95,
+      "sample": "4096_striped.tif",
+      "mode": "old",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.43154879997018725,
+      "peak_ram_mib": 131.39,
+      "sample": "4096_striped.tif",
+      "mode": "new",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.3677167000132613,
+      "peak_ram_mib": 286.99,
+      "sample": "4096_striped.tif",
+      "mode": "old",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.38967180001782253,
+      "peak_ram_mib": 130.68,
+      "sample": "4096_striped.tif",
+      "mode": "new",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.3625307999900542,
+      "peak_ram_mib": 286.65,
+      "sample": "4096_striped.tif",
+      "mode": "old",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.3849839000031352,
+      "peak_ram_mib": 131.13,
+      "sample": "4096_striped.tif",
+      "mode": "new",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.4249792000046,
+      "peak_ram_mib": 285.71,
+      "sample": "4096_tiled.tif",
+      "mode": "old",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.35048680001636967,
+      "peak_ram_mib": 133.69,
+      "sample": "4096_tiled.tif",
+      "mode": "new",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.3684620999847539,
+      "peak_ram_mib": 285.68,
+      "sample": "4096_tiled.tif",
+      "mode": "old",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.33158960001310334,
+      "peak_ram_mib": 133.38,
+      "sample": "4096_tiled.tif",
+      "mode": "new",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.42799539997940883,
+      "peak_ram_mib": 285.65,
+      "sample": "4096_tiled.tif",
+      "mode": "old",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.3843549999874085,
+      "peak_ram_mib": 133.49,
+      "sample": "4096_tiled.tif",
+      "mode": "new",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 1.6453123000101186,
+      "peak_ram_mib": 760.83,
+      "sample": "8192_tiled.tif",
+      "mode": "old",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 1.1128102000220679,
+      "peak_ram_mib": 133.56,
+      "sample": "8192_tiled.tif",
+      "mode": "new",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 1.3672519999672659,
+      "peak_ram_mib": 760.85,
+      "sample": "8192_tiled.tif",
+      "mode": "old",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 1.0727522000088356,
+      "peak_ram_mib": 133.41,
+      "sample": "8192_tiled.tif",
+      "mode": "new",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 1.3232324999989942,
+      "peak_ram_mib": 760.51,
+      "sample": "8192_tiled.tif",
+      "mode": "old",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 1.1186944000073709,
+      "peak_ram_mib": 133.59,
+      "sample": "8192_tiled.tif",
+      "mode": "new",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.19261609995737672,
+      "peak_ram_mib": 134.89,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "old",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.1857618999783881,
+      "peak_ram_mib": 88.97,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "new",
+      "trial": 1,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.19211900001391768,
+      "peak_ram_mib": 135.18,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "old",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.1918382999720052,
+      "peak_ram_mib": 88.71,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "new",
+      "trial": 2,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.1976713999756612,
+      "peak_ram_mib": 135.2,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "old",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 0.18618609994882718,
+      "peak_ram_mib": 88.87,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "new",
+      "trial": 3,
+      "cache_setting": "64_mib",
+      "cache_max_bytes": 67108864
+    },
+    {
+      "seconds": 1.7591540000285022,
+      "peak_ram_mib": 953.62,
+      "cache_max_bytes": 846137340,
+      "sample": "8192_tiled.tif",
+      "mode": "old",
+      "trial": 1,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 1.20319530001143,
+      "peak_ram_mib": 338.53,
+      "cache_max_bytes": 846137340,
+      "sample": "8192_tiled.tif",
+      "mode": "new",
+      "trial": 1,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 1.4439433999941684,
+      "peak_ram_mib": 953.11,
+      "cache_max_bytes": 846137340,
+      "sample": "8192_tiled.tif",
+      "mode": "old",
+      "trial": 2,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 1.2369173999759369,
+      "peak_ram_mib": 337.75,
+      "cache_max_bytes": 846137340,
+      "sample": "8192_tiled.tif",
+      "mode": "new",
+      "trial": 2,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 1.3957347000250593,
+      "peak_ram_mib": 953.12,
+      "cache_max_bytes": 846137340,
+      "sample": "8192_tiled.tif",
+      "mode": "old",
+      "trial": 3,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 1.398559200053569,
+      "peak_ram_mib": 338.39,
+      "cache_max_bytes": 846137340,
+      "sample": "8192_tiled.tif",
+      "mode": "new",
+      "trial": 3,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 0.20710940001299605,
+      "peak_ram_mib": 135.25,
+      "cache_max_bytes": 846137340,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "old",
+      "trial": 1,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 0.18791669997153804,
+      "peak_ram_mib": 88.68,
+      "cache_max_bytes": 846137340,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "new",
+      "trial": 1,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 0.18544940004358068,
+      "peak_ram_mib": 135.12,
+      "cache_max_bytes": 846137340,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "old",
+      "trial": 2,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 0.19174189999466762,
+      "peak_ram_mib": 88.87,
+      "cache_max_bytes": 846137340,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "new",
+      "trial": 2,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 0.2426850000047125,
+      "peak_ram_mib": 134.84,
+      "cache_max_bytes": 846137340,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "old",
+      "trial": 3,
+      "cache_setting": "default"
+    },
+    {
+      "seconds": 0.1929969999473542,
+      "peak_ram_mib": 88.75,
+      "cache_max_bytes": 846137340,
+      "sample": "mo_ha_tu.tiff",
+      "mode": "new",
+      "trial": 3,
+      "cache_setting": "default"
+    }
+  ]
+}

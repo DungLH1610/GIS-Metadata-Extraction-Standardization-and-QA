@@ -58,9 +58,31 @@ Cả 12 lượt được kiểm tra độ phủ tự động theo phương pháp
 
 Cache và các tiến trình nền ngoài tác vụ này chưa được kiểm soát. Vì vậy không dùng chênh lệch thời gian với H016 (có tải nền) để kết luận code nhanh hơn. Mức 100% là độ phủ đo trên đúng các lượt này, không phải một cam kết mọi đầu vào đều chống crash.
 
+## RAM raster trước/sau H021–H022
+
+Đối chiếu checker tại `c34d458` và `bdfd6e3`; [42 lượt đo và bằng chứng tương thích](validation/2026-12-21-raster-memory.json). Mỗi lượt dùng tiến trình QGIS Python mới, xen kẽ cũ/mới, 3 lượt mỗi cách trên từng mẫu. Chỉ đo `RasterQualityChecker.check`; peak RAM là working set tối đa của cả tiến trình worker, gồm import và cache GDAL. Không phải phép đo toàn pipeline.
+
+| Mẫu | Cache GDAL | Peak cũ (MiB) | Peak mới (MiB) | Giảm |
+| --- | --- | ---: | ---: | ---: |
+| Float32 2048² tiled | 64 MiB | 119.01 | 81.73 | 31.33% |
+| Float32 4096² striped | 64 MiB | 286.99 | 131.39 | 54.22% |
+| Float32 4096² tiled | 64 MiB | 285.71 | 133.69 | 53.21% |
+| Float32 8192² tiled | 64 MiB | 760.85 | 133.59 | 82.44% |
+| DEM Hà Tu có sẵn | 64 MiB | 135.20 | 88.97 | 34.19% |
+| Float32 8192² tiled | Mặc định runtime | 953.62 | 338.53 | 64.50% |
+| DEM Hà Tu có sẵn | Mặc định runtime | 135.25 | 88.87 | 34.29% |
+
+Bảng lấy peak lớn nhất trong 3 lượt, đơn vị MiB. Dữ liệu tổng hợp được tạo trong workspace mới, Float32 với giá trị `row*13+column`, thay bằng NoData `-9999` nếu chia hết cho 37; DEFLATE/PREDICTOR=3, tile 256×256 hoặc striped mặc định. JSON lưu phương pháp, từng số đo và mức cache thực tế; DEM gốc không đổi. Cả 42 kết quả QA khớp giữa cũ/mới và hai cấu hình cache.
+
+Code ứng dụng dùng [`Band.ReadAsArray`](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Band.ReadAsArray) với cửa sổ tối đa 512×512, không đổi cache GDAL. Do đó chỉ mảng NumPy/mask/pixel hợp lệ được giới hạn; RAM tổng vẫn tùy cache và driver. Giới hạn cache 64 MiB thuộc riêng tiến trình thử nghiệm, không áp dụng ngầm cho CLI.
+
+Thời gian từng lượt được giữ trong JSON nhưng chưa dùng để khẳng định tăng tốc: cache hệ điều hành và tải nền không được kiểm soát. Với mẫu striped 4096², trung vị tăng từ 0.3677 lên 0.3897 giây trong lượt đo này; cần cân nhắc chi phí nhiều lần đọc theo cửa sổ trên các layout khác. Kết quả hiện tại chứng minh giảm RAM trên các mẫu đã đo, không bảo đảm thời gian giảm hoặc peak cố định với mọi raster.
+
+Kiểm chứng tương thích: 216 trường hợp pixel đối chiếu với implementation cũ, 66 record/4 bộ dữ liệu khớp sau bỏ timestamp batch, 9 chữ ký phương thức cũ không đổi. Thêm 6 test cửa sổ/biên/ngưỡng/lỗi đọc/GeoTIFF; runner strict trên QGIS và Conda đều **90/90 PASS, 0 skip**, lint và format 61 file đạt. Script thử, snapshot và raster tổng hợp giữ local tại `benchmark_workspace/raster_obvlk59d/`; suite không phụ thuộc workspace này.
+
 ## Giới hạn còn lại
 
 - Khi cần thí nghiệm cold/warm-cache có kiểm soát hoặc kết luận hiệu năng cho luận văn, cần quy trình đo riêng; lượt H020 không tự kiểm soát cache/tiến trình nền của hệ điều hành.
 - Chỉ hoàn tất crosscheck Tầng 3 khi có đúng dữ liệu nguồn; không sinh dữ liệu thay thế.
 
-Chi tiết thao tác và kết quả môi trường nằm trong [HISTORY.md](../HISTORY.md), H015–H020. Bảng số đo đầu tài liệu thuộc H016 trước sửa phương pháp; không tự cập nhật báo cáo lịch sử bằng code mới.
+Chi tiết thao tác và kết quả môi trường nằm trong [HISTORY.md](../HISTORY.md), H015–H022. Bảng số đo đầu tài liệu thuộc H016 trước sửa phương pháp; không tự cập nhật báo cáo lịch sử bằng code mới.
