@@ -1,11 +1,12 @@
 # Chỉ mục code theo tác vụ
 
-Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09–C10 và T13–T16; vị trí mới dưới đây. Tìm theo symbol thay vì phụ thuộc số dòng dễ thay đổi.
+Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09–C10 và T13–T17; vị trí mới dưới đây. Tìm theo symbol thay vì phụ thuộc số dòng dễ thay đổi.
 
 ## Điểm vào context
 
 | Cần biết | Tài liệu |
 | --- | --- |
+| Cài công cụ/môi trường và kiểm tra chung | [DEVELOPMENT.md](DEVELOPMENT.md), [pyproject.toml](../pyproject.toml), [requirements-dev.txt](../requirements-dev.txt), [environment.yml](../environment.yml), [runtime.json](../runtime.json) |
 | Quy ước agent / trạng thái ngắn | [AGENTS.md](../AGENTS.md), [CONTEXT.md](../CONTEXT.md) |
 | Pipeline, schema, QA | [src/CONTEXT.md](../src/CONTEXT.md) |
 | Test, runtime, script đánh giá | [tests/CONTEXT.md](../tests/CONTEXT.md) |
@@ -37,7 +38,7 @@ C10: [records.py](../src/records.py), `build_record`/`error_record`/`quality_blo
 
 C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_checks`/`_evaluate_layer`. C06 tách `_check_spatial`, `_check_resolution`, `_check_pixels` dưới `_evaluate_dataset`; `check` giữ ranh giới ngoại lệ và vòng đời datasource.
 
-## T01–T16: test và công cụ thực nghiệm
+## T01–T17: test và công cụ thực nghiệm
 
 | ID | File | Mục đích |
 | --- | --- | --- |
@@ -46,6 +47,7 @@ C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_che
 | T03 | [test_batch_processor.py](../tests/test_batch_processor.py) | 7 test normalizer/batch/CLI |
 | T04 | [test_vector_quality_checker.py](../tests/test_vector_quality_checker.py) | 10 test vector QA |
 | T05 | [test_raster_quality_and_report.py](../tests/test_raster_quality_and_report.py) | 13 test raster QA/HTML/CLI |
+| T17 | [scripts/check.py](../scripts/check.py), [test_checks.py](../tests/test_checks.py) | Cổng môi trường/lint/test và 3 test runner |
 | T16 | [test_generators.py](../tests/test_generators.py) | 3 test import/CLI/helper generator cũ và mới |
 | T15 | [test_pipeline_contract.py](../tests/test_pipeline_contract.py) | 2 test hợp đồng record và cô lập lỗi giữa layer |
 | T14 | [test_regressions.py](../tests/test_regressions.py) | 10 test CR-01–CR-07 |

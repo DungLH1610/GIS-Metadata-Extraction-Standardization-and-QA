@@ -2,7 +2,7 @@
 
 Mốc: `a7735d7`. Đọc 8 module lõi, 5 file unit test; kiểm tra các luồng sinh/chấm dữ liệu và tái lập báo cáo liên quan. **CR-01–CR-07 đã sửa trên nhánh review; mô tả bên dưới lưu lại hiện tượng ở mốc ban đầu.** P1: ưu tiên cao vì có thể bỏ lỗi QA hoặc xuất metadata vị trí sai; P2: cần xử lý tiếp.
 
-Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng bên dưới là vị trí tại thời điểm phát hiện, tra theo symbol khi sửa. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite hiện có 63 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
+Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng bên dưới là vị trí tại thời điểm phát hiện, tra theo symbol khi sửa. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite hiện có 66 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
 
 ## Kết quả xác minh
 
@@ -98,7 +98,7 @@ Hướng xử lý: đếm MISSING riêng, kiểm tra coverage theo từng ca và
 
 ## Khoảng trống tái lập và tài liệu
 
-- Chưa có `environment.yml` dù README trước review hướng dẫn tạo môi trường từ file đó. README đã được chỉnh để nói rõ điều kiện môi trường và dẫn tới lệnh QGIS đã xác minh; chưa tạo lockfile/môi trường mới.
+- H012 đã thêm recipe `environment.yml`, runtime.json, công cụ ghim và runner kiểm tra; runtime QGIS đã xác minh. Chưa tạo Conda mới/lockfile build; xem [DEVELOPMENT.md](DEVELOPMENT.md).
 - Thiếu `data/ha_tu_gis_pilot_v1/`; chưa thể tái lập toàn bộ Tầng 3/crosscheck từ checkout này. Báo cáo cũ vẫn được giữ nguyên.
 - Template record chưa có `identification.data_type` được normalizer thêm, và chưa có JSON Schema validator. Đây là điểm cần cập nhật khi chuẩn hóa hợp đồng schema.
 - Raster QA đọc cả band và tạo thêm mask/mảng pixel hợp lệ; chưa đánh giá lại giới hạn RAM ở raster lớn trong đợt này.

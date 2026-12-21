@@ -4,6 +4,7 @@ Cập nhật 2026-12-21. 12 script chuyển từ `tests/` sang `scripts/`, giữ
 
 | Nhóm | Script | Tác động |
 | --- | --- | --- |
+| Kiểm tra phát triển | [check.py](check.py) | Preflight runtime/công cụ, lint/format check, unit test; không sinh fixture; xem [DEVELOPMENT.md](../docs/DEVELOPMENT.md) |
 | Fixture QA | [create_qa_vector_samples.py](create_qa_vector_samples.py), [create_qa_raster_samples.py](create_qa_raster_samples.py) | Ghi lại `tests/qa_vector_data/`, `tests/qa_raster_data/`; chỉ sinh khi gọi CLI/`main()` |
 | 21 ca lỗi | [create_error_cases_vector.py](create_error_cases_vector.py), [create_error_cases_raster_and_system.py](create_error_cases_raster_and_system.py) | Tạo/ghi đè `data/03_error_cases/`, gồm lỗi cố ý |
 | Realistic | [create_realistic_points.py](create_realistic_points.py) | Đọc DEM + GPKG, cập nhật dữ liệu điểm bộ realistic |

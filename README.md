@@ -21,7 +21,7 @@
 │   ├── extractors/            # Đọc metadata vector/raster
 │   ├── quality/               # Luật QA vector/raster
 │   └── reports/               # Báo cáo HTML tĩnh
-├── tests/                     # 63 unit test + fixture/expected/output
+├── tests/                     # 66 unit test + fixture/expected/output
 ├── scripts/                   # 12 script sinh dữ liệu, đánh giá, benchmark/crosscheck
 ├── data/
 │   ├── 02_realistic_openpit/   # Tầng 2: Bộ dữ liệu bán mô phỏng OpenPit_Realistic_v1 (trên nền DEM Hà Tu)
@@ -38,17 +38,15 @@
 ```
 
 ## 3. Cài đặt môi trường
-Môi trường thực nghiệm cũ dùng Python 3.11 và GDAL/OGR 3.x. Repository hiện **chưa có `environment.yml`**, nên chưa thể tạo môi trường bằng `conda env create -f environment.yml`. Cần dùng một môi trường Python đã có GDAL/OGR (`osgeo`) và NumPy tương thích.
+Runtime đã kiểm chứng: Python 3.12.16 / GDAL 3.13.3 / NumPy 2.5.4 đi kèm QGIS. Cấu hình và lệnh đầy đủ tại [DEVELOPMENT.md](docs/DEVELOPMENT.md); phiên bản lưu trong [runtime.json](runtime.json).
 
-```bash
-# Nếu đã có môi trường gis_env trên máy
-conda activate gis_env
-
-# Kiểm tra thư viện trước khi chạy
-python -c "import sys, numpy; from osgeo import gdal; print(sys.version); print('GDAL:', gdal.__version__); print('NumPy:', numpy.__version__)"
+```powershell
+# Dùng Python GIS; cài công cụ riêng trong repo
+python -B -m pip install --target .devtools -r requirements-dev.txt
+python -B -X utf8 scripts/check.py --strict-runtime
 ```
 
-Ngày 21/12/2026 đã chạy thành công bằng Python đi kèm QGIS trên máy hiện tại; xem [lệnh chạy và phiên bản đã xác minh](tests/CONTEXT.md). Chạy các lệnh của dự án từ thư mục gốc repository.
+[environment.yml](environment.yml) là recipe Conda theo phiên bản đã đo, chưa phải lockfile build và chưa xác minh bằng một lần tạo Conda mới. Người dùng QGIS chạy qua `python-qgis-ltr.bat` theo hướng dẫn để giữ cấu hình DLL/PATH. Không cài pip GDAL đè lên runtime QGIS.
 
 ## 4. Hướng dẫn sử dụng (CLI)
 Cú pháp chung:
@@ -75,7 +73,7 @@ python src/cli.py --input data/ha_tu_gis_pilot_v1/data/03_public --output output
 ```
 
 ## 5. Chạy kiểm thử và tái lập kết quả đánh giá
-- **Chạy toàn bộ 63 Unit Test tự động:**
+- **Chạy toàn bộ 66 Unit Test tự động:**
 ```bash
 python -B -X utf8 -m unittest discover -s tests -v
 ```
@@ -100,11 +98,11 @@ python scripts/crosscheck_raster.py
 
 ## 6. Tóm tắt kết quả kiểm thử chính
 
-Ngày 21/12/2026 đã xác minh **63/63 unit test** sau tổ chức lại code (gồm 22 test mới về tương thích, hồi quy, pipeline và generator), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả đã lưu từ các đợt trước, chưa chạy lại đầy đủ. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
+Ngày 21/12/2026 đã xác minh **66/66 unit test** sau tổ chức lại code (gồm 25 test mới về tương thích, hồi quy, pipeline và generator), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả đã lưu từ các đợt trước, chưa chạy lại đầy đủ. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
 
 | Hạng mục kiểm thử | Kết quả đạt được |
 | :--- | :--- |
-| Unit Test toàn dự án | **63/63 PASS** |
+| Unit Test toàn dự án | **66/66 PASS** |
 | Phát hiện lỗi QA (21 ca EC01–EC21) | Precision **100%**, Recall **100%**, **21/21** ca khớp; pipeline chạy hoàn tất |
 | Tích hợp bán mô phỏng (`OpenPit_Realistic_v1`) | **9/9 bản ghi sạch** (4 định dạng, xác nhận `has_z: true`) |
 | Tương thích dữ liệu công khai Tầng 3 (`03_public`) | **9/9 bản ghi PASS** (3 hệ tọa độ khác nhau) |

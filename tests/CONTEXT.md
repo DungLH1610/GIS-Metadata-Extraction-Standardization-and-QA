@@ -1,10 +1,12 @@
 # Context kiểm thử và môi trường
 
-Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **63 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint + 10 test hồi quy + 2 test hợp đồng pipeline + 3 test generator). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
+Xác minh ngày 2026-12-21 tại gốc repository. Sau tổ chức lại code: **66 test PASS, 0 skip** (41 test nghiệp vụ cũ + 7 test tương thích/entrypoint + 10 test hồi quy + 2 test hợp đồng pipeline + 3 test generator + 3 test runner). Bộ 21 ca lỗi chạy mới khớp **21/21**, TP=23, FP=0, TN=2, FN=0.
 
 ## Chạy test
 
-Lint/format dùng [pyproject.toml](../pyproject.toml), công cụ ghim tại [requirements-dev.txt](../requirements-dev.txt). Có thể cài bằng Python GIS vào thư mục local không theo dõi Git: `python -m pip install --target .devtools -r requirements-dev.txt`. Trên Windows, chạy `.devtools/bin/ruff.exe check src scripts tests` và `.devtools/bin/ruff.exe format --check src scripts tests`; chỉ bỏ `--check` khi chủ động định dạng. Lượt H011: 22 lỗi lint đã sửa, 55 file đúng format, 63/63 test PASS.
+Lệnh chung: `python -B -X utf8 scripts/check.py --strict-runtime`; xem [DEVELOPMENT.md](../docs/DEVELOPMENT.md) để cài công cụ local. Runner kiểm tra môi trường/lint/format trước test và trả lỗi khi suite rỗng hoặc có skip. `--stage tests` chỉ chạy phần test sau preflight. Các lệnh unittest bên dưới vẫn được giữ.
+
+Lint/format dùng [pyproject.toml](../pyproject.toml), công cụ ghim tại [requirements-dev.txt](../requirements-dev.txt). Có thể cài bằng Python GIS vào thư mục local không theo dõi Git: `python -m pip install --target .devtools -r requirements-dev.txt`. Trên Windows, chạy `.devtools/bin/ruff.exe check src scripts tests` và `.devtools/bin/ruff.exe format --check src scripts tests`; chỉ bỏ `--check` khi chủ động định dạng. Lượt H011: 22 lỗi lint đã sửa, 55 file đúng format, 66/66 test PASS.
 
 Nếu Python trên PATH đã có `osgeo` và `numpy`:
 
@@ -19,7 +21,7 @@ Trên máy đã rà soát, `python`/`conda` không có trên PATH và chưa tìm
 & 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 -m unittest discover -s tests -v
 ```
 
-Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về từ runtime này. Đường dẫn phụ thuộc máy; kiểm tra tồn tại trước khi dùng. Miniconda base trên máy là Python 3.9.12, không có `osgeo`/NumPy, không dùng để kết luận code GIS bị lỗi. Chưa có `environment.yml` trong repo.
+Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về từ runtime này. Đường dẫn phụ thuộc máy; kiểm tra tồn tại trước khi dùng. Miniconda base trên máy là Python 3.9.12, không có `osgeo`/NumPy, không dùng để kết luận code GIS bị lỗi. Đã có [environment.yml](../environment.yml) và [runtime.json](../runtime.json); recipe Conda chưa được tạo mới để xác minh.
 
 ## Chọn test theo thay đổi
 
@@ -34,6 +36,7 @@ Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về
 | [test_regressions.py](test_regressions.py) | 10 | CR-01–CR-07, dữ liệu tạm và fault injection |
 | [test_pipeline_contract.py](test_pipeline_contract.py) | 2 | Schema lỗi, dict độc lập, lỗi giữa các layer; dữ liệu tạm |
 | [test_generators.py](test_generators.py) | 3 | Import không ghi file; CLI cũ/mới; helper và biến cấu hình cũ; dữ liệu tạm |
+| [test_checks.py](test_checks.py) | 3 | Lỗi môi trường, strict runtime, suite rỗng/skip/fail |
 
 `expected/` chứa JSON tham khảo, nhưng test hiện chủ yếu assert trực tiếp giá trị; không tự động nạp hết các file expected. `output/` là kết quả đã lưu, không phải kết quả lần chạy mới. Một số test skip khi thiếu fixture; phải đọc tổng kết test.
 

@@ -1,0 +1,10 @@
+# Recipe theo phiên bản runtime đã kiểm chứng, không phải lockfile build Conda.
+name: gis_env
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.16
+  - gdal=3.13.3
+  - numpy=2.5.4
+  - pip

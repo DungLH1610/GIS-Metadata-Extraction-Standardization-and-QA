@@ -96,3 +96,11 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Cài công cụ vào `.devtools` riêng trong repo, không thay Python/QGIS hệ thống; thêm ignore. Lần tải đầu bị sandbox chặn socket, lần chạy với quyền mạng được duyệt đã thành công. Ghim Ruff 0.17.8, jsonschema 4.26.0 và dependency trong `requirements-dev.txt`; jsonschema chuẩn bị cho bước hợp đồng schema.
 - Ruff sửa 22 vấn đề: sắp xếp import, bỏ import Union không dùng và tiền tố f của chuỗi hằng; định dạng 31 file. Giữ tên/API, nội dung thông báo và thứ tự xử lý. Nguồn cấu hình: https://docs.astral.sh/ruff/configuration/.
 - Kiểm chứng: Ruff check PASS, format check 55 file PASS; AST 55 file giống trước sau khi bỏ import và quy chuỗi f hằng về chuỗi thường; suite QGIS **63/63 PASS, 0 skip**. Cập nhật quy ước/context, commit local trên nhánh review; chưa push.
+
+## H012 — 2026-12-21 — Môi trường và cổng kiểm tra chung
+
+- Sau commit `f64d49f`, thêm `runtime.json` ghi mốc QGIS thực đo; `environment.yml` ghim Python/GDAL/NumPy theo mốc này. Recipe Conda chưa được tạo mới để xác minh và không được gọi là lockfile build/platform.
+- Thêm `scripts/check.py`: nạp công cụ local, kiểm tra phiên bản dependency, driver vector/GeoTIFF và cầu nối GDAL/NumPy bằng raster trong RAM, rồi lint/format check và unittest. Có stage riêng; strict-runtime từ chối lệch phiên bản. Suite rỗng/skip/fail trả lỗi, giữ cwd caller sau test.
+- Thêm 3 test cho lỗi môi trường, strict runtime, và kết quả suite rỗng/skip/fail/success. Runner không cài gói, sửa format hay tái sinh fixture; không thay CLI ứng dụng hoặc 12 script cũ.
+- `docs/DEVELOPMENT.md` hướng dẫn cài công cụ riêng trong `.devtools`, lệnh QGIS/Conda và phân biệt baseline với recipe chưa kiểm chứng; cập nhật README/context/chỉ mục/AGENTS. Nguồn cài GDAL: https://gdal.org/en/stable/api/python/python_bindings.html.
+- Kiểm chứng lệnh chung `scripts/check.py --strict-runtime`: runtime khớp, lint PASS, format 57 file PASS, **66/66 test PASS, 0 skip**. Gọi stage environment từ thư mục tạm ngoài repo cũng đạt. Chưa tạo môi trường Conda mới; không thay GDAL/NumPy QGIS, dữ liệu và báo cáo cũ. Commit local, chưa push; tiếp tục mức Medium.
