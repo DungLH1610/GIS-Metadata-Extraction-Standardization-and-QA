@@ -81,3 +81,10 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Đề xuất mô tả/kiểm thử hợp đồng schema hiện hành: phân biệt record thô/chuẩn hóa và ngoại lệ lỗi batch. Template hiện chưa có identification.data_type; không tự đổi JSON đầu ra để khớp template. Chỉ gom hằng dùng chung khi giữ được thuộc tính class/API cũ.
 - Giữ adapter tương thích. Tách HTML/CSS hoặc script thực nghiệm chỉ khi có nhu cầu mở rộng; xử lý raster theo block cần đo hiệu năng và kiểm tra kết quả riêng.
 - Đây là đánh giá và đề xuất chưa triển khai. Chỉ cập nhật HISTORY và commit tài liệu local trên `review/reorganize-code`; chưa push.
+
+## H010 — 2026-12-21 — Đề xuất mức suy luận cho vòng dọn nhẹ
+
+- Dùng skill OpenAI Docs, đọc trang chính thức về GPT-6 Astra và điều khiển model trong Codex: https://developers.openai.com/api/docs/models/gpt-6-astra và https://learn.chatgpt.com/docs/models?surface=app.
+- Đề xuất theo phạm vi H009: Low/Light cho format/import/tài liệu; Medium cho môi trường, gom hằng và thực hiện vòng dọn; High cho schema, tương thích và ca lỗi khó. Chưa thấy cần Extra High/Max cho phạm vi hiện tại. Đây là đánh giá công việc, không phải cam kết benchmark giữa các mức.
+- Phiên hiện tại không có công cụ đổi model/mức suy luận của chính phiên đang chạy; người dùng chọn trong giao diện hoặc /model ở CLI. Có thể cấu hình model/mức riêng khi người dùng yêu cầu giao việc cho agent phụ; chưa tạo agent hay đổi thiết lập.
+- Chưa triển khai phần dọn mới, chưa chạy lại test. Chỉ lưu tư vấn vào HISTORY và commit local; chưa push.
