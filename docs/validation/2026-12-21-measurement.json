@@ -1,0 +1,289 @@
+{
+  "code_commit": "dda65b2",
+  "scope": "sequential verification; no concurrent agent tests or Conda solver",
+  "limitations": [
+    "OS cache and unrelated background tasks are not controlled.",
+    "File coverage is not layer coverage, QA recall or general crash resilience."
+  ],
+  "workspace": "benchmark_workspace\\measured_uiyz823x",
+  "benchmark": {
+    "generated_at": "2026-12-21T18:20:15",
+    "environment": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+      "cpu_logical_cores": 12,
+      "total_ram_gb": 15.76,
+      "python_version": "3.12.16",
+      "gdal_version": "3.13.3",
+      "numpy_version": "2.5.4"
+    },
+    "num_runs_per_scenario": 3,
+    "results": [
+      {
+        "scenario": "batch_10",
+        "input_dir": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/review_v7wi9pz4/datasets/batch_10",
+        "files_scanned": 10,
+        "total_size_mb": 0.61,
+        "valid_expected": 9,
+        "error_injected": 1,
+        "total_records": 25,
+        "error_records": 1,
+        "unsupported_count": 0,
+        "run1_sec": 0.1845,
+        "run2_sec": 0.1692,
+        "run3_sec": 0.161,
+        "min_time_sec": 0.161,
+        "median_time_sec": 0.1692,
+        "max_time_sec": 0.1845,
+        "throughput_files_per_sec": 59.1,
+        "peak_ram_mb": 72.82,
+        "crash_isolation_pct": 100.0,
+        "trials": [
+          {
+            "elapsed_sec": 0.1845,
+            "peak_ram_mb": 72.76,
+            "total_files_scanned": 10,
+            "total_records": 25,
+            "vector_records": 22,
+            "raster_records": 2,
+            "error_records": 1,
+            "unsupported_count": 0,
+            "run_index": 1,
+            "cache_condition": "cold_or_first"
+          },
+          {
+            "elapsed_sec": 0.1692,
+            "peak_ram_mb": 72.82,
+            "total_files_scanned": 10,
+            "total_records": 25,
+            "vector_records": 22,
+            "raster_records": 2,
+            "error_records": 1,
+            "unsupported_count": 0,
+            "run_index": 2,
+            "cache_condition": "warm"
+          },
+          {
+            "elapsed_sec": 0.161,
+            "peak_ram_mb": 72.7,
+            "total_files_scanned": 10,
+            "total_records": 25,
+            "vector_records": 22,
+            "raster_records": 2,
+            "error_records": 1,
+            "unsupported_count": 0,
+            "run_index": 3,
+            "cache_condition": "warm"
+          }
+        ]
+      },
+      {
+        "scenario": "batch_100",
+        "input_dir": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/review_v7wi9pz4/datasets/batch_100",
+        "files_scanned": 100,
+        "total_size_mb": 5.13,
+        "valid_expected": 95,
+        "error_injected": 5,
+        "total_records": 220,
+        "error_records": 4,
+        "unsupported_count": 0,
+        "run1_sec": 1.1031,
+        "run2_sec": 0.9193,
+        "run3_sec": 0.9274,
+        "min_time_sec": 0.9193,
+        "median_time_sec": 0.9274,
+        "max_time_sec": 1.1031,
+        "throughput_files_per_sec": 107.83,
+        "peak_ram_mb": 73.64,
+        "crash_isolation_pct": 100.0,
+        "trials": [
+          {
+            "elapsed_sec": 1.1031,
+            "peak_ram_mb": 73.62,
+            "total_files_scanned": 100,
+            "total_records": 220,
+            "vector_records": 193,
+            "raster_records": 23,
+            "error_records": 4,
+            "unsupported_count": 0,
+            "run_index": 1,
+            "cache_condition": "cold_or_first"
+          },
+          {
+            "elapsed_sec": 0.9193,
+            "peak_ram_mb": 73.61,
+            "total_files_scanned": 100,
+            "total_records": 220,
+            "vector_records": 193,
+            "raster_records": 23,
+            "error_records": 4,
+            "unsupported_count": 0,
+            "run_index": 2,
+            "cache_condition": "warm"
+          },
+          {
+            "elapsed_sec": 0.9274,
+            "peak_ram_mb": 73.64,
+            "total_files_scanned": 100,
+            "total_records": 220,
+            "vector_records": 193,
+            "raster_records": 23,
+            "error_records": 4,
+            "unsupported_count": 0,
+            "run_index": 3,
+            "cache_condition": "warm"
+          }
+        ]
+      },
+      {
+        "scenario": "batch_500",
+        "input_dir": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/review_v7wi9pz4/datasets/batch_500",
+        "files_scanned": 500,
+        "total_size_mb": 25.45,
+        "valid_expected": 475,
+        "error_injected": 25,
+        "total_records": 1095,
+        "error_records": 20,
+        "unsupported_count": 0,
+        "run1_sec": 5.1946,
+        "run2_sec": 4.8379,
+        "run3_sec": 4.8006,
+        "min_time_sec": 4.8006,
+        "median_time_sec": 4.8379,
+        "max_time_sec": 5.1946,
+        "throughput_files_per_sec": 103.35,
+        "peak_ram_mb": 81.64,
+        "crash_isolation_pct": 100.0,
+        "trials": [
+          {
+            "elapsed_sec": 5.1946,
+            "peak_ram_mb": 81.42,
+            "total_files_scanned": 500,
+            "total_records": 1095,
+            "vector_records": 957,
+            "raster_records": 118,
+            "error_records": 20,
+            "unsupported_count": 0,
+            "run_index": 1,
+            "cache_condition": "cold_or_first"
+          },
+          {
+            "elapsed_sec": 4.8379,
+            "peak_ram_mb": 81.26,
+            "total_files_scanned": 500,
+            "total_records": 1095,
+            "vector_records": 957,
+            "raster_records": 118,
+            "error_records": 20,
+            "unsupported_count": 0,
+            "run_index": 2,
+            "cache_condition": "warm"
+          },
+          {
+            "elapsed_sec": 4.8006,
+            "peak_ram_mb": 81.64,
+            "total_files_scanned": 500,
+            "total_records": 1095,
+            "vector_records": 957,
+            "raster_records": 118,
+            "error_records": 20,
+            "unsupported_count": 0,
+            "run_index": 3,
+            "cache_condition": "warm"
+          }
+        ]
+      },
+      {
+        "scenario": "real_dem_single",
+        "input_dir": "data/02_realistic_openpit/OpenPit_Realistic_v1/raster",
+        "files_scanned": 1,
+        "total_size_mb": 13.15,
+        "valid_expected": 1,
+        "error_injected": 0,
+        "total_records": 1,
+        "error_records": 0,
+        "unsupported_count": 0,
+        "run1_sec": 0.3493,
+        "run2_sec": 0.3324,
+        "run3_sec": 0.3231,
+        "min_time_sec": 0.3231,
+        "median_time_sec": 0.3324,
+        "max_time_sec": 0.3493,
+        "throughput_files_per_sec": 3.01,
+        "peak_ram_mb": 137.59,
+        "crash_isolation_pct": 100.0,
+        "trials": [
+          {
+            "elapsed_sec": 0.3493,
+            "peak_ram_mb": 137.59,
+            "total_files_scanned": 1,
+            "total_records": 1,
+            "vector_records": 0,
+            "raster_records": 1,
+            "error_records": 0,
+            "unsupported_count": 0,
+            "run_index": 1,
+            "cache_condition": "cold_or_first"
+          },
+          {
+            "elapsed_sec": 0.3324,
+            "peak_ram_mb": 137.1,
+            "total_files_scanned": 1,
+            "total_records": 1,
+            "vector_records": 0,
+            "raster_records": 1,
+            "error_records": 0,
+            "unsupported_count": 0,
+            "run_index": 2,
+            "cache_condition": "warm"
+          },
+          {
+            "elapsed_sec": 0.3231,
+            "peak_ram_mb": 136.95,
+            "total_files_scanned": 1,
+            "total_records": 1,
+            "vector_records": 0,
+            "raster_records": 1,
+            "error_records": 0,
+            "unsupported_count": 0,
+            "run_index": 3,
+            "cache_condition": "warm"
+          }
+        ]
+      }
+    ]
+  },
+  "raster_crosscheck": [
+    {
+      "sample_id": "R1",
+      "file": "dem_khu_mo.tif",
+      "crs_match": "KHỚP",
+      "dim_band_match": "KHỚP",
+      "dtype_match": "KHỚP",
+      "nodata_match": "KHỚP",
+      "res_match": "KHỚP",
+      "extent_match": "KHỚP",
+      "minmax_match": "KHỚP",
+      "overall": "KHỚP",
+      "note": "EPSG:3857, 4269x3113, Int16, [15.0, 4338.0]"
+    },
+    {
+      "sample_id": "R2",
+      "file": "mo_ha_tu.tiff",
+      "crs_match": "KHỚP",
+      "dim_band_match": "KHỚP",
+      "dtype_match": "KHỚP",
+      "nodata_match": "KHỚP",
+      "res_match": "KHỚP",
+      "extent_match": "KHỚP",
+      "minmax_match": "KHỚP",
+      "overall": "KHỚP",
+      "note": "EPSG:32648, 2348x2500, Float32, [-75.9947, 347.148]"
+    }
+  ],
+  "missing_raster_samples": [
+    "data/ha_tu_gis_pilot_v1/data/03_public/raster/ha_tu_copernicus_glo30.tif",
+    "data/ha_tu_gis_pilot_v1/data/03_public/raster/ha_tu_worldcover_2021.tif"
+  ],
+  "compatibility": "Existing benchmark JSON/trial key sets and CSV header match pre-change output; pipeline counters unchanged in all 12 trials."
+}

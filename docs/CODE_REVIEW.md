@@ -104,4 +104,4 @@ Hướng xử lý: đếm MISSING riêng, kiểm tra coverage theo từng ca và
 - Raster QA đọc cả band và tạo thêm mask/mảng pixel hợp lệ; chưa đánh giá lại giới hạn RAM ở raster lớn trong đợt này.
 - `provenance.csv` của bộ realistic dùng tên DEM khác file hiện có; chi tiết tại [data/CONTEXT.md](../data/CONTEXT.md).
 
-Trạng thái xác minh 2026-12-21: CR-01–CR-07 đã sửa; 10 test hồi quy mới trong [test_regressions.py](../tests/test_regressions.py). Chi tiết hành vi thay đổi và kiểm chứng nằm trong [HISTORY.md](../HISTORY.md), mục H005. Các khoảng trống môi trường/dữ liệu/RAM ở trên vẫn còn.
+Trạng thái xác minh 2026-12-21: CR-01–CR-07 đã sửa; 10 test hồi quy mới trong [test_regressions.py](../tests/test_regressions.py). Chi tiết hành vi thay đổi và kiểm chứng nằm trong [HISTORY.md](../HISTORY.md), mục H005. Môi trường đã tái lập; các giới hạn nguồn dữ liệu/RAM nêu trên vẫn cần theo dõi. H015–H020 sửa phép đo RAM Windows, crosscheck affine và tỷ lệ benchmark ghi cứng; kết quả/phạm vi tại [VALIDATION.md](VALIDATION.md).

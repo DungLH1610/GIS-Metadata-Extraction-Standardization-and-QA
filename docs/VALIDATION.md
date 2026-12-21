@@ -1,6 +1,6 @@
 # Kiểm chứng thực nghiệm 2026-12-21
 
-Mã nguồn: `7964585`, nhánh local `review/reorganize-code`. Runtime QGIS: Python 3.12.16, GDAL 3.13.3, NumPy 2.5.4. Sau sửa phép đo HANDLE Windows, runner đạt **74/74 test, không skip**, lint/format đạt. [Dữ liệu kiểm chứng](validation/2026-12-21.json) lưu số đo từng lượt và giới hạn; báo cáo gốc trong data không bị thay thế.
+Mốc H015–H017: `7964585`, nhánh local `review/reorganize-code`. Runtime QGIS: Python 3.12.16, GDAL 3.13.3, NumPy 2.5.4. Sau sửa phép đo HANDLE Windows, runner đạt **74/74 test, không skip**, lint/format đạt. [Dữ liệu kiểm chứng](validation/2026-12-21.json) lưu số đo từng lượt và giới hạn; báo cáo gốc trong data không bị thay thế.
 
 ## Benchmark chạy được
 
@@ -43,9 +43,24 @@ Solver conda-forge win-64 tìm được đúng Python 3.12.16/GDAL 3.13.3/NumPy 
 - Crosscheck raster tính độ dài hai vector affine đầy đủ và bao bốn góc, độc lập helper src. Đã test gdalinfo với north-up/xoay/xiên/identity/thiếu affine, cùng metadata cố tình sai. Thiếu affine ở cả hai phía là khớp metadata thiếu; scalar resolution cũ chỉ khớp pixel vuông. Tham chiếu: [GDAL geotransform](https://gdal.org/en/stable/tutorials/geotransforms_tut.html).
 - Bộ test đo lường có 10 test, gồm thiếu record được đo 50%/0%, nhiều layer, ERROR, worker lỗi, đầu ra cũ, manifest sai và tương thích đường dẫn script cũ/mới.
 
-## Việc tiếp theo
+## Lượt kiểm chứng tuần tự H020
 
-- Chạy lại benchmark ở khoảng thời gian không có tác vụ kiểm thử/solver cạnh tranh tài nguyên khi cần baseline để dùng trong luận văn.
+Mã nguồn `dda65b2`; [số đo đầy đủ](validation/2026-12-21-measurement.json). Chạy 4 kịch bản × 3 lượt sau khi unit test và Conda solver đã kết thúc, không khởi chạy chúng đồng thời. Dùng lại đúng lô dữ liệu H016, ghi vào workspace mới `benchmark_workspace/measured_uiyz823x`.
+
+| Kịch bản | Tệp/lượt | Record/lượt | Trung vị (s) | Peak RAM (MiB) | Độ phủ tối thiểu |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| batch_10 | 10 | 25 | 0.1692 | 72.82 | 100.00% |
+| batch_100 | 100 | 220 | 0.9274 | 73.64 | 100.00% |
+| batch_500 | 500 | 1095 | 4.8379 | 81.64 | 100.00% |
+| real_dem_single | 1 | 1 | 0.3324 | 137.59 | 100.00% |
+
+Cả 12 lượt được kiểm tra độ phủ tự động theo phương pháp mới. Khóa JSON tổng hợp/row/trial và header CSV khớp cấu trúc trước sửa; các bộ đếm pipeline không đổi trong cả 12 lượt. Crosscheck R1/R2 đạt 14/14 tiêu chí; test affine riêng bao phủ thêm 5 dạng raster và metadata cố tình sai. QGIS và Conda đều đạt **84/84 test, không skip**, lint/format 60 file đạt.
+
+Cache và các tiến trình nền ngoài tác vụ này chưa được kiểm soát. Vì vậy không dùng chênh lệch thời gian với H016 (có tải nền) để kết luận code nhanh hơn. Mức 100% là độ phủ đo trên đúng các lượt này, không phải một cam kết mọi đầu vào đều chống crash.
+
+## Giới hạn còn lại
+
+- Khi cần thí nghiệm cold/warm-cache có kiểm soát hoặc kết luận hiệu năng cho luận văn, cần quy trình đo riêng; lượt H020 không tự kiểm soát cache/tiến trình nền của hệ điều hành.
 - Chỉ hoàn tất crosscheck Tầng 3 khi có đúng dữ liệu nguồn; không sinh dữ liệu thay thế.
 
-Chi tiết thao tác và kết quả môi trường nằm trong [HISTORY.md](../HISTORY.md), H015–H019. Bảng số đo đầu tài liệu thuộc H016 trước sửa phương pháp; không tự cập nhật báo cáo lịch sử bằng code mới.
+Chi tiết thao tác và kết quả môi trường nằm trong [HISTORY.md](../HISTORY.md), H015–H020. Bảng số đo đầu tài liệu thuộc H016 trước sửa phương pháp; không tự cập nhật báo cáo lịch sử bằng code mới.
