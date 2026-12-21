@@ -3,6 +3,7 @@ import os
 import numpy as np
 from osgeo import gdal
 from src.spatial import pixel_size
+from src.records import quality_block
 
 gdal.UseExceptions()
 
@@ -33,17 +34,10 @@ class RasterQualityChecker:
             "file_path": safe_path,
             "status": "FAIL",
             "nodata_ratio": None,
-            "quality": {
-                "missing_crs": True,
-                "empty_geometry_count": 0,
-                "invalid_geometry_count": 0,
-                "null_attributes_count": 0,
-                "duplicate_id_count": 0,
-                "missing_georeference": True,
-                "checks": [
-                    {"rule_id": rule_id, "status": status, "message": message}
-                ],
-            },
+            "quality": quality_block(
+                missing_crs=True, missing_georeference=True,
+                checks=[{"rule_id": rule_id, "status": status, "message": message}],
+            ),
         }
 
     def check(self) -> dict:
@@ -76,155 +70,7 @@ class RasterQualityChecker:
                     "B01", "ERROR", "GDAL không thể mở tệp (tệp có thể bị hỏng)."
                 )
 
-            width = ds.RasterXSize
-            height = ds.RasterYSize
-            band_count = ds.RasterCount
-            checks = []
-
-            # R01 - Thiếu hệ tọa độ (Missing CRS)
-            try:
-                srs = ds.GetSpatialRef()
-            except Exception:
-                srs = None
-
-            missing_crs = srs is None
-            if missing_crs:
-                checks.append(
-                    {
-                        "rule_id": "R01",
-                        "status": "WARNING",
-                        "message": "Tệp Raster không khai báo hệ tọa độ (CRS).",
-                    }
-                )
-
-            # RR01 - Thiếu tham chiếu địa lý (Missing Georeference)
-            gt = ds.GetGeoTransform(can_return_null=True)
-            missing_georeference = gt is None
-            if missing_georeference:
-                checks.append(
-                    {
-                        "rule_id": "RR01",
-                        "status": "ERROR",
-                        "message": "Tệp Raster thiếu tham chiếu địa lý affine (GeoTransform).",
-                    }
-                )
-            else:
-                # RR02 - Độ phân giải pixel bất thường
-                res_x, res_y = pixel_size(gt)
-                if res_x <= 0 or res_y <= 0:
-                    checks.append(
-                        {
-                            "rule_id": "RR02",
-                            "status": "WARNING",
-                            "message": f"Độ phân giải pixel không hợp lệ: X={res_x}, Y={res_y}.",
-                        }
-                    )
-                else:
-                    aspect_ratio = max(res_x, res_y) / min(res_x, res_y)
-                    if aspect_ratio > self.max_aspect_ratio:
-                        checks.append(
-                            {
-                                "rule_id": "RR02",
-                                "status": "WARNING",
-                                "message": f"Tỷ lệ độ phân giải X/Y bất thường ({round(res_x, 4)} vs {round(res_y, 4)}).",
-                            }
-                        )
-
-            # Kiểm tra kích thước / số band & đọc Band 1 cho RR03, RR04
-            nodata_ratio = 0.0
-            if width <= 0 or height <= 0 or band_count <= 0:
-                checks.append(
-                    {
-                        "rule_id": "RR04",
-                        "status": "WARNING",
-                        "message": f"Kích thước ảnh hoặc số band bất thường ({width}x{height}, bands={band_count}).",
-                    }
-                )
-            else:
-                band = ds.GetRasterBand(1)
-                if band is None:
-                    return self._build_error_result(
-                        "B01", "ERROR", "Không thể truy cập Band 1 của tệp Raster."
-                    )
-
-                nodata_val = band.GetNoDataValue()
-                arr = band.ReadAsArray()
-                if arr is None or arr.size == 0:
-                    return self._build_error_result(
-                        "B01", "ERROR", "Không thể đọc dữ liệu pixel từ Band 1."
-                    )
-
-                total_pixels = arr.size
-                nodata_mask = np.zeros(arr.shape, dtype=bool)
-                if nodata_val is not None:
-                    if np.isnan(nodata_val):
-                        nodata_mask |= np.isnan(arr)
-                    else:
-                        nodata_mask |= arr == nodata_val
-                if np.issubdtype(arr.dtype, np.floating):
-                    nodata_mask |= np.isnan(arr)
-
-                nodata_count = int(np.count_nonzero(nodata_mask))
-                raw_ratio = (nodata_count / total_pixels) * 100.0
-                nodata_ratio = round(raw_ratio, 2)
-
-                # Chỉ làm tròn đầu ra; phân loại theo số pixel và tỷ lệ thực.
-                if nodata_count == total_pixels:
-                    checks.append(
-                        {
-                            "rule_id": "RR03",
-                            "status": "ERROR",
-                            "message": "Toàn bộ 100% pixel của ảnh là NoData/NaN (ảnh rỗng).",
-                        }
-                    )
-                elif raw_ratio >= self.nodata_warning_threshold:
-                    checks.append(
-                        {
-                            "rule_id": "RR03",
-                            "status": "WARNING",
-                            "message": f"Tỷ lệ pixel NoData quá cao ({raw_ratio:.6g}% >= {self.nodata_warning_threshold}%).",
-                        }
-                    )
-                elif nodata_count > 0:
-                    checks.append(
-                        {
-                            "rule_id": "RR03",
-                            "status": "INFO",
-                            "message": f"Ảnh có {raw_ratio:.6g}% pixel NoData/NaN (trong ngưỡng bình thường).",
-                        }
-                    )
-
-                # RR04 - Ảnh phẳng bất thường (min == max trên các pixel hợp lệ)
-                valid_pixels = arr[~nodata_mask]
-                if valid_pixels.size > 0:
-                    min_val = float(np.min(valid_pixels))
-                    max_val = float(np.max(valid_pixels))
-                    if min_val == max_val:
-                        checks.append(
-                            {
-                                "rule_id": "RR04",
-                                "status": "WARNING",
-                                "message": f"Dữ liệu ảnh phẳng bất thường: toàn bộ pixel hợp lệ đều bằng {min_val}.",
-                            }
-                        )
-
-            has_failure = any(c["status"] in ("WARNING", "ERROR") for c in checks)
-            quality_block = {
-                "missing_crs": missing_crs,
-                "empty_geometry_count": 0,
-                "invalid_geometry_count": 0,
-                "null_attributes_count": 0,
-                "duplicate_id_count": 0,
-                "missing_georeference": missing_georeference,
-                "checks": checks,
-            }
-
-            return {
-                "file_path": self.file_path.replace("\\", "/"),
-                "status": "FAIL" if has_failure else "PASS",
-                "nodata_ratio": nodata_ratio,
-                "quality": quality_block,
-            }
+            return self._evaluate_dataset(ds)
 
         except Exception as e:
             return self._build_error_result(
@@ -232,6 +78,132 @@ class RasterQualityChecker:
             )
         finally:
             ds = None  # Luôn giải phóng tài nguyên tệp
+
+    def _check_spatial(self, ds, checks):
+        """R01/RR01 độc lập nhau; RR02 chỉ áp dụng khi có affine."""
+        try:
+            srs = ds.GetSpatialRef()
+        except Exception:
+            srs = None
+        if srs is None:
+            checks.append({"rule_id": "R01", "status": "WARNING",
+                           "message": "Tệp Raster không khai báo hệ tọa độ (CRS)."})
+        gt = ds.GetGeoTransform(can_return_null=True)
+        if gt is None:
+            checks.append({"rule_id": "RR01", "status": "ERROR",
+                           "message": "Tệp Raster thiếu tham chiếu địa lý affine (GeoTransform)."})
+        else:
+            self._check_resolution(gt, checks)
+        return srs is None, gt is None
+
+    def _evaluate_dataset(self, ds) -> dict:
+        """Điều phối luật không gian và band 1 khi datasource còn mở."""
+        width, height, band_count = ds.RasterXSize, ds.RasterYSize, ds.RasterCount
+        checks = []
+        missing_crs, missing_georeference = self._check_spatial(ds, checks)
+        nodata_ratio = 0.0
+        if width <= 0 or height <= 0 or band_count <= 0:
+            checks.append({"rule_id": "RR04", "status": "WARNING",
+                           "message": f"Kích thước ảnh hoặc số band bất thường ({width}x{height}, bands={band_count})."})
+        else:
+            band = ds.GetRasterBand(1)
+            if band is None:
+                return self._build_error_result("B01", "ERROR", "Không thể truy cập Band 1 của tệp Raster.")
+            nodata_val = band.GetNoDataValue()
+            arr = band.ReadAsArray()
+            if arr is None or arr.size == 0:
+                return self._build_error_result("B01", "ERROR", "Không thể đọc dữ liệu pixel từ Band 1.")
+            nodata_ratio = self._check_pixels(arr, nodata_val, checks)
+        has_failure = any(c["status"] in ("WARNING", "ERROR") for c in checks)
+        return {
+            "file_path": self.file_path.replace("\\", "/"),
+            "status": "FAIL" if has_failure else "PASS",
+            "nodata_ratio": nodata_ratio,
+            "quality": quality_block(missing_crs=missing_crs,
+                                     missing_georeference=missing_georeference, checks=checks),
+        }
+
+    def _check_resolution(self, gt, checks) -> None:
+        """RR02 theo độ dài hai vector pixel affine."""
+        res_x, res_y = pixel_size(gt)
+        if res_x <= 0 or res_y <= 0:
+            checks.append(
+                {
+                    "rule_id": "RR02",
+                    "status": "WARNING",
+                    "message": f"Độ phân giải pixel không hợp lệ: X={res_x}, Y={res_y}.",
+                }
+            )
+        else:
+            aspect_ratio = max(res_x, res_y) / min(res_x, res_y)
+            if aspect_ratio > self.max_aspect_ratio:
+                checks.append(
+                    {
+                        "rule_id": "RR02",
+                        "status": "WARNING",
+                        "message": f"Tỷ lệ độ phân giải X/Y bất thường ({round(res_x, 4)} vs {round(res_y, 4)}).",
+                    }
+                )
+
+
+    def _check_pixels(self, arr, nodata_val, checks) -> float:
+        """RR03/RR04 trên band đã đọc; giữ tỷ lệ thực khi so ngưỡng."""
+        total_pixels = arr.size
+        nodata_mask = np.zeros(arr.shape, dtype=bool)
+        if nodata_val is not None:
+            if np.isnan(nodata_val):
+                nodata_mask |= np.isnan(arr)
+            else:
+                nodata_mask |= arr == nodata_val
+        if np.issubdtype(arr.dtype, np.floating):
+            nodata_mask |= np.isnan(arr)
+
+        nodata_count = int(np.count_nonzero(nodata_mask))
+        raw_ratio = (nodata_count / total_pixels) * 100.0
+        nodata_ratio = round(raw_ratio, 2)
+
+        # Chỉ làm tròn đầu ra; phân loại theo số pixel và tỷ lệ thực.
+        if nodata_count == total_pixels:
+            checks.append(
+                {
+                    "rule_id": "RR03",
+                    "status": "ERROR",
+                    "message": "Toàn bộ 100% pixel của ảnh là NoData/NaN (ảnh rỗng).",
+                }
+            )
+        elif raw_ratio >= self.nodata_warning_threshold:
+            checks.append(
+                {
+                    "rule_id": "RR03",
+                    "status": "WARNING",
+                    "message": f"Tỷ lệ pixel NoData quá cao ({raw_ratio:.6g}% >= {self.nodata_warning_threshold}%).",
+                }
+            )
+        elif nodata_count > 0:
+            checks.append(
+                {
+                    "rule_id": "RR03",
+                    "status": "INFO",
+                    "message": f"Ảnh có {raw_ratio:.6g}% pixel NoData/NaN (trong ngưỡng bình thường).",
+                }
+            )
+
+        # RR04 - Ảnh phẳng bất thường (min == max trên các pixel hợp lệ)
+        valid_pixels = arr[~nodata_mask]
+        if valid_pixels.size > 0:
+            min_val = float(np.min(valid_pixels))
+            max_val = float(np.max(valid_pixels))
+            if min_val == max_val:
+                checks.append(
+                    {
+                        "rule_id": "RR04",
+                        "status": "WARNING",
+                        "message": f"Dữ liệu ảnh phẳng bất thường: toàn bộ pixel hợp lệ đều bằng {min_val}.",
+                    }
+                )
+
+        return nodata_ratio
+
 
     def apply_to_record(self, record: dict) -> dict:
         """Gắn khối quality vào bản ghi metadata sinh ra từ RasterMetadataExtractor."""

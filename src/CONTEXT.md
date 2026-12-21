@@ -5,6 +5,7 @@
 ## Vị trí implementation
 
 - `extractors/vector.py`, `extractors/raster.py`: đọc metadata; `quality/vector.py`, `quality/raster.py`: QA; `reports/html.py`: báo cáo.
+- Vector QA: `_layer_rules` lấy cấu hình, `_scan_features` duyệt một lượt, `_geometry_checks` xử lý RV03, `_evaluate_layer` tổng hợp. Raster QA: `check` quản lý mở/đóng tệp, `_evaluate_dataset` ghép `_check_spatial`, `_check_resolution`, `_check_pixels`.
 - `records.py`: factory record/quality/lỗi độc lập; `spatial.py`: CRS và affine dùng chung.
 - `batch_processor.py`, `normalizer.py`, `cli.py`: điều phối và giao diện. `__main__.py` cho phép `python -m src`; `python src/cli.py` vẫn hoạt động.
 - `vector_extractor.py`, `raster_extractor.py`, `vector_quality_checker.py`, `raster_quality_checker.py`, `html_report_generator.py` ở gốc là adapter cho import/demo cũ, không chứa implementation riêng.

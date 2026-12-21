@@ -55,3 +55,10 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Thêm 2 test hợp đồng: schema/mặc định/dict độc lập; lỗi chuẩn hóa layer giữa vẫn giữ layer trước và xử lý tệp kế tiếp. Suite 60/60 PASS, 0 skip; kiểm tra lại nhóm batch/pipeline sau rà soát phạm vi try-except.
 - Đối chiếu 55 record trên 4 bộ fixture (17 + 6 + 7 + 25) với snapshot tạm ở `e01587d`: đầu ra giống hoàn toàn sau bỏ timestamp. AST xác nhận 42 chữ ký hàm cũ không đổi. Snapshot nằm ngoài repo, không thay fixture/báo cáo.
 - Cập nhật context/chỉ mục. Một lệnh rg ban đầu dùng glob kiểu shell không chạy trên Windows; các tìm kiếm sau dùng `rg ... scripts -g '*.py'`. Commit local trên nhánh review; chưa push.
+
+## H007 — 2026-12-21 — Tách hàm QA theo trách nhiệm
+
+- Sau commit `68c5de5`, tách vector QA thành lấy cấu hình/schema, quét feature một lượt, kiểm tra kiểu geometry và tổng hợp quality. `_evaluate_layer` còn 40 dòng; vòng quét 44 dòng, không quét lại cho từng luật.
+- Raster `check` còn 38 dòng quản lý mở/đóng và ngoại lệ; tách kiểm tra CRS/affine, resolution, pixel và ghép kết quả. Dùng factory quality chung cho cả hai checker.
+- Không đổi API, luật, mức lỗi, thứ tự/thông báo check hoặc cách đếm. Raster vẫn đọc cả band; chưa phải tối ưu RAM theo block.
+- Kiểm chứng: 60/60 test PASS, 0 skip; 55 record từ bốn bộ fixture giống snapshot trước refactor (trừ timestamp), 42 chữ ký cũ giữ nguyên. Cập nhật context/chỉ mục; dữ liệu/báo cáo cũ không sửa. Commit local trên nhánh review, chưa push.

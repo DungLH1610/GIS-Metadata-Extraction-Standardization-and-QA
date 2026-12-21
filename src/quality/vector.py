@@ -3,6 +3,7 @@ import os
 from copy import deepcopy
 from typing import Optional
 from osgeo import ogr
+from src.records import quality_block
 
 ogr.UseExceptions()
 
@@ -12,9 +13,9 @@ class VectorQualityChecker:
 
     SUPPORTED_EXTENSIONS = {".gpkg", ".shp", ".geojson"}
     DEFAULT_LAYER_RULES = {
-    "haul_roads": {"required_fields": ["road_id", "status"], "id_field": "road_id"},
-    "blast_holes": {"required_fields": ["hole_id"], "id_field": "hole_id"},
-}
+        "haul_roads": {"required_fields": ["road_id", "status"], "id_field": "road_id"},
+        "blast_holes": {"required_fields": ["hole_id"], "id_field": "hole_id"},
+    }
 
     def __init__(
         self,
@@ -35,17 +36,10 @@ class VectorQualityChecker:
             "file_path": safe_path,
             "layer_name": None,
             "status": "FAIL",
-            "quality": {
-                "missing_crs": True,
-                "empty_geometry_count": 0,
-                "invalid_geometry_count": 0,
-                "null_attributes_count": 0,
-                "duplicate_id_count": 0,
-                "missing_georeference": False,
-                "checks": [
-                    {"rule_id": rule_id, "status": status, "message": message}
-                ],
-            },
+            "quality": quality_block(
+                missing_crs=True,
+                checks=[{"rule_id": rule_id, "status": status, "message": message}],
+            ),
         }
 
     def _check_shapefile_sidecars(self) -> tuple[list[dict], bool]:
@@ -82,168 +76,117 @@ class VectorQualityChecker:
             )
         return checks, has_critical_missing
 
-    def _evaluate_layer(self, layer, sidecar_checks: list[dict]) -> dict:
-        """Đánh giá 1 layer an toàn, bọc try-except ở cấp đối tượng để không crash."""
-        checks = list(sidecar_checks)
-
-        # 1. R01 - Thiếu hệ tọa độ (Missing CRS)
-        try:
-            srs = layer.GetSpatialRef()
-        except Exception:
-            srs = None
-
-        missing_crs = srs is None
-        if missing_crs:
-            checks.append(
-                {
-                    "rule_id": "R01",
-                    "status": "WARNING",
-                    "message": "Layer không khai báo hệ tọa độ (CRS).",
-                }
-            )
-
-        existing_fields = set()
+    def _layer_rules(self, layer):
+        """Ghép cấu hình caller với mặc định theo tên layer, không đổi ưu tiên cũ."""
         layer_defn = layer.GetLayerDefn()
-        if layer_defn:
-            existing_fields = {
-                layer_defn.GetFieldDefn(idx).GetName()
-                for idx in range(layer_defn.GetFieldCount())
-            }
-
-        empty_geom_count = 0
-        invalid_geom_count = 0
-        null_attr_count = 0
-        duplicate_id_count = 0
-        seen_ids = set()
-        observed_geom_types = set()
+        existing_fields = {
+            layer_defn.GetFieldDefn(idx).GetName()
+            for idx in range(layer_defn.GetFieldCount())
+        } if layer_defn else set()
         layer_key = (layer.GetName() or "").strip().lower()
-        default_cfg = self.DEFAULT_LAYER_RULES.get(layer_key, {})
+        defaults = self.DEFAULT_LAYER_RULES.get(layer_key, {})
+        required_fields = self.required_fields or defaults.get("required_fields", [])
+        id_field = self.id_field or defaults.get("id_field")
+        return required_fields, id_field, existing_fields
 
-        req_fields = (
-            self.required_fields
-            if self.required_fields
-            else default_cfg.get("required_fields", [])
-        )
-        id_col = self.id_field if self.id_field else default_cfg.get("id_field")
-        # Thiếu cột là lỗi cấu trúc RV04; không cộng vào số ô NULL/trùng ID.
-        required_columns = set(req_fields)
-        if id_col:
-            required_columns.add(id_col)
-        missing_fields = sorted(required_columns - existing_fields)
-        if missing_fields:
-            checks.append({
-                "rule_id": "RV04", "status": "ERROR",
-                "message": f"Thiếu cột bắt buộc trong schema: {', '.join(missing_fields)}.",
-            })
+    def _scan_features(self, layer, required_fields, id_field, existing_fields):
+        """Chỉ duyệt feature một lần để gom lỗi hình học, ô NULL và ID trùng."""
+        quality = quality_block()
+        observed_types = set()
+        seen_ids = set()
         layer.ResetReading()
         for feat in layer:
             if feat is None:
                 continue
-
-            # 2. RV01 & RV02 - Kiểm tra hình học rỗng và tính hợp lệ (OGC/GEOS)
             try:
                 geom = feat.GetGeometryRef()
                 if geom is None or geom.IsEmpty():
-                    empty_geom_count += 1
+                    quality["empty_geometry_count"] += 1
                 else:
                     geom_name = geom.GetGeometryName()
                     if geom_name:
-                        observed_geom_types.add(geom_name)
+                        observed_types.add(geom_name)
                     if not geom.IsValid():
-                        invalid_geom_count += 1
+                        quality["invalid_geometry_count"] += 1
             except Exception:
-                invalid_geom_count += 1
-
-            # 3. RV04 - Giá trị NULL hoặc chuỗi trắng ở trường bắt buộc
-            for req_field in req_fields:
-                if req_field in existing_fields:
-                    try:
-                        if feat.IsFieldNull(req_field):
-                            null_attr_count += 1
-                        else:
-                            val = feat.GetField(req_field)
-                            if isinstance(val, str) and val.strip() == "":
-                                null_attr_count += 1
-                    except Exception:
-                        null_attr_count += 1
-
-            # 4. RV05 - Trùng lặp khóa ID nghiệp vụ
-            if id_col and id_col in existing_fields:
+                quality["invalid_geometry_count"] += 1
+            for field in required_fields:
+                if field not in existing_fields:
+                    continue
                 try:
-                    if not feat.IsFieldNull(id_col):
-                        val = feat.GetField(id_col)
-                        if val in seen_ids:
-                            duplicate_id_count += 1
+                    if feat.IsFieldNull(field):
+                        quality["null_attributes_count"] += 1
+                    else:
+                        value = feat.GetField(field)
+                        if isinstance(value, str) and not value.strip():
+                            quality["null_attributes_count"] += 1
+                except Exception:
+                    quality["null_attributes_count"] += 1
+            if id_field and id_field in existing_fields:
+                try:
+                    if not feat.IsFieldNull(id_field):
+                        value = feat.GetField(id_field)
+                        if value in seen_ids:
+                            quality["duplicate_id_count"] += 1
                         else:
-                            seen_ids.add(val)
+                            seen_ids.add(value)
                 except Exception:
                     pass
+        return quality, observed_types
 
-        if empty_geom_count > 0:
-            checks.append(
-                {
-                    "rule_id": "RV01",
-                    "status": "ERROR",
-                    "message": f"Phát hiện {empty_geom_count} đối tượng có hình học rỗng.",
-                }
-            )
+    def _geometry_checks(self, observed_types) -> list[dict]:
+        """RV03: kiểm tra tập kiểu đã thu thập, không đọc lại feature."""
+        if len(observed_types) > 1:
+            message = f"Layer chứa nhiều kiểu hình học trộn lẫn: {sorted(observed_types)}."
+        elif self.expected_geom_type and observed_types:
+            actual_type = next(iter(observed_types))
+            if actual_type.upper() == self.expected_geom_type.upper():
+                return []
+            message = f"Kiểu hình học '{actual_type}' không khớp kỳ vọng '{self.expected_geom_type}'."
+        else:
+            return []
+        return [{"rule_id": "RV03", "status": "WARNING", "message": message}]
 
-        if invalid_geom_count > 0:
-            checks.append(
-                {
-                    "rule_id": "RV02",
-                    "status": "ERROR",
-                    "message": f"Phát hiện {invalid_geom_count} đối tượng có hình học không hợp lệ.",
-                }
-            )
-
-        # 5. RV03 - Kiểu hình học trộn lẫn hoặc không khớp kỳ vọng
-        if len(observed_geom_types) > 1:
-            checks.append(
-                {
-                    "rule_id": "RV03",
-                    "status": "WARNING",
-                    "message": f"Layer chứa nhiều kiểu hình học trộn lẫn: {sorted(observed_geom_types)}.",
-                }
-            )
-        elif self.expected_geom_type and observed_geom_types:
-            actual_type = next(iter(observed_geom_types))
-            if actual_type.upper() != self.expected_geom_type.upper():
-                checks.append(
-                    {
-                        "rule_id": "RV03",
-                        "status": "WARNING",
-                        "message": f"Kiểu hình học '{actual_type}' không khớp kỳ vọng '{self.expected_geom_type}'.",
-                    }
-                )
-
-        if null_attr_count > 0:
-            checks.append(
-                {
-                    "rule_id": "RV04",
-                    "status": "ERROR",
-                    "message": f"Phát hiện {null_attr_count} giá trị NULL ở các trường bắt buộc {req_fields}.",
-                }
-            )
-
-        if duplicate_id_count > 0:
-            checks.append(
-                {
-                    "rule_id": "RV05",
-                    "status": "ERROR",
-                    "message": f"Phát hiện {duplicate_id_count} bản ghi trùng lặp khóa '{id_col}'.",
-                }
-            )
-
-        return {
-            "missing_crs": missing_crs,
-            "empty_geometry_count": empty_geom_count,
-            "invalid_geometry_count": invalid_geom_count,
-            "null_attributes_count": null_attr_count,
-            "duplicate_id_count": duplicate_id_count,
-            "missing_georeference": False,
-            "checks": checks,
-        }
+    def _evaluate_layer(self, layer, sidecar_checks: list[dict]) -> dict:
+        """Ghép kiểm tra schema/CRS với thống kê một lượt duyệt feature."""
+        checks = list(sidecar_checks)
+        try:
+            srs = layer.GetSpatialRef()
+        except Exception:
+            srs = None
+        if srs is None:
+            checks.append({"rule_id": "R01", "status": "WARNING",
+                           "message": "Layer không khai báo hệ tọa độ (CRS)."})
+        required_fields, id_field, existing_fields = self._layer_rules(layer)
+        required_columns = set(required_fields)
+        if id_field:
+            required_columns.add(id_field)
+        missing_fields = sorted(required_columns - existing_fields)
+        if missing_fields:
+            # Thiếu cột không làm tăng số ô NULL hay số ID trùng.
+            checks.append({"rule_id": "RV04", "status": "ERROR",
+                           "message": f"Thiếu cột bắt buộc trong schema: {', '.join(missing_fields)}."})
+        quality, observed_types = self._scan_features(layer, required_fields, id_field, existing_fields)
+        quality["missing_crs"] = srs is None
+        empty_count = quality["empty_geometry_count"]
+        invalid_count = quality["invalid_geometry_count"]
+        null_count = quality["null_attributes_count"]
+        duplicate_count = quality["duplicate_id_count"]
+        if empty_count:
+            checks.append({"rule_id": "RV01", "status": "ERROR",
+                           "message": f"Phát hiện {empty_count} đối tượng có hình học rỗng."})
+        if invalid_count:
+            checks.append({"rule_id": "RV02", "status": "ERROR",
+                           "message": f"Phát hiện {invalid_count} đối tượng có hình học không hợp lệ."})
+        checks.extend(self._geometry_checks(observed_types))
+        if null_count:
+            checks.append({"rule_id": "RV04", "status": "ERROR",
+                           "message": f"Phát hiện {null_count} giá trị NULL ở các trường bắt buộc {required_fields}."})
+        if duplicate_count:
+            checks.append({"rule_id": "RV05", "status": "ERROR",
+                           "message": f"Phát hiện {duplicate_count} bản ghi trùng lặp khóa '{id_field}'."})
+        quality["checks"] = checks
+        return quality
 
     def check(self) -> list[dict]:
         """Chạy kiểm tra chất lượng an toàn, không crash khi gặp tệp lỗi hoặc không tồn tại."""

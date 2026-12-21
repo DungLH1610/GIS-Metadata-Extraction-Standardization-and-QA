@@ -35,6 +35,8 @@ C09: [spatial.py](../src/spatial.py), `crs_details`/`pixel_size`/`raster_bounds`
 
 C10: [records.py](../src/records.py), `build_record`/`error_record`/`quality_block`: schema dùng chung; test T15.
 
+C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_checks`/`_evaluate_layer`. C06 tách `_check_spatial`, `_check_resolution`, `_check_pixels` dưới `_evaluate_dataset`; `check` giữ ranh giới ngoại lệ và vòng đời datasource.
+
 ## T01–T15: test và công cụ thực nghiệm
 
 | ID | File | Mục đích |
