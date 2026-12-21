@@ -15,6 +15,7 @@ Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09�
 | Lỗi đã tái hiện và thứ tự xử lý | [CODE_REVIEW.md](CODE_REVIEW.md) |
 | Kiểm chứng benchmark/crosscheck mới | [VALIDATION.md](VALIDATION.md), [số đo H016](validation/2026-12-21.json), [số đo H020](validation/2026-12-21-measurement.json) |
 | RAM raster trước/sau đọc theo cửa sổ | [42 lượt đo H021–H022](validation/2026-12-21-raster-memory.json), test T20 |
+| Tái tạo lockfile / rà cuối nhánh với main | [Lockfile H023](validation/2026-12-21-lock.json), [review H024](validation/2026-12-21-review.json), [thứ tự review commit](REORGANIZATION.md) |
 | Cấu trúc mới và cách review nhánh | [REORGANIZATION.md](REORGANIZATION.md) |
 
 ## C01–C08: mã nguồn lõi

@@ -1,0 +1,770 @@
+{
+  "verified_on": "2026-12-21",
+  "base_commit": "a7735d78d08e7086d3c83f95b2cdb1c8fc26f899",
+  "reviewed_head": "d91b3e72f9ac595ce279fbe5b72c1fd079e0825f",
+  "branch": "review/reorganize-code",
+  "tracked_changed_paths": 99,
+  "existing_function_signatures": {
+    "total": 84,
+    "src": 40,
+    "scripts": 44,
+    "arguments_defaults_annotations_and_decorators_unchanged": true,
+    "details": [
+      {
+        "old_file": "src/batch_processor.py",
+        "new_file": "src/batch_processor.py",
+        "symbol": "BatchMetadataProcessor.__init__",
+        "status": "same"
+      },
+      {
+        "old_file": "src/batch_processor.py",
+        "new_file": "src/batch_processor.py",
+        "symbol": "BatchMetadataProcessor._is_ignored_sidecar",
+        "status": "same"
+      },
+      {
+        "old_file": "src/batch_processor.py",
+        "new_file": "src/batch_processor.py",
+        "symbol": "BatchMetadataProcessor._has_error",
+        "status": "same"
+      },
+      {
+        "old_file": "src/batch_processor.py",
+        "new_file": "src/batch_processor.py",
+        "symbol": "BatchMetadataProcessor._build_batch_error_record",
+        "status": "same"
+      },
+      {
+        "old_file": "src/batch_processor.py",
+        "new_file": "src/batch_processor.py",
+        "symbol": "BatchMetadataProcessor._validate_input_dir",
+        "status": "same"
+      },
+      {
+        "old_file": "src/batch_processor.py",
+        "new_file": "src/batch_processor.py",
+        "symbol": "BatchMetadataProcessor.run",
+        "status": "same"
+      },
+      {
+        "old_file": "src/batch_processor.py",
+        "new_file": "src/batch_processor.py",
+        "symbol": "BatchMetadataProcessor.save_to_json",
+        "status": "same"
+      },
+      {
+        "old_file": "src/cli.py",
+        "new_file": "src/cli.py",
+        "symbol": "build_parser",
+        "status": "same"
+      },
+      {
+        "old_file": "src/cli.py",
+        "new_file": "src/cli.py",
+        "symbol": "main",
+        "status": "same"
+      },
+      {
+        "old_file": "src/html_report_generator.py",
+        "new_file": "src/reports/html.py",
+        "symbol": "HtmlReportGenerator._escape",
+        "status": "same"
+      },
+      {
+        "old_file": "src/html_report_generator.py",
+        "new_file": "src/reports/html.py",
+        "symbol": "HtmlReportGenerator._determine_status",
+        "status": "same"
+      },
+      {
+        "old_file": "src/html_report_generator.py",
+        "new_file": "src/reports/html.py",
+        "symbol": "HtmlReportGenerator._render_checks",
+        "status": "same"
+      },
+      {
+        "old_file": "src/html_report_generator.py",
+        "new_file": "src/reports/html.py",
+        "symbol": "HtmlReportGenerator._render_stats_summary",
+        "status": "same"
+      },
+      {
+        "old_file": "src/html_report_generator.py",
+        "new_file": "src/reports/html.py",
+        "symbol": "HtmlReportGenerator.generate_html",
+        "status": "same"
+      },
+      {
+        "old_file": "src/html_report_generator.py",
+        "new_file": "src/reports/html.py",
+        "symbol": "HtmlReportGenerator.generate_from_json_file",
+        "status": "same"
+      },
+      {
+        "old_file": "src/html_report_generator.py",
+        "new_file": "src/reports/html.py",
+        "symbol": "HtmlReportGenerator.save_html",
+        "status": "same"
+      },
+      {
+        "old_file": "src/normalizer.py",
+        "new_file": "src/normalizer.py",
+        "symbol": "MetadataNormalizer._sanitize_number",
+        "status": "same"
+      },
+      {
+        "old_file": "src/normalizer.py",
+        "new_file": "src/normalizer.py",
+        "symbol": "MetadataNormalizer.normalize",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_extractor.py",
+        "new_file": "src/extractors/raster.py",
+        "symbol": "RasterMetadataExtractor.__init__",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_extractor.py",
+        "new_file": "src/extractors/raster.py",
+        "symbol": "RasterMetadataExtractor._build_error_record",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_extractor.py",
+        "new_file": "src/extractors/raster.py",
+        "symbol": "RasterMetadataExtractor.extract",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_extractor.py",
+        "new_file": "src/extractors/raster.py",
+        "symbol": "RasterMetadataExtractor.save_to_json",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_quality_checker.py",
+        "new_file": "src/quality/raster.py",
+        "symbol": "RasterQualityChecker.__init__",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_quality_checker.py",
+        "new_file": "src/quality/raster.py",
+        "symbol": "RasterQualityChecker._build_error_result",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_quality_checker.py",
+        "new_file": "src/quality/raster.py",
+        "symbol": "RasterQualityChecker.check",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_quality_checker.py",
+        "new_file": "src/quality/raster.py",
+        "symbol": "RasterQualityChecker.apply_to_record",
+        "status": "same"
+      },
+      {
+        "old_file": "src/raster_quality_checker.py",
+        "new_file": "src/quality/raster.py",
+        "symbol": "RasterQualityChecker.save_to_json",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_extractor.py",
+        "new_file": "src/extractors/vector.py",
+        "symbol": "VectorMetadataExtractor.__init__",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_extractor.py",
+        "new_file": "src/extractors/vector.py",
+        "symbol": "VectorMetadataExtractor._build_error_record",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_extractor.py",
+        "new_file": "src/extractors/vector.py",
+        "symbol": "VectorMetadataExtractor._check_shapefile_sidecars",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_extractor.py",
+        "new_file": "src/extractors/vector.py",
+        "symbol": "VectorMetadataExtractor.extract",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_extractor.py",
+        "new_file": "src/extractors/vector.py",
+        "symbol": "VectorMetadataExtractor._extract_layer",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_extractor.py",
+        "new_file": "src/extractors/vector.py",
+        "symbol": "VectorMetadataExtractor.save_to_json",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_quality_checker.py",
+        "new_file": "src/quality/vector.py",
+        "symbol": "VectorQualityChecker.__init__",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_quality_checker.py",
+        "new_file": "src/quality/vector.py",
+        "symbol": "VectorQualityChecker._build_error_result",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_quality_checker.py",
+        "new_file": "src/quality/vector.py",
+        "symbol": "VectorQualityChecker._check_shapefile_sidecars",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_quality_checker.py",
+        "new_file": "src/quality/vector.py",
+        "symbol": "VectorQualityChecker._evaluate_layer",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_quality_checker.py",
+        "new_file": "src/quality/vector.py",
+        "symbol": "VectorQualityChecker.check",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_quality_checker.py",
+        "new_file": "src/quality/vector.py",
+        "symbol": "VectorQualityChecker.apply_to_records",
+        "status": "same"
+      },
+      {
+        "old_file": "src/vector_quality_checker.py",
+        "new_file": "src/quality/vector.py",
+        "symbol": "VectorQualityChecker.save_to_json",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/capture_env_info.py",
+        "new_file": "scripts/capture_env_info.py",
+        "symbol": "get_total_ram_gb",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/capture_env_info.py",
+        "new_file": "scripts/capture_env_info.py",
+        "symbol": "main",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_error_cases_raster_and_system.py",
+        "new_file": "scripts/create_error_cases_raster_and_system.py",
+        "symbol": "get_utm48n_wkt",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_error_cases_raster_and_system.py",
+        "new_file": "scripts/create_error_cases_raster_and_system.py",
+        "symbol": "create_geotiff",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_error_cases_raster_and_system.py",
+        "new_file": "scripts/create_error_cases_raster_and_system.py",
+        "symbol": "build_raster_and_system_error_cases",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_error_cases_vector.py",
+        "new_file": "scripts/create_error_cases_vector.py",
+        "symbol": "get_utm48n",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_error_cases_vector.py",
+        "new_file": "scripts/create_error_cases_vector.py",
+        "symbol": "create_vector_file",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_error_cases_vector.py",
+        "new_file": "scripts/create_error_cases_vector.py",
+        "symbol": "build_all_vector_error_cases",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_qa_raster_samples.py",
+        "new_file": "scripts/create_qa_raster_samples.py",
+        "symbol": "get_utm48n_wkt",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_qa_raster_samples.py",
+        "new_file": "scripts/create_qa_raster_samples.py",
+        "symbol": "create_geotiff",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_qa_vector_samples.py",
+        "new_file": "scripts/create_qa_vector_samples.py",
+        "symbol": "get_utm48n",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_qa_vector_samples.py",
+        "new_file": "scripts/create_qa_vector_samples.py",
+        "symbol": "create_gpkg",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_realistic_points.py",
+        "new_file": "scripts/create_realistic_points.py",
+        "symbol": "get_utm48n",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_realistic_points.py",
+        "new_file": "scripts/create_realistic_points.py",
+        "symbol": "load_dem",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_realistic_points.py",
+        "new_file": "scripts/create_realistic_points.py",
+        "symbol": "sample_elevation",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_realistic_points.py",
+        "new_file": "scripts/create_realistic_points.py",
+        "symbol": "sample_points_inside_polygon",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/create_realistic_points.py",
+        "new_file": "scripts/create_realistic_points.py",
+        "symbol": "main",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_raster.py",
+        "new_file": "scripts/crosscheck_raster.py",
+        "symbol": "load_tool_raster_index",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_raster.py",
+        "new_file": "scripts/crosscheck_raster.py",
+        "symbol": "extract_epsg_from_gdalinfo",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_raster.py",
+        "new_file": "scripts/crosscheck_raster.py",
+        "symbol": "approx_equal",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_raster.py",
+        "new_file": "scripts/crosscheck_raster.py",
+        "symbol": "compare_nodata",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_raster.py",
+        "new_file": "scripts/crosscheck_raster.py",
+        "symbol": "compare_resolution",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_raster.py",
+        "new_file": "scripts/crosscheck_raster.py",
+        "symbol": "extract_exact_minmax",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_raster.py",
+        "new_file": "scripts/crosscheck_raster.py",
+        "symbol": "main",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_vector.py",
+        "new_file": "scripts/crosscheck_vector.py",
+        "symbol": "normalize_geom",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_vector.py",
+        "new_file": "scripts/crosscheck_vector.py",
+        "symbol": "parse_ogrinfo_output",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_vector.py",
+        "new_file": "scripts/crosscheck_vector.py",
+        "symbol": "load_tool_records",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_vector.py",
+        "new_file": "scripts/crosscheck_vector.py",
+        "symbol": "compare_extent",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/crosscheck_vector.py",
+        "new_file": "scripts/crosscheck_vector.py",
+        "symbol": "main",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/evaluate_error_cases.py",
+        "new_file": "scripts/evaluate_error_cases.py",
+        "symbol": "parse_expected_rules",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/evaluate_error_cases.py",
+        "new_file": "scripts/evaluate_error_cases.py",
+        "symbol": "get_actual_status",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/evaluate_error_cases.py",
+        "new_file": "scripts/evaluate_error_cases.py",
+        "symbol": "evaluate",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/generate_benchmark_datasets.py",
+        "new_file": "scripts/generate_benchmark_datasets.py",
+        "symbol": "verify_sources_exist",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/generate_benchmark_datasets.py",
+        "new_file": "scripts/generate_benchmark_datasets.py",
+        "symbol": "copy_dataset",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/generate_benchmark_datasets.py",
+        "new_file": "scripts/generate_benchmark_datasets.py",
+        "symbol": "get_dir_size_mb",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/generate_benchmark_datasets.py",
+        "new_file": "scripts/generate_benchmark_datasets.py",
+        "symbol": "generate_batch",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/generate_benchmark_datasets.py",
+        "new_file": "scripts/generate_benchmark_datasets.py",
+        "symbol": "main",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/generate_compatibility_table.py",
+        "new_file": "scripts/generate_compatibility_table.py",
+        "symbol": "classify_result",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/generate_compatibility_table.py",
+        "new_file": "scripts/generate_compatibility_table.py",
+        "symbol": "main",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/run_benchmark.py",
+        "new_file": "scripts/run_benchmark.py",
+        "symbol": "get_peak_ram_mb",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/run_benchmark.py",
+        "new_file": "scripts/run_benchmark.py",
+        "symbol": "run_worker",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/run_benchmark.py",
+        "new_file": "scripts/run_benchmark.py",
+        "symbol": "execute_single_trial",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/run_benchmark.py",
+        "new_file": "scripts/run_benchmark.py",
+        "symbol": "get_dir_size_mb",
+        "status": "same"
+      },
+      {
+        "old_file": "tests/run_benchmark.py",
+        "new_file": "scripts/run_benchmark.py",
+        "symbol": "run_all_benchmarks",
+        "status": "same"
+      }
+    ]
+  },
+  "cli_parser": {
+    "unchanged": true,
+    "actions": [
+      {
+        "option_strings": [
+          "-h",
+          "--help"
+        ],
+        "dest": "help",
+        "required": false,
+        "default": "==SUPPRESS==",
+        "choices": null,
+        "nargs": 0,
+        "help": "show this help message and exit"
+      },
+      {
+        "option_strings": [
+          "-i",
+          "--input"
+        ],
+        "dest": "input",
+        "required": true,
+        "default": null,
+        "choices": null,
+        "nargs": null,
+        "help": "Đường dẫn thư mục chứa dữ liệu GIS đầu vào."
+      },
+      {
+        "option_strings": [
+          "-o",
+          "--output"
+        ],
+        "dest": "output",
+        "required": true,
+        "default": null,
+        "choices": null,
+        "nargs": null,
+        "help": "Đường dẫn tệp JSON đầu ra (ví dụ: output/batch_metadata.json)."
+      },
+      {
+        "option_strings": [
+          "--provenance"
+        ],
+        "dest": "provenance",
+        "required": false,
+        "default": null,
+        "choices": [
+          "SYNTHETIC",
+          "PUBLIC_ORIGINAL",
+          "PUBLIC_DERIVED"
+        ],
+        "nargs": null,
+        "help": "(Tùy chọn) Gán nhãn nguồn gốc chung cho toàn bộ lô dữ liệu."
+      },
+      {
+        "option_strings": [
+          "--html"
+        ],
+        "dest": "html",
+        "required": false,
+        "default": null,
+        "choices": null,
+        "nargs": null,
+        "help": "(Tùy chọn) Đường dẫn tệp báo cáo HTML tĩnh đầu ra (ví dụ: output/report.html)."
+      }
+    ]
+  },
+  "original_test_methods_unchanged": 41,
+  "baseline_comparison": {
+    "runtime": "Fresh Conda prefix recreated from environment.win-64.lock (see 2026-12-21-lock.json)",
+    "method": "Separate processes import main source snapshot or current source; same 4 input folders; PAM disabled; omit only batch_summary.generated_at. Baseline snapshot adds empty package marker to prevent imports resolving to current src.",
+    "folders": [
+      {
+        "folder": "tests/test_data",
+        "records": 17,
+        "total_files": 8,
+        "keys_unchanged": true
+      },
+      {
+        "folder": "tests/batch_test_data",
+        "records": 17,
+        "total_files": 8,
+        "keys_unchanged": true
+      },
+      {
+        "folder": "tests/qa_raster_data",
+        "records": 7,
+        "total_files": 7,
+        "keys_unchanged": true
+      },
+      {
+        "folder": "data/03_error_cases",
+        "records": 25,
+        "total_files": 20,
+        "keys_unchanged": true
+      }
+    ],
+    "records": 66,
+    "differences": [
+      {
+        "path": "/tests/test_data/batch_summary/vector_records",
+        "before": 13,
+        "after": 11,
+        "reason": "CR-04: missing required columns now produce RV04/ERROR; corresponding vector/error counters change."
+      },
+      {
+        "path": "/tests/test_data/batch_summary/error_records",
+        "before": 2,
+        "after": 4,
+        "reason": "CR-04: missing required columns now produce RV04/ERROR; corresponding vector/error counters change."
+      },
+      {
+        "path": "/tests/test_data/datasets/2/quality/checks",
+        "before": [],
+        "after": [
+          {
+            "rule_id": "RV04",
+            "status": "ERROR",
+            "message": "Thiếu cột bắt buộc trong schema: road_id, status."
+          }
+        ],
+        "reason": "CR-04: missing required columns now produce RV04/ERROR; corresponding vector/error counters change."
+      },
+      {
+        "path": "/tests/test_data/datasets/3/quality/checks",
+        "before": [],
+        "after": [
+          {
+            "rule_id": "RV04",
+            "status": "ERROR",
+            "message": "Thiếu cột bắt buộc trong schema: hole_id."
+          }
+        ],
+        "reason": "CR-04: missing required columns now produce RV04/ERROR; corresponding vector/error counters change."
+      },
+      {
+        "path": "/tests/test_data/datasets/7/quality/checks/0/message",
+        "before": "Ảnh có 32.85% pixel NoData/NaN (trong ngưỡng bình thường).",
+        "after": "Ảnh có 32.8478% pixel NoData/NaN (trong ngưỡng bình thường).",
+        "reason": "CR-05: message uses unrounded ratio with six significant digits; schema unchanged."
+      },
+      {
+        "path": "/tests/batch_test_data/batch_summary/vector_records",
+        "before": 12,
+        "after": 10,
+        "reason": "CR-04: missing required columns now produce RV04/ERROR; corresponding vector/error counters change."
+      },
+      {
+        "path": "/tests/batch_test_data/batch_summary/error_records",
+        "before": 3,
+        "after": 5,
+        "reason": "CR-04: missing required columns now produce RV04/ERROR; corresponding vector/error counters change."
+      },
+      {
+        "path": "/tests/batch_test_data/datasets/2/quality/checks",
+        "before": [],
+        "after": [
+          {
+            "rule_id": "RV04",
+            "status": "ERROR",
+            "message": "Thiếu cột bắt buộc trong schema: road_id, status."
+          }
+        ],
+        "reason": "CR-04: missing required columns now produce RV04/ERROR; corresponding vector/error counters change."
+      },
+      {
+        "path": "/tests/batch_test_data/datasets/3/quality/checks",
+        "before": [],
+        "after": [
+          {
+            "rule_id": "RV04",
+            "status": "ERROR",
+            "message": "Thiếu cột bắt buộc trong schema: hole_id."
+          }
+        ],
+        "reason": "CR-04: missing required columns now produce RV04/ERROR; corresponding vector/error counters change."
+      },
+      {
+        "path": "/tests/batch_test_data/datasets/16/quality/checks/0/message",
+        "before": "Ảnh có 32.85% pixel NoData/NaN (trong ngưỡng bình thường).",
+        "after": "Ảnh có 32.8478% pixel NoData/NaN (trong ngưỡng bình thường).",
+        "reason": "CR-05: message uses unrounded ratio with six significant digits; schema unchanged."
+      },
+      {
+        "path": "/tests/qa_raster_data/datasets/5/quality/checks/1/message",
+        "before": "Tệp Raster thiếu tham chiếu địa lý (GeoTransform mặc định và không có CRS).",
+        "after": "Tệp Raster thiếu tham chiếu địa lý affine (GeoTransform).",
+        "reason": "CR-02: affine georeference absence is reported independently of CRS."
+      },
+      {
+        "path": "/tests/qa_raster_data/datasets/6/quality/checks/0/message",
+        "before": "Ảnh có 25.0% pixel NoData/NaN (trong ngưỡng bình thường).",
+        "after": "Ảnh có 25% pixel NoData/NaN (trong ngưỡng bình thường).",
+        "reason": "CR-05: message uses unrounded ratio with six significant digits; schema unchanged."
+      },
+      {
+        "path": "/data/03_error_cases/datasets/4/quality/checks/0/message",
+        "before": "Tỷ lệ pixel NoData quá cao (95.0% >= 90.0%).",
+        "after": "Tỷ lệ pixel NoData quá cao (95% >= 90.0%).",
+        "reason": "CR-05: message uses unrounded ratio with six significant digits; schema unchanged."
+      },
+      {
+        "path": "/data/03_error_cases/datasets/6/quality/checks/1/message",
+        "before": "Tệp Raster thiếu tham chiếu địa lý (GeoTransform mặc định và không có CRS).",
+        "after": "Tệp Raster thiếu tham chiếu địa lý affine (GeoTransform).",
+        "reason": "CR-02: affine georeference absence is reported independently of CRS."
+      },
+      {
+        "path": "/data/03_error_cases/datasets/7/quality/checks/0/message",
+        "before": "Ảnh có 25.0% pixel NoData/NaN (trong ngưỡng bình thường).",
+        "after": "Ảnh có 25% pixel NoData/NaN (trong ngưỡng bình thường).",
+        "reason": "CR-05: message uses unrounded ratio with six significant digits; schema unchanged."
+      }
+    ],
+    "unexpected_differences": 0
+  },
+  "protected_data_paths_changed": [
+    "data/AGENTS.md",
+    "data/CONTEXT.md"
+  ],
+  "protected_data_note": "Only two new instruction/context files under data; original GIS files, fixtures, expected/output, ground truth and template unchanged.",
+  "commits": [
+    "f7b05c1\tdocs: add repository index, agent context and code review",
+    "b92d1d4\trefactor: group GIS modules and move experiment scripts",
+    "e0e9967\tGiữ tương thích lệnh cũ và bổ sung lịch sử thao tác",
+    "e01587d\tSửa bảy lỗi QA và bổ sung kiểm thử hồi quy",
+    "68c5de5\tGom cấu trúc record và CRS, chia nhỏ xử lý batch",
+    "3fb03d6\tChia nhỏ kiểm tra QA vector và raster",
+    "8e0fbbf\tNgăn generator ghi dữ liệu khi import và hoàn thiện tài liệu review",
+    "a2bd973\tGhi nhận phần dọn code còn lại và mức ưu tiên",
+    "fe1332b\tGhi đề xuất mức suy luận cho vòng dọn code tiếp theo",
+    "f64d49f\tThiết lập lint và format, thống nhất cách trình bày code",
+    "8cda3e7\tChuẩn hóa môi trường và thêm lệnh kiểm tra chung",
+    "e96aa3c\tMô tả và kiểm thử hợp đồng JSON hiện hành",
+    "c57d250\tGom hằng dùng chung và hoàn thiện type hint helper",
+    "7964585\tSửa phép đo peak RAM trên Windows 64-bit",
+    "16342b3\tLưu kiểm chứng benchmark và crosscheck trên dữ liệu hiện có",
+    "f503517\tXác minh môi trường Conda và ghim build Windows 64-bit",
+    "a07c3c3\tSửa crosscheck raster xoay xiên và metadata thiếu",
+    "dda65b2\tĐo độ phủ benchmark từ đầu ra từng lượt",
+    "c34d458\tLưu kiểm chứng tuần tự sau sửa phương pháp đo",
+    "bdfd6e3\tGiới hạn bộ nhớ NumPy khi kiểm tra raster",
+    "4c6ae98\tLưu bằng chứng giảm RAM khi đọc raster theo khối",
+    "d91b3e7\tKiểm chứng tái tạo môi trường từ lockfile Windows"
+  ],
+  "limitations": [
+    "Audit covers tracked branch diff only; untracked REQUIREMENTS, TEST_EXECUTION_REPORT, TEST_SCENARIO, TEST_TRACEABILITY, UML_GUIDE and uml directory remain outside this work.",
+    "No claim of complete correctness for every input. Missing Tier 3 source and uncontrolled OS-cache benchmark remain documented.",
+    "Crosscheck vector Markdown still references default log paths when configuration is overridden; numeric crosscheck evidence is recorded separately."
+  ],
+  "local_workspace": "D:\\Admin\\Documents\\thesis\\2026_1\\ha_tu_gis_index\\code\\benchmark_workspace\\review_179xj0sb"
+}
