@@ -217,3 +217,9 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Kiểm chứng: 8 cặp UML/XML hợp lệ, 38 JSON nghiêm ngặt, 287 link file nội bộ hợp lệ, 62 hash bản sao khớp. .gitattributes giữ byte EVIDENCE/results qua commit/checkout. Kiểm tra diff/staged trước commit; không đổi src/scripts/tests/schemas, CLI/interface hay fixture, không cần chạy lại suite không đổi.
 - Hash của 62 bản sao trong staging khớp manifest; giữ khoảng trắng HTML sinh tự động gốc và miễn kiểm tra whitespace riêng các HTML lưu trữ này. Các tài liệu/code khác vẫn được kiểm tra whitespace.
 - Commit local trên review/reorganize-code, mốc trước ab2f489; chưa push/merge. Giới hạn còn lại: TC09 chưa chạy trong lô nghiệm thu, OGR/GDAL dùng chung thư viện, benchmark chưa cô lập cache/tải nền; xác minh lock H023 chỉ offline.
+
+## H026 — 2026-12-21 — Chuẩn bị push nhánh review lên GitHub
+
+- Người dùng yêu cầu push, thay thế giới hạn chỉ commit local trước đó. Kiểm tra working tree sạch tại e722f54, nhánh hiện hành review/reorganize-code, main vẫn a7735d7.
+- Remote origin: https://github.com/DungLH1610/GIS-Metadata-Extraction-Standardization-and-QA.git. Phạm vi được duyệt: push nhánh review/reorganize-code và đặt upstream; không force-push, không merge hoặc push main.
+- Ghi lịch sử trước khi thực hiện `git push -u origin review/reorganize-code`; kết quả push sẽ được đối chiếu bằng mã HEAD trên remote và báo lại trong phiên làm việc. Không thay đổi code nên không chạy lại test.
