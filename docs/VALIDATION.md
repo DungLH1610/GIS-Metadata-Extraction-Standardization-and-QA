@@ -32,7 +32,7 @@ Tạo JSON realistic mới bằng pipeline hiện tại; cấu hình hai script 
 
 Solver conda-forge win-64 tìm được đúng Python 3.12.16/GDAL 3.13.3/NumPy 2.5.4. Tạo môi trường mới tại `%TEMP%/gis-conda-verify`, chạy runner strict thành công: **74/74 test, 0 skip**, lint/format đạt. Công cụ dev dùng .devtools đã ghim cho cùng CPython 3.12; QGIS/base không thay đổi.
 
-[Lockfile Windows 64-bit](../environment.win-64.lock) xuất 71 gói đã cài; chưa tạo thêm môi trường thứ hai từ lockfile. Cách tạo/kích hoạt và giới hạn nền tảng tại [DEVELOPMENT.md](DEVELOPMENT.md). Việc Conda đạt test không biến số đo benchmark QGIS ở trên thành số đo Conda.
+[Lockfile Windows 64-bit](../environment.win-64.lock) xuất 71 gói đã cài. H023 đã tái tạo prefix mới từ lockfile với cache local offline: 71/71 URL/build/checksum khớp; runner strict **90/90 PASS, 0 skip**, lint/format 61 file đạt. Python/osgeo/NumPy nằm trong prefix mới; dùng lại .devtools đã ghim. [Bằng chứng H023](validation/2026-12-21-lock.json) ghi lệnh, môi trường và giới hạn. Cách tạo/kích hoạt và giới hạn nền tảng tại [DEVELOPMENT.md](DEVELOPMENT.md). Việc Conda đạt test không biến số đo benchmark QGIS ở trên thành số đo Conda.
 
 ## Phương pháp đã sửa ở H018–H019
 

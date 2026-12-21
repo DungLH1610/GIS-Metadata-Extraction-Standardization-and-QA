@@ -191,3 +191,10 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Ghi rõ đánh đổi thời gian: mẫu striped 4096² có trung vị 0.3677→0.3897 giây trong lượt này; chưa kết luận tăng tốc tổng quát. Cache 64 MiB chỉ đặt trong worker thử, ứng dụng không thay cấu hình GDAL của người dùng. Các script/snapshot/raster thử ở workspace Git ignore, suite không phụ thuộc chúng.
 - Chỉ sửa bằng chứng/tài liệu sau runner H021 nên không chạy lại suite không đổi. Tiếp tục High, commit local riêng trên review/reorganize-code, chưa push. Giữ các file REQUIREMENTS/TEST_SCENARIO/UML mới ngoài phạm vi; còn thiếu nguồn Tầng 3 và quy trình benchmark cache hệ điều hành được kiểm soát.
 - Rà cuối: **222 link nội bộ hợp lệ** trong tài liệu được theo dõi; 42 hàng số đo/7 bảng tổng hợp nhất quán; `git diff --check` đạt. Dữ liệu/fixture/expected/output/template không đổi so với c34d458; main vẫn a7735d7.
+
+## H023 — 2026-12-21 — Tái tạo môi trường trực tiếp từ lockfile
+
+- Người dùng duyệt bước 1 (kiểm chứng lockfile) và bước 2 (rà cuối nhánh). Tạo prefix mới `%TEMP%/gis-lock-8dbce709` bằng Conda 4.14.0: `conda create --offline --yes --prefix <new-prefix> --file environment.win-64.lock`, dùng cache riêng có sẵn `%TEMP%/gis-conda-cache`. Lệnh hoàn tất, không sửa base/QGIS hoặc prefix recipe trước đó.
+- Xuất danh sách bằng `conda list --prefix <new-prefix> --explicit --md5`, đối chiếu đủ **71/71 URL/build/checksum giống lockfile**. Python 3.12.16, GDAL 3.13.3, NumPy 2.5.4; xác minh Python/osgeo/NumPy được nạp từ prefix mới.
+- Chạy `scripts/check.py --strict-runtime` qua `conda run` của prefix mới: **90/90 PASS, 0 skip**, lint PASS, format **61 file PASS**, exit 0. Cảnh báo GDAL từ fixture lỗi chủ đích. Dùng lại .devtools đã ghim, được runner kiểm phiên bản; chưa cài lại dependency dev hoặc kiểm tra URL tải từ mạng.
+- Lưu `docs/validation/2026-12-21-lock.json`, cập nhật DEVELOPMENT/VALIDATION/context, phân biệt recipe H017 và lock H023. Log/export nằm trong TEMP/benchmark_workspace; lockfile và code ứng dụng không đổi. Commit local riêng cho bước 1, chưa push; tiếp tục bước 2.

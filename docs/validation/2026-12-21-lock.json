@@ -1,0 +1,50 @@
+{
+  "verified_on": "2026-12-21",
+  "source_commit": "4c6ae98",
+  "platform": "win-64",
+  "conda_version": "4.14.0",
+  "lockfile": "environment.win-64.lock",
+  "fresh_prefix": "C:\\Users\\Admin\\AppData\\Local\\Temp\\gis-lock-8dbce709",
+  "creation": {
+    "offline": true,
+    "exit_code": 0,
+    "command": "conda create --offline --yes --prefix <new-prefix> --file environment.win-64.lock",
+    "cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\gis-conda-cache"
+  },
+  "package_comparison": {
+    "expected": 71,
+    "installed": 71,
+    "exact_url_build_checksum_match": true,
+    "export_command": "conda list --prefix <new-prefix> --explicit --md5"
+  },
+  "runtime": {
+    "prefix": "C:\\Users\\Admin\\AppData\\Local\\Temp\\gis-lock-8dbce709",
+    "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\gis-lock-8dbce709\\python.exe",
+    "python": "3.12.16",
+    "gdal": "3.13.3",
+    "numpy": "2.5.4",
+    "modules_relative_to_prefix": {
+      "numpy": "Lib\\site-packages\\numpy\\__init__.py",
+      "osgeo": "Lib\\site-packages\\osgeo\\__init__.py"
+    }
+  },
+  "check": {
+    "command": "conda run --no-capture-output --prefix <new-prefix> python -B -X utf8 scripts/check.py --strict-runtime",
+    "exit_code": 0,
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0,
+    "lint_passed": true,
+    "formatted_python_files": 61
+  },
+  "limitations": [
+    "Reused the existing isolated .devtools directory with pinned versions verified by the runner; dev packages are not in the Conda lockfile.",
+    "Reused the existing package download cache offline; no claim that remote URLs remain reachable or install successfully on Linux/macOS.",
+    "Python, osgeo and NumPy were loaded from the new prefix; base and QGIS were not modified."
+  ],
+  "local_logs": {
+    "create": "C:\\Users\\Admin\\AppData\\Local\\Temp\\gis-lock-8dbce709.log",
+    "check": "benchmark_workspace/lock_check.log",
+    "installed_export": "benchmark_workspace/lock_installed.txt"
+  }
+}

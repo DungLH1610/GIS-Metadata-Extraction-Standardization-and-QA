@@ -33,9 +33,9 @@ python -B -m pip install --target .devtools -r requirements-dev.txt
 python -B -X utf8 scripts/check.py --strict-runtime
 ```
 
-Chọn một trong hai cách tạo môi trường; không tạo đè môi trường đã tồn tại. Lockfile được xuất từ môi trường đã kiểm thử, chưa tạo thêm bản thứ hai từ lockfile trong đợt này. Không dùng lockfile Windows cho Linux/macOS; các nền tảng đó cần giải recipe và kiểm thử riêng.
+Chọn một trong hai cách tạo môi trường; không tạo đè môi trường đã tồn tại. H023 đã tạo prefix mới trực tiếp từ lockfile ở chế độ offline, dùng cache gói local: **71/71 URL/build/checksum khớp**, runner strict **90/90 PASS, 0 skip**, lint/format 61 file đạt. [Bằng chứng tái lập](validation/2026-12-21-lock.json) ghi môi trường và lệnh chạy. Không dùng lockfile Windows cho Linux/macOS; các nền tảng đó cần giải recipe và kiểm thử riêng.
 
-Đợt xác minh dùng Conda 4.14.0, prefix tạm `%TEMP%/gis-conda-verify`, cache riêng `%TEMP%/gis-conda-cache`; không sửa base/QGIS. Chạy qua `conda run --no-capture-output --prefix <prefix> python -B -X utf8 scripts/check.py --strict-runtime`. Công cụ dev dùng thư mục .devtools đã ghim cùng CPython 3.12. Môi trường tạm còn giữ để có thể kiểm tra lại; không thuộc Git.
+Đợt xác minh dùng Conda 4.14.0, prefix tạm `%TEMP%/gis-conda-verify`, cache riêng `%TEMP%/gis-conda-cache`; không sửa base/QGIS. Chạy qua `conda run --no-capture-output --prefix <prefix> python -B -X utf8 scripts/check.py --strict-runtime`. Công cụ dev dùng thư mục .devtools đã ghim cùng CPython 3.12. Môi trường tạm còn giữ để có thể kiểm tra lại; không thuộc Git. H023 dùng thêm prefix mới `%TEMP%/gis-lock-8dbce709`, cùng cache và .devtools đã ghim; Python/osgeo/NumPy đều được nạp từ prefix mới. Kiểm chứng offline không xác nhận khả năng tải URL từ mạng trong tương lai.
 
 Chỉ coi môi trường mới đã tái lập khi lệnh kiểm tra hoàn tất. Nếu solver không có đúng phiên bản/build, giữ nguyên baseline, ghi nhận lỗi môi trường; không tự hạ phiên bản rồi coi là kết quả tương đương. CLI ứng dụng không cần Ruff/jsonschema khi chỉ xử lý GIS.
 
