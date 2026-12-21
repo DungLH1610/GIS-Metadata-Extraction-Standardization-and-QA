@@ -98,7 +98,7 @@ python scripts/crosscheck_raster.py
 
 ## 6. Tóm tắt kết quả kiểm thử chính
 
-Ngày 21/12/2026 đã xác minh **74/74 unit test** sau tổ chức lại code (gồm 33 test mới về tương thích, hồi quy, pipeline, generator, runner và schema), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả đã lưu từ các đợt trước, chưa chạy lại đầy đủ. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
+Ngày 21/12/2026 đã xác minh **74/74 unit test** sau tổ chức lại code (gồm 33 test mới về tương thích, hồi quy, pipeline, generator, runner và schema), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả lịch sử. Lượt kiểm chứng mới được ghi riêng trong [VALIDATION.md](docs/VALIDATION.md); còn thiếu nguồn Tầng 3 và chưa có baseline hiệu năng cô lập. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
 
 | Hạng mục kiểm thử | Kết quả đạt được |
 | :--- | :--- |

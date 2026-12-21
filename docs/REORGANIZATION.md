@@ -46,7 +46,7 @@ Không tạo file riêng cho từng luật nhỏ. HTML giữ trong một module;
 - Bộ 21 ca lỗi chạy mới: **21/21 khớp**, TP=23, FP=0, TN=2, FN=0. Evaluator tính độ phủ/MISSING; không suy ra crash isolation từ JSON đã lưu.
 - Đối chiếu refactor sau sửa lỗi: **55 record trên 4 bộ fixture giống trước refactor** sau bỏ timestamp; **42 chữ ký hàm cũ giữ nguyên**. Thêm fault injection để kiểm tra lỗi giữa layer và xử lý tệp kế tiếp.
 - Kiểm tra generator qua đường dẫn cũ/mới trong thư mục tạm; import không tạo file/thư mục, helper và cấu hình output cũ vẫn hoạt động.
-- Đã có recipe Conda nhưng chưa xác minh môi trường Conda mới; còn thiếu nguồn Tầng 3 `data/ha_tu_gis_pilot_v1/`; đã kiểm chứng benchmark và crosscheck các mẫu hiện có, giới hạn tải nền/Tầng 3 tại [VALIDATION.md](VALIDATION.md). Chưa chuyển georeference GCP/RPC sang affine.
+- Recipe Conda đã được kiểm chứng bằng môi trường mới, 74/74 test đạt; có lockfile Windows 64-bit; còn thiếu nguồn Tầng 3 `data/ha_tu_gis_pilot_v1/`; đã kiểm chứng benchmark và crosscheck các mẫu hiện có, giới hạn tải nền/Tầng 3 tại [VALIDATION.md](VALIDATION.md). Chưa chuyển georeference GCP/RPC sang affine.
 
 ## Review bằng Git
 

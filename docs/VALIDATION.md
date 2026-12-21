@@ -28,6 +28,12 @@ Tạo JSON realistic mới bằng pipeline hiện tại; cấu hình hai script 
 - V4–V6 và R3–R4: thiếu 5 tệp nguồn Tầng 3, danh sách trong JSON kiểm chứng. Không coi là đã crosscheck toàn bộ kế hoạch.
 - Raw log, CSV, JSON và HTML của đợt thử ở `benchmark_workspace/review_v7wi9pz4/` (local, Git ignore); dữ liệu số đo gọn được lưu cùng tài liệu để review.
 
+## Môi trường Conda độc lập
+
+Solver conda-forge win-64 tìm được đúng Python 3.12.16/GDAL 3.13.3/NumPy 2.5.4. Tạo môi trường mới tại `%TEMP%/gis-conda-verify`, chạy runner strict thành công: **74/74 test, 0 skip**, lint/format đạt. Công cụ dev dùng .devtools đã ghim cho cùng CPython 3.12; QGIS/base không thay đổi.
+
+[Lockfile Windows 64-bit](../environment.win-64.lock) xuất 71 gói đã cài; chưa tạo thêm môi trường thứ hai từ lockfile. Cách tạo/kích hoạt và giới hạn nền tảng tại [DEVELOPMENT.md](DEVELOPMENT.md). Việc Conda đạt test không biến số đo benchmark QGIS ở trên thành số đo Conda.
+
 ## Việc tiếp theo
 
 - Sửa phương pháp ghi nhận cô lập lỗi, bổ sung kiểm tra độ phủ theo tệp/case và ca worker thất bại; giữ schema/cờ/interface cũ.
@@ -35,4 +41,4 @@ Tạo JSON realistic mới bằng pipeline hiện tại; cấu hình hai script 
 - Chạy lại benchmark ở khoảng thời gian không có tác vụ kiểm thử/solver cạnh tranh tài nguyên khi cần baseline để dùng trong luận văn.
 - Chỉ hoàn tất crosscheck Tầng 3 khi có đúng dữ liệu nguồn; không sinh dữ liệu thay thế.
 
-Chi tiết thao tác và kết quả môi trường nằm trong [HISTORY.md](../HISTORY.md), H015–H016.
+Chi tiết thao tác và kết quả môi trường nằm trong [HISTORY.md](../HISTORY.md), H015–H017.

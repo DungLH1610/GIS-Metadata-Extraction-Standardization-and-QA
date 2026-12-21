@@ -21,7 +21,7 @@ Trên máy đã rà soát, `python`/`conda` không có trên PATH và chưa tìm
 & 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 -m unittest discover -s tests -v
 ```
 
-Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về từ runtime này. Đường dẫn phụ thuộc máy; kiểm tra tồn tại trước khi dùng. Miniconda base trên máy là Python 3.9.12, không có `osgeo`/NumPy, không dùng để kết luận code GIS bị lỗi. Đã có [environment.yml](../environment.yml) và [runtime.json](../runtime.json); recipe Conda chưa được tạo mới để xác minh.
+Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về từ runtime này. Đường dẫn phụ thuộc máy; kiểm tra tồn tại trước khi dùng. Miniconda base trên máy là Python 3.9.12, không có `osgeo`/NumPy, không dùng để kết luận code GIS bị lỗi. Đã có [environment.yml](../environment.yml) và [runtime.json](../runtime.json); Conda mới đã đạt 74/74 test, 0 skip với cùng phiên bản; [lockfile Windows 64-bit](../environment.win-64.lock) ghi 71 gói đã cài.
 
 ## Chọn test theo thay đổi
 
@@ -50,7 +50,7 @@ Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về
 - Chạy CLI/batch trên `data/03_error_cases` để có JSON mới **trước** khi chấm. Evaluator mặc định đọc đường dẫn cố định, có thể chấm snapshot cũ.
 - Nếu không cập nhật baseline: gọi `BatchMetadataProcessor(...).save_to_json(temp_path)`, nạp `scripts/evaluate_error_cases.py` bằng `importlib.util.spec_from_file_location`/`module_from_spec`/`exec_module`, gán `ACTUAL_JSON` và `SUMMARY_MD` trên module sang thư mục tạm rồi gọi `module.evaluate()`.
 - Đợt review đã dùng cách lưu tạm này. Evaluator tính độ phủ và MISSING, không kết luận crash isolation chỉ từ JSON; xem mục CR-07 trong [review](../docs/CODE_REVIEW.md).
-- Chưa chạy lại benchmark và crosscheck; nguồn Tầng 3 `data/ha_tu_gis_pilot_v1/` đang thiếu. Không chạy generator để thay thế bằng dữ liệu khác rồi coi là tái lập.
+- Đã kiểm chứng benchmark và crosscheck các mẫu hiện có; phạm vi/giới hạn tại [VALIDATION.md](../docs/VALIDATION.md). Nguồn Tầng 3 `data/ha_tu_gis_pilot_v1/` đang thiếu. Không chạy generator để thay thế bằng dữ liệu khác rồi coi là tái lập.
 - 10 test hồi quy trong [test_regressions.py](test_regressions.py) kiểm tra CR-01–CR-07 bằng dữ liệu tạm, gồm cận ngưỡng NoData, affine xoay và lỗi QA sau extract.
 
 Hợp đồng JSON: [SCHEMA.md](../docs/SCHEMA.md), 6 test trong [test_schema.py](test_schema.py) kiểm tra record thô/chuẩn hóa/lỗi batch, schema và đầu ra thực trong thư mục tạm.

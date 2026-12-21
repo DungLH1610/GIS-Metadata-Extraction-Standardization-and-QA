@@ -98,7 +98,7 @@ Hướng xử lý: đếm MISSING riêng, kiểm tra coverage theo từng ca và
 
 ## Khoảng trống tái lập và tài liệu
 
-- H012 đã thêm recipe `environment.yml`, runtime.json, công cụ ghim và runner kiểm tra; runtime QGIS đã xác minh. Chưa tạo Conda mới/lockfile build; xem [DEVELOPMENT.md](DEVELOPMENT.md).
+- H012 đã thêm recipe `environment.yml`, runtime.json, công cụ ghim và runner kiểm tra; runtime QGIS đã xác minh. H017 đã tạo Conda mới đạt 74/74 test và xuất lockfile Windows 64-bit; xem [DEVELOPMENT.md](DEVELOPMENT.md).
 - Thiếu `data/ha_tu_gis_pilot_v1/`; chưa thể tái lập toàn bộ Tầng 3/crosscheck từ checkout này. Báo cáo cũ vẫn được giữ nguyên.
 - H013 bổ sung JSON Schema và test cho record thô/chuẩn hóa/lỗi batch. Template gốc giữ làm ví dụ thô; ví dụ chuẩn hóa riêng tại `schemas/normalized.example.json`. Xem [SCHEMA.md](SCHEMA.md).
 - Raster QA đọc cả band và tạo thêm mask/mảng pixel hợp lệ; chưa đánh giá lại giới hạn RAM ở raster lớn trong đợt này.

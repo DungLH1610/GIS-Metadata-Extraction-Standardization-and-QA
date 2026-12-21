@@ -15,7 +15,7 @@ Chạy tại gốc repository. Đường dẫn QGIS phụ thuộc máy; dùng fi
 
 ## Recipe Conda cho máy khác
 
-[environment.yml](../environment.yml) là recipe ghim phiên bản theo runtime đã đo; **chưa phải lockfile theo build/platform và chưa được xác minh bằng một lần tạo Conda mới**. GDAL khuyến nghị gói Conda có sẵn khi cài trên Windows; Python binding phải phù hợp với thư viện GDAL native. [Tài liệu GDAL](https://gdal.org/en/stable/api/python/python_bindings.html).
+[environment.yml](../environment.yml) ghim phiên bản theo runtime đã đo. Ngày 2026-12-21 đã tạo môi trường Conda mới với đúng dependency/channel trong recipe và chạy **74/74 test PASS, 0 skip**, lint/format đạt. [environment.win-64.lock](../environment.win-64.lock) ghi chính xác 71 gói/build/URL đã cài cho Windows 64-bit; dependency dev tiếp tục ghim riêng trong requirements-dev.txt. GDAL khuyến nghị gói Conda có sẵn khi cài trên Windows; Python binding phải phù hợp với thư viện GDAL native. [Tài liệu GDAL](https://gdal.org/en/stable/api/python/python_bindings.html).
 
 ```powershell
 conda env create -f environment.yml
@@ -23,6 +23,19 @@ conda activate gis_env
 python -B -m pip install --target .devtools -r requirements-dev.txt
 python -B -X utf8 scripts/check.py --strict-runtime
 ```
+
+Để dùng đúng build đã kiểm chứng trên Windows 64-bit:
+
+```powershell
+conda create --name gis_env --file environment.win-64.lock
+conda activate gis_env
+python -B -m pip install --target .devtools -r requirements-dev.txt
+python -B -X utf8 scripts/check.py --strict-runtime
+```
+
+Chọn một trong hai cách tạo môi trường; không tạo đè môi trường đã tồn tại. Lockfile được xuất từ môi trường đã kiểm thử, chưa tạo thêm bản thứ hai từ lockfile trong đợt này. Không dùng lockfile Windows cho Linux/macOS; các nền tảng đó cần giải recipe và kiểm thử riêng.
+
+Đợt xác minh dùng Conda 4.14.0, prefix tạm `%TEMP%/gis-conda-verify`, cache riêng `%TEMP%/gis-conda-cache`; không sửa base/QGIS. Chạy qua `conda run --no-capture-output --prefix <prefix> python -B -X utf8 scripts/check.py --strict-runtime`. Công cụ dev dùng thư mục .devtools đã ghim cùng CPython 3.12. Môi trường tạm còn giữ để có thể kiểm tra lại; không thuộc Git.
 
 Chỉ coi môi trường mới đã tái lập khi lệnh kiểm tra hoàn tất. Nếu solver không có đúng phiên bản/build, giữ nguyên baseline, ghi nhận lỗi môi trường; không tự hạ phiên bản rồi coi là kết quả tương đương. CLI ứng dụng không cần Ruff/jsonschema khi chỉ xử lý GIS.
 

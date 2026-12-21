@@ -6,7 +6,7 @@ Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09�
 
 | Cần biết | Tài liệu |
 | --- | --- |
-| Cài công cụ/môi trường và kiểm tra chung | [DEVELOPMENT.md](DEVELOPMENT.md), [pyproject.toml](../pyproject.toml), [requirements-dev.txt](../requirements-dev.txt), [environment.yml](../environment.yml), [runtime.json](../runtime.json) |
+| Cài công cụ/môi trường và kiểm tra chung | [DEVELOPMENT.md](DEVELOPMENT.md), [pyproject.toml](../pyproject.toml), [requirements-dev.txt](../requirements-dev.txt), [environment.yml](../environment.yml), [lockfile Windows](../environment.win-64.lock), [runtime.json](../runtime.json) |
 | Quy ước agent / trạng thái ngắn | [AGENTS.md](../AGENTS.md), [CONTEXT.md](../CONTEXT.md) |
 | Pipeline, schema, QA | [src/CONTEXT.md](../src/CONTEXT.md) |
 | Test, runtime, script đánh giá | [tests/CONTEXT.md](../tests/CONTEXT.md) |
