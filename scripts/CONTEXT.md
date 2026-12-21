@@ -32,5 +32,5 @@ python -B -X utf8 scripts/crosscheck_raster.py
 
 - `evaluate_error_cases.py` không chạy pipeline, chỉ chấm JSON; độ phủ và MISSING tính từ số ca có kết quả, crash isolation ghi chưa đo (CR-07 đã sửa trong [review](../docs/CODE_REVIEW.md)).
 - `run_benchmark.py --worker` dùng chính đường dẫn script hiện tại khi sinh tiến trình con; test entrypoint xác minh worker chạy được sau khi chuyển thư mục, không phải đo benchmark đầy đủ.
-- Nguồn Tầng 3 `data/ha_tu_gis_pilot_v1/` chưa có trong checkout; benchmark/crosscheck đầy đủ chưa được chạy lại.
+- Đã chạy benchmark 4 kịch bản × 3 lượt, sửa phép đo RAM Windows; crosscheck V1–V3/R1–R2 khớp 54/54 tiêu chí. Nguồn Tầng 3 vẫn thiếu; xem [VALIDATION.md](../docs/VALIDATION.md) để phân biệt kiểm chứng vận hành với baseline hiệu năng.
 - Không chạy generator để lấp dữ liệu thiếu bằng dữ liệu khác; nguồn và bằng chứng nằm trong [data/CONTEXT.md](../data/CONTEXT.md).

@@ -25,4 +25,4 @@ Kiểm kê ngày 2026-12-21. Mở đúng nhóm dưới đây; không cần đọ
 - `provenance.csv` ghi DEM là `raster/dem_ha_tu.tif`, trong khi file hiện có là `raster/mo_ha_tu.tiff`; cần xác nhận tương ứng trước khi dùng manifest để tự động ánh xạ.
 - Pipeline chưa nạp provenance theo manifest: mặc định vector SYNTHETIC, raster PUBLIC_ORIGINAL; `--provenance` áp dụng cả lô. Không dùng một nhãn chung để mô tả chính xác lô có nhiều nguồn khác nhau.
 - `environment_info.json` lưu Python 3.11.18/GDAL 3.12.4; lần review dùng runtime khác, ghi tại [tests/CONTEXT.md](../tests/CONTEXT.md).
-- Đợt review chỉ chạy lại unit test và 21 ca lỗi; không ghi đè các bằng chứng thực nghiệm đã lưu, không tái lập dữ liệu Tầng 3/benchmark/crosscheck.
+- Đợt tiếp theo đã chạy benchmark riêng và crosscheck trên các mẫu hiện có; xem [VALIDATION.md](../docs/VALIDATION.md). Không ghi đè bằng chứng cũ, không tái lập nguồn Tầng 3.

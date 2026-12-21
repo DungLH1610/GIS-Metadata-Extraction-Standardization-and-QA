@@ -13,6 +13,7 @@ Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09�
 | Công cụ sinh dữ liệu, chấm điểm, đo hiệu năng | [scripts/CONTEXT.md](../scripts/CONTEXT.md) |
 | Nguồn GIS, fixture, báo cáo đã lưu | [data/CONTEXT.md](../data/CONTEXT.md) |
 | Lỗi đã tái hiện và thứ tự xử lý | [CODE_REVIEW.md](CODE_REVIEW.md) |
+| Kiểm chứng benchmark/crosscheck mới | [VALIDATION.md](VALIDATION.md), [số đo](validation/2026-12-21.json) |
 | Cấu trúc mới và cách review nhánh | [REORGANIZATION.md](REORGANIZATION.md) |
 
 ## C01–C08: mã nguồn lõi
