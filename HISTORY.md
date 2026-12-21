@@ -237,3 +237,9 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Sửa đường dẫn GPS destination trong 9 project QGIS nén; xóa saveUser/saveUserFull và tên tác giả cá nhân trong 12 project QGIS. Các phần XML khác giữ nguyên. Bỏ đường dẫn form/home và tên tài khoản trong metadata/log mẫu lịch sử. Xóa creator/lastModifiedBy trong 4 DOCX; tất cả ZIP member khác giữ nguyên byte. Không có LibreOffice/render runtime khả dụng trong phiên nên chưa kiểm tra hiển thị DOCX; nội dung, style, hình và cấu trúc tài liệu được đối chiếu byte thay vì tuyên bố đã render.
 - Bỏ theo dõi một file khóa Word có tên tài khoản, giữ bản local và thêm ignore. Không sửa src/scripts/schemas hoặc Python test; không chạy lại suite không đổi. Kiểm JSON/hash, XML/ZIP, đường dẫn và diff trước commit. Các thay đổi chỉ nằm trên nhánh review/reorganize-code, mốc trước c181e85; chưa push.
 - Chưa viết lại lịch sử Git: các commit cũ và thông tin tác giả commit vẫn tồn tại. Đợt này làm sạch nội dung hiện tại, không tuyên bố đã loại thông tin khỏi toàn bộ lịch sử hoặc các bản sao ngoài repository.
+
+## H029 — 2026-12-21 — Thử push lại theo yêu cầu
+
+- Kiểm tra working tree sạch tại 7620005, nhánh review/reorganize-code và remote origin; chạy lại `git push -u origin review/reorganize-code` theo yêu cầu người dùng.
+- GitHub tiếp tục trả HTTP 403: tài khoản đang xác thực chưa có quyền ghi vào repository đích. Push thất bại; không force-push, không sửa tài khoản, remote hoặc main. Cần cấp quyền ghi hoặc xác thực bằng tài khoản được cấp quyền trước lần thử tiếp theo.
+- Ghi kết quả vào HISTORY và commit local; không đổi code nên không chạy lại test.
