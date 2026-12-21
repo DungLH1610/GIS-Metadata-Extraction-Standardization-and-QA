@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V4",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V4",
     "generated_at": "2026-12-21T18:42:04",
     "total_files_scanned": 2,
     "total_records": 2,
@@ -16,7 +16,7 @@
       "identification": {
         "dataset_name": "na_duong_s2_20241031",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V4/na_duong_s2_20241031.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V4/na_duong_s2_20241031.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 2093.88,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -70,7 +70,7 @@
       "identification": {
         "dataset_name": "v4_nodata_b08",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V4/v4_nodata_b08.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V4/v4_nodata_b08.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 2093.41,
         "provenance_type": "PUBLIC_ORIGINAL",

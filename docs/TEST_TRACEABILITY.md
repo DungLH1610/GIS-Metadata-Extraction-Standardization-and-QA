@@ -8,7 +8,7 @@ Ma trận dưới đây chỉ mô tả lượt nghiệm thu snapshot `4c6ae98` t
 
 1. **Phiên bản và môi trường:** không xác định được mã chạy, thiếu nguồn bắt buộc hoặc lỗi môi trường → BLOCKED, sửa điều kiện chạy rồi tạo lượt mới.
 2. **Ba ca ưu tiên:** kiểm theo dữ liệu và oracle, không chỉ mã thoát. Nếu lỗi đọc layer, nhầm NoData hay dừng giữa lô → FAIL, khoanh vùng FR, lưu bằng chứng. Chưa mở rộng trước khi ba ca qua.
-3. **Hồi quy và kiểm định:** chạy bộ có nhãn của Dũng và Hà Tu v1; chạy Cao Sơn riêng sau khi chốt phiên bản. Nếu còn chênh lệch, xác định do chương trình, dữ liệu tham chiếu hay phạm vi trước khi kết luận. Sau sửa mã, tạo ID lượt mới và chạy lại ca lỗi cùng nhóm hồi quy liên quan.
+3. **Hồi quy và kiểm định:** chạy bộ có nhãn của dự án và Hà Tu v1; chạy Cao Sơn riêng sau khi chốt phiên bản. Nếu còn chênh lệch, xác định do chương trình, dữ liệu tham chiếu hay phạm vi trước khi kết luận. Sau sửa mã, tạo ID lượt mới và chạy lại ca lỗi cùng nhóm hồi quy liên quan.
 4. **Phi chức năng:** xét độc lập với chức năng. Nếu benchmark chưa chạy, ghi NOT RUN; nếu chưa có ngưỡng được duyệt, nêu số đo, không tự tuyên bố đạt SLA. Điều kiện không áp dụng ghi OUT OF SCOPE, không tính PASS. Công bố kết quả có giới hạn, không tự gán “nghiệm thu toàn bộ”.
 
 ## Ma trận FR

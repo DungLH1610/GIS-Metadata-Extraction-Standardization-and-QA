@@ -1,6 +1,6 @@
 # HaTuGis · Kịch bản kiểm thử trên dữ liệu đã thu thập
 
-**Mục tiêu:** nghiệm thu trích xuất metadata và QA sơ bộ trên phần mềm của Dũng, dùng [FR/NFR](REQUIREMENTS.md) làm chuẩn; không chấm phần mềm bằng kết quả của QGIS/GDAL. Kết quả tham chiếu dưới đây là đáp án; phiếu cuối là mẫu trống cho lượt mới. Lượt đã chạy trên snapshot `4c6ae98` nằm trong [báo cáo thực thi](TEST_EXECUTION_REPORT.md).
+**Mục tiêu:** nghiệm thu trích xuất metadata và QA sơ bộ trên phần mềm dự án, dùng [FR/NFR](REQUIREMENTS.md) làm chuẩn; không chấm phần mềm bằng kết quả của QGIS/GDAL. Kết quả tham chiếu dưới đây là đáp án; phiếu cuối là mẫu trống cho lượt mới. Lượt đã chạy trên snapshot `4c6ae98` nằm trong [báo cáo thực thi](TEST_EXECUTION_REPORT.md).
 
 **Ngày lập:** 21/12/2026. HEAD lúc rà dữ liệu: `c34d458ae1efaaf3b3df51433603ee782feff872`; có sửa local ở raster QA và test mới. Trước khi thực thi, chọn **một phiên bản cố định**. Nếu dùng working tree, lưu diff của mã và danh mục/hash tệp mới liên quan; không gắn kết quả chỉ với HEAD nếu nội dung chạy khác commit. Không reset hoặc sửa checkout.
 
@@ -33,7 +33,7 @@ Chạy từ gốc `code`. Script dưới đây **chỉ là kịch bản để ng
 $ErrorActionPreference = 'Stop'
 $repo = (Get-Location).Path
 $root = Split-Path -Parent $repo
-$py = 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat'
+$py = (Get-Command python-qgis-ltr.bat -ErrorAction Stop).Source
 $run = Join-Path $env:TEMP ('HaTuGis_acceptance_' + [guid]::NewGuid().ToString('N'))
 $inputs = Join-Path $run 'inputs'
 $out = Join-Path $run 'results'

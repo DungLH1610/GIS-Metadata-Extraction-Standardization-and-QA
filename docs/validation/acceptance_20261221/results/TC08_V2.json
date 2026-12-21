@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2",
     "generated_at": "2026-12-21T18:42:00",
     "total_files_scanned": 2,
     "total_records": 2,
@@ -16,7 +16,7 @@
       "identification": {
         "dataset_name": "kh_marks",
         "layer_name": "kh_marks",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2/kh_marks.shp",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2/kh_marks.shp",
         "file_format": "Shapefile",
         "file_size_kb": 0.4,
         "provenance_type": "SYNTHETIC",
@@ -80,7 +80,7 @@
       "identification": {
         "dataset_name": "v2_missing_crs",
         "layer_name": "v2_missing_crs",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2/v2_missing_crs.shp",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2/v2_missing_crs.shp",
         "file_format": "Shapefile",
         "file_size_kb": 0.4,
         "provenance_type": "SYNTHETIC",

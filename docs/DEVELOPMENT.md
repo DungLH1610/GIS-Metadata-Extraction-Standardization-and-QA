@@ -4,14 +4,16 @@ Mốc xác minh 2026-12-21: [runtime.json](../runtime.json) ghi Python 3.12.16, 
 
 ## Thiết lập bằng runtime QGIS hiện có
 
-Chạy tại gốc repository. Đường dẫn QGIS phụ thuộc máy; dùng file batch của QGIS để thiết lập DLL/PATH trước khi chạy Python.
+Chạy tại gốc repository, trong shell có thư mục bin của QGIS trên PATH. Dùng Get-Command để tìm file batch theo cài đặt của máy; file batch thiết lập DLL/PATH trước khi chạy Python. Nếu không tìm thấy, cấu hình PATH của phiên shell hoặc dùng môi trường Conda ở dưới; không ghi đường dẫn cài đặt cá nhân vào repository.
 
 ```powershell
-& 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 -m pip install --target .devtools -r requirements-dev.txt
-& 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 scripts/check.py --strict-runtime
+& (Get-Command python-qgis-ltr.bat -ErrorAction Stop).Source -B -X utf8 -m pip install --target .devtools -r requirements-dev.txt
+& (Get-Command python-qgis-ltr.bat -ErrorAction Stop).Source -B -X utf8 scripts/check.py --strict-runtime
 ```
 
 `.devtools/` chỉ nằm trong máy, được Git ignore. Dùng cùng Python GIS để cài và chạy vì một dependency có extension theo phiên bản Python. Công cụ kiểm tra tự tìm `.devtools`, không yêu cầu thêm vào PATH hoặc sửa môi trường toàn cục. Khi cập nhật phiên bản đã ghim, dùng thư mục công cụ mới hoặc cập nhật có chủ đích; không trộn nhiều phiên bản.
+
+Cấu hình tùy chọn `.agents/mcp_config.json` gọi `notebooklm-mcp` qua PATH; môi trường khởi chạy MCP phải có executable này. Không lưu đường dẫn thư mục người dùng trong cấu hình được commit.
 
 ## Recipe Conda cho máy khác
 

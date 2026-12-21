@@ -6,7 +6,7 @@ Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; 
 
 ## Kết quả xác minh
 
-- Lệnh: `& 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 -m unittest discover -s tests -v`.
+- Lệnh: `& (Get-Command python-qgis-ltr.bat -ErrorAction Stop).Source -B -X utf8 -m unittest discover -s tests -v`.
 - Runtime đo được: Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4**. **41/41 PASS, 0 skip**. GDAL có cảnh báo geometry từ fixture; suite vẫn thành công.
 - Tạo JSON mới bằng `BatchMetadataProcessor('data/03_error_cases')`, chấm với CSV đáp án: **21/21** khớp, TP=23, FP=0, TN=2, FN=0, precision/recall **100%** trên bộ này.
 - Các ca bổ sung dùng dữ liệu nhỏ trong `TemporaryDirectory`; CR-01 dùng fault injection ở kết quả checker. Không ghi đè fixture hoặc báo cáo đã lưu. Các probe là kiểm tra một lần, chưa được thêm vào suite.

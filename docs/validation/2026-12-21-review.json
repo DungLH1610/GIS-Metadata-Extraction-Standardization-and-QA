@@ -766,5 +766,6 @@
     "No claim of complete correctness for every input. Missing Tier 3 source and uncontrolled OS-cache benchmark remain documented.",
     "Crosscheck vector Markdown still references default log paths when configuration is overridden; numeric crosscheck evidence is recorded separately."
   ],
-  "local_workspace": "D:\\Admin\\Documents\\thesis\\2026_1\\ha_tu_gis_index\\code\\benchmark_workspace\\review_179xj0sb"
+  "local_workspace": "benchmark_workspace/review_179xj0sb",
+  "path_convention": "Repository paths are relative to its root; ${TEMP} denotes the operating system temporary directory. Historical measurements are unchanged."
 }

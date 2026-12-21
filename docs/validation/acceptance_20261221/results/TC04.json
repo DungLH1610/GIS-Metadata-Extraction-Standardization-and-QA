@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC04",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC04",
     "generated_at": "2026-12-21T18:41:52",
     "total_files_scanned": 1,
     "total_records": 1,
@@ -16,7 +16,7 @@
       "identification": {
         "dataset_name": "valid_zero",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC04/valid_zero.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC04/valid_zero.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",

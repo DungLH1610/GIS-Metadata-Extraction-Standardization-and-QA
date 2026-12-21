@@ -18,7 +18,7 @@ python -B -X utf8 -m unittest discover -s tests -p "test_vector_quality_checker.
 Trên máy đã rà soát, `python`/`conda` không có trên PATH và chưa tìm thấy `gis_env`. Runtime QGIS sau đã chạy thành công:
 
 ```powershell
-& 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 -m unittest discover -s tests -v
+& (Get-Command python-qgis-ltr.bat -ErrorAction Stop).Source -B -X utf8 -m unittest discover -s tests -v
 ```
 
 Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4** là phiên bản trả về từ runtime này. Đường dẫn phụ thuộc máy; kiểm tra tồn tại trước khi dùng. Miniconda base trên máy là Python 3.9.12, không có `osgeo`/NumPy, không dùng để kết luận code GIS bị lỗi. Đã có [environment.yml](../environment.yml) và [runtime.json](../runtime.json); Conda mới đã đạt 90/90 test, 0 skip với cùng phiên bản; [lockfile Windows 64-bit](../environment.win-64.lock) ghi 71 gói đã cài. H023 tái tạo prefix mới trực tiếp từ lockfile, offline từ cache local: 71/71 gói khớp, runner strict 90/90 PASS, 0 skip; [bằng chứng](../docs/validation/2026-12-21-lock.json).

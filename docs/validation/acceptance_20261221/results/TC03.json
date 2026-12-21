@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC03",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC03",
     "generated_at": "2026-12-21T18:41:51",
     "total_files_scanned": 3,
     "total_records": 3,
@@ -16,7 +16,7 @@
       "identification": {
         "dataset_name": "01_clean",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC03/01_clean.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC03/01_clean.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -70,7 +70,7 @@
       "identification": {
         "dataset_name": "02_corrupt",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC03/02_corrupt.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC03/02_corrupt.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 0.04,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -117,7 +117,7 @@
           {
             "rule_id": "B01",
             "status": "ERROR",
-            "message": "Lỗi khi đọc tệp raster: `D:\\Admin\\Documents\\thesis\\2026_1\\ha_tu_gis_index\\code\\benchmark_workspace\\acceptance_20261221_8284d456\\inputs\\TC03\\02_corrupt.tif' not recognized as being in a supported file format."
+            "message": "Lỗi khi đọc tệp raster: `benchmark_workspace\\acceptance_20261221_8284d456\\inputs\\TC03\\02_corrupt.tif' not recognized as being in a supported file format."
           }
         ]
       }
@@ -127,7 +127,7 @@
       "identification": {
         "dataset_name": "03_partial",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC03/03_partial.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC03/03_partial.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",

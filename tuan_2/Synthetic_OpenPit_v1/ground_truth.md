@@ -49,7 +49,7 @@
 
 ## II. DỮ LIỆU RASTER (dem_khu_mo.tif)
 - Định dạng: GeoTIFF (.tif) - GDAL Driver: GTiff (Nén: DEFLATE)
-- Đường dẫn: D:\2026.1\ĐATN\tuan_2\dem_khu_mo.tif
+- Đường dẫn: tuan_2/dem_khu_mo.tif
 - Dung lượng: 17.06 MB
 - CRS / Mã EPSG: EPSG:3857 - WGS 84 / Pseudo-Mercator (Projected, đơn vị: meters)
 - Dimensions (Width x Height): 4269 x 3113
@@ -64,7 +64,7 @@
 
 ## III. DỮ LIỆU RASTER THỰC TẾ (mo_ha_tu.tiff)
 - Định dạng: GeoTIFF (.tiff) - GDAL Driver: GTiff (Nén: DEFLATE)
-- Đường dẫn: D:\2026.1\ĐATN\tuan_2\mo_ha_tu.tiff
+- Đường dẫn: tuan_2/mo_ha_tu.tiff
 - Dung lượng: 13.15 MB
 - CRS / Mã EPSG: EPSG:32648 - WGS 84 / UTM zone 48N (Projected, đơn vị: meters)
 - Dimensions (Width x Height): 2348 x 2500

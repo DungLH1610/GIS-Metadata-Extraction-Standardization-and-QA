@@ -1,7 +1,7 @@
-Báo cáo HTML      : D:\Admin\Documents\thesis\2026_1\ha_tu_gis_index\code\benchmark_workspace\acceptance_20261221_8284d456\results\TC08_V1.html
+Báo cáo HTML      : benchmark_workspace\acceptance_20261221_8284d456\results\TC08_V1.html
 === HOÀN TẤT XỬ LÝ BATCH METADATA ===
-Thư mục đầu vào   : D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V1
-Tệp JSON đầu ra   : D:\Admin\Documents\thesis\2026_1\ha_tu_gis_index\code\benchmark_workspace\acceptance_20261221_8284d456\results\TC08_V1.json
+Thư mục đầu vào   : benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V1
+Tệp JSON đầu ra   : benchmark_workspace\acceptance_20261221_8284d456\results\TC08_V1.json
 Tổng tệp GIS quét : 2
 Tổng bản ghi      : 2 (Vector: 2, Raster: 0, Lỗi: 0)
 Tệp không hỗ trợ  : 0

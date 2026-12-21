@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06",
     "generated_at": "2026-12-21T18:41:56",
     "total_files_scanned": 20,
     "total_records": 25,
@@ -9,7 +9,7 @@
     "raster_records": 6,
     "error_records": 10,
     "unsupported_files": [
-      "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_unsupported_doc.txt"
+      "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_unsupported_doc.txt"
     ]
   },
   "datasets": [
@@ -18,7 +18,7 @@
       "identification": {
         "dataset_name": "r_abnormal_res",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_abnormal_res.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_abnormal_res.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -78,7 +78,7 @@
       "identification": {
         "dataset_name": "r_all_nodata_100",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_all_nodata_100.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_all_nodata_100.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -138,7 +138,7 @@
       "identification": {
         "dataset_name": "r_clean_dem",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_clean_dem.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_clean_dem.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -192,7 +192,7 @@
       "identification": {
         "dataset_name": "r_constant_flat",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_constant_flat.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_constant_flat.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -252,7 +252,7 @@
       "identification": {
         "dataset_name": "r_high_nodata_95",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_high_nodata_95.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_high_nodata_95.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -312,7 +312,7 @@
       "identification": {
         "dataset_name": "r_missing_crs",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_missing_crs.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_missing_crs.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.82,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -372,7 +372,7 @@
       "identification": {
         "dataset_name": "r_missing_georef",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_missing_georef.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_missing_georef.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.72,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -434,7 +434,7 @@
       "identification": {
         "dataset_name": "r_partial_nodata",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_partial_nodata.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_partial_nodata.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -494,7 +494,7 @@
       "identification": {
         "dataset_name": "s_corrupt_geojson",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_corrupt_geojson.geojson",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_corrupt_geojson.geojson",
         "file_format": "GeoJSON",
         "file_size_kb": 0.06,
         "provenance_type": "SYNTHETIC",
@@ -551,7 +551,7 @@
       "identification": {
         "dataset_name": "s_corrupt_raster",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_corrupt_raster.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_corrupt_raster.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 0.04,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -598,7 +598,7 @@
           {
             "rule_id": "B01",
             "status": "ERROR",
-            "message": "Lỗi khi đọc tệp raster: `D:\\Admin\\Documents\\thesis\\2026_1\\ha_tu_gis_index\\code\\benchmark_workspace\\acceptance_20261221_8284d456\\inputs\\TC06\\system_errors\\s_corrupt_raster.tif' not recognized as being in a supported file format."
+            "message": "Lỗi khi đọc tệp raster: `benchmark_workspace\\acceptance_20261221_8284d456\\inputs\\TC06\\system_errors\\s_corrupt_raster.tif' not recognized as being in a supported file format."
           }
         ]
       }
@@ -608,7 +608,7 @@
       "identification": {
         "dataset_name": "v_clean_baseline",
         "layer_name": "mine_boundary",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 200.0,
         "provenance_type": "SYNTHETIC",
@@ -664,7 +664,7 @@
       "identification": {
         "dataset_name": "v_clean_baseline",
         "layer_name": "pit_boundary",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 200.0,
         "provenance_type": "SYNTHETIC",
@@ -715,7 +715,7 @@
       "identification": {
         "dataset_name": "v_clean_baseline",
         "layer_name": "haul_roads",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 200.0,
         "provenance_type": "SYNTHETIC",
@@ -783,7 +783,7 @@
       "identification": {
         "dataset_name": "v_clean_baseline",
         "layer_name": "blast_holes",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 200.0,
         "provenance_type": "SYNTHETIC",
@@ -851,7 +851,7 @@
       "identification": {
         "dataset_name": "v_clean_baseline",
         "layer_name": "stockpiles",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 200.0,
         "provenance_type": "SYNTHETIC",
@@ -902,7 +902,7 @@
       "identification": {
         "dataset_name": "v_clean_baseline",
         "layer_name": "benches",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 200.0,
         "provenance_type": "SYNTHETIC",
@@ -953,7 +953,7 @@
       "identification": {
         "dataset_name": "v_duplicate_id",
         "layer_name": "blast_holes",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_duplicate_id.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_duplicate_id.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 96.0,
         "provenance_type": "SYNTHETIC",
@@ -1015,7 +1015,7 @@
       "identification": {
         "dataset_name": "v_empty_geom",
         "layer_name": "blast_holes",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_empty_geom.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_empty_geom.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 96.0,
         "provenance_type": "SYNTHETIC",
@@ -1077,7 +1077,7 @@
       "identification": {
         "dataset_name": "v_invalid_polygon",
         "layer_name": "stockpiles",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_invalid_polygon.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_invalid_polygon.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 96.0,
         "provenance_type": "SYNTHETIC",
@@ -1139,7 +1139,7 @@
       "identification": {
         "dataset_name": "v_missing_crs",
         "layer_name": "mine_boundary",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_missing_crs.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_missing_crs.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 96.0,
         "provenance_type": "SYNTHETIC",
@@ -1201,7 +1201,7 @@
       "identification": {
         "dataset_name": "v_mixed_geom",
         "layer_name": "v_mixed_geom",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_mixed_geom.geojson",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_mixed_geom.geojson",
         "file_format": "GeoJSON",
         "file_size_kb": 1.07,
         "provenance_type": "SYNTHETIC",
@@ -1263,7 +1263,7 @@
       "identification": {
         "dataset_name": "v_multi_errors",
         "layer_name": "benches",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_multi_errors.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_multi_errors.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 96.0,
         "provenance_type": "SYNTHETIC",
@@ -1335,7 +1335,7 @@
       "identification": {
         "dataset_name": "v_null_required",
         "layer_name": "haul_roads",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_null_required.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_null_required.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 96.0,
         "provenance_type": "SYNTHETIC",
@@ -1401,7 +1401,7 @@
       "identification": {
         "dataset_name": "v_shp_missing_dbf",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_shp_missing_dbf.shp",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_shp_missing_dbf.shp",
         "file_format": "Shapefile",
         "file_size_kb": 0.23,
         "provenance_type": "SYNTHETIC",
@@ -1458,7 +1458,7 @@
       "identification": {
         "dataset_name": "v_shp_missing_prj",
         "layer_name": "v_shp_missing_prj",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_shp_missing_prj.shp",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_shp_missing_prj.shp",
         "file_format": "Shapefile",
         "file_size_kb": 0.23,
         "provenance_type": "SYNTHETIC",

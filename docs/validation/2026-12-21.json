@@ -19,7 +19,7 @@
   "results": [
     {
       "scenario": "batch_10",
-      "input_dir": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/review_v7wi9pz4/datasets/batch_10",
+      "input_dir": "benchmark_workspace/review_v7wi9pz4/datasets/batch_10",
       "files_scanned": 10,
       "total_size_mb": 0.61,
       "valid_expected": 9,
@@ -76,7 +76,7 @@
     },
     {
       "scenario": "batch_100",
-      "input_dir": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/review_v7wi9pz4/datasets/batch_100",
+      "input_dir": "benchmark_workspace/review_v7wi9pz4/datasets/batch_100",
       "files_scanned": 100,
       "total_size_mb": 5.13,
       "valid_expected": 95,
@@ -133,7 +133,7 @@
     },
     {
       "scenario": "batch_500",
-      "input_dir": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/review_v7wi9pz4/datasets/batch_500",
+      "input_dir": "benchmark_workspace/review_v7wi9pz4/datasets/batch_500",
       "files_scanned": 500,
       "total_size_mb": 25.45,
       "valid_expected": 475,
@@ -262,5 +262,6 @@
     "data/ha_tu_gis_pilot_v1/data/03_public/raster/ha_tu_copernicus_glo30.tif",
     "data/ha_tu_gis_pilot_v1/data/03_public/raster/ha_tu_worldcover_2021.tif"
   ],
-  "coverage_check": "All 12 trial outputs cover exactly the enumerated supported input file paths, after absolute-path/case normalization; record counters sum correctly."
+  "coverage_check": "All 12 trial outputs cover exactly the enumerated supported input file paths, after absolute-path/case normalization; record counters sum correctly.",
+  "path_convention": "Repository paths are relative to its root; ${TEMP} denotes the operating system temporary directory. Historical measurements are unchanged."
 }

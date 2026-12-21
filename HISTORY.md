@@ -6,7 +6,7 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 
 - Kiểm tra repository có sẵn tại `a7735d7`; đọc quy ước cấp trên, 8 module lõi, 5 file test và công cụ thực nghiệm liên quan.
 - Tạo `AGENTS.md`/`CONTEXT.md` ở gốc, `src/`, `tests/`, `data/`, cùng `docs/CODE_INDEX.md`, `docs/CODE_REVIEW.md`; cập nhật README về môi trường/dữ liệu thiếu và kết quả thực nghiệm.
-- Tìm runtime dùng được: Python của QGIS tại `C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat`; Python 3.12.16, GDAL 3.13.3, NumPy 2.5.4. Python/conda không trên PATH; Miniconda base thiếu thư viện GIS.
+- Tìm runtime dùng được: Python của QGIS tại `python-qgis-ltr.bat (QGIS bin trên PATH)`; Python 3.12.16, GDAL 3.13.3, NumPy 2.5.4. Python/conda không trên PATH; Miniconda base thiếu thư viện GIS.
 - Kiểm chứng: `-B -X utf8 -m unittest discover -s tests -v` đạt 41/41, không skip; chạy mới và chấm 21 ca lỗi đạt 21/21, TP=23, FP=0, TN=2, FN=0; kiểm tra 97 link và chỉ mục 25 file Python.
 - Tái hiện 7 vấn đề CR-01–CR-07 bằng dữ liệu tạm/fault injection; chi tiết trong CODE_REVIEW. Chưa sửa logic ở giai đoạn này. Không ghi đè fixture/báo cáo thực nghiệm.
 - Chưa có `environment.yml` và dữ liệu nguồn Tầng 3; chưa chạy lại benchmark/crosscheck đầy đủ. Ghi nhận lệch tên DEM trong provenance.
@@ -221,10 +221,19 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 ## H026 — 2026-12-21 — Chuẩn bị push nhánh review lên GitHub
 
 - Người dùng yêu cầu push, thay thế giới hạn chỉ commit local trước đó. Kiểm tra working tree sạch tại e722f54, nhánh hiện hành review/reorganize-code, main vẫn a7735d7.
-- Remote origin: https://github.com/DungLH1610/GIS-Metadata-Extraction-Standardization-and-QA.git. Phạm vi được duyệt: push nhánh review/reorganize-code và đặt upstream; không force-push, không merge hoặc push main.
+- Remote origin: `origin` trên GitHub (tra bằng `git remote -v`). Phạm vi được duyệt: push nhánh review/reorganize-code và đặt upstream; không force-push, không merge hoặc push main.
 - Ghi lịch sử trước khi thực hiện `git push -u origin review/reorganize-code`; kết quả push sẽ được đối chiếu bằng mã HEAD trên remote và báo lại trong phiên làm việc. Không thay đổi code nên không chạy lại test.
 
 ## H027 — 2026-12-21 — Push bị GitHub từ chối quyền ghi
 
-- Sau commit 3be8f68, chạy `git push -u origin review/reorganize-code`; GitHub trả HTTP 403, permission denied cho tài khoản đang xác thực ngvttungHust trên repository của DungLH1610.
+- Sau commit 3be8f68, chạy `git push -u origin review/reorganize-code`; GitHub trả HTTP 403, permission denied cho tài khoản đang xác thực trên repository đích.
 - Push chưa thành công; giữ nguyên remote, tài khoản và main, không thử force-push. Cần cấp quyền ghi cho tài khoản hiện tại hoặc xác thực bằng tài khoản có quyền rồi thử lại. Mã nguồn và tài liệu vẫn đầy đủ trên nhánh local; không chạy lại test cho thay đổi nhật ký.
+
+## H028 — 2026-12-21 — Bỏ đường dẫn máy và thông tin cá nhân
+
+- Người dùng chốt chỉ bỏ đường dẫn máy/thông tin cá nhân. Khôi phục đầy đủ metadata GIS và thông tin nghiệm thu đã tạm lược trong bước chuẩn bị; không bỏ báo cáo, runner, hash nguồn, actual/expected hay dữ liệu GIS. Không áp dụng danh sách bỏ theo dõi báo cáo đã chuẩn bị trước khi làm rõ phạm vi.
+- Đổi tiền tố đường dẫn máy trong bằng chứng JSON/HTML/log sang đường dẫn tính từ gốc repository, gói cùng cấp dùng ../; vị trí runtime/thư mục tạm dùng ký hiệu ${QGIS_BIN}/${TEMP}. Lệnh hướng dẫn tìm runtime qua Get-Command/PATH; cấu hình MCP dùng tên executable qua PATH. Xóa tên cá nhân/tài khoản trong phần mô tả có liên quan; remote thật giữ nguyên.
+- ARCHIVE.json giữ hash 62 bản trước xử lý và tính hash 62 bản hiện tại; README/context/báo cáo ghi rõ các bản sửa đường dẫn không còn nguyên byte. Đối chiếu cấu trúc JSON và nội dung HTML/log sau ánh xạ đường dẫn: metadata, hash nguồn, kết quả và 73 phép so giữ nguyên; runner không đổi byte.
+- Sửa đường dẫn GPS destination trong 9 project QGIS nén; xóa saveUser/saveUserFull và tên tác giả cá nhân trong 12 project QGIS. Các phần XML khác giữ nguyên. Bỏ đường dẫn form/home và tên tài khoản trong metadata/log mẫu lịch sử. Xóa creator/lastModifiedBy trong 4 DOCX; tất cả ZIP member khác giữ nguyên byte. Không có LibreOffice/render runtime khả dụng trong phiên nên chưa kiểm tra hiển thị DOCX; nội dung, style, hình và cấu trúc tài liệu được đối chiếu byte thay vì tuyên bố đã render.
+- Bỏ theo dõi một file khóa Word có tên tài khoản, giữ bản local và thêm ignore. Không sửa src/scripts/schemas hoặc Python test; không chạy lại suite không đổi. Kiểm JSON/hash, XML/ZIP, đường dẫn và diff trước commit. Các thay đổi chỉ nằm trên nhánh review/reorganize-code, mốc trước c181e85; chưa push.
+- Chưa viết lại lịch sử Git: các commit cũ và thông tin tác giả commit vẫn tồn tại. Đợt này làm sạch nội dung hiện tại, không tuyên bố đã loại thông tin khỏi toàn bộ lịch sử hoặc các bản sao ngoài repository.

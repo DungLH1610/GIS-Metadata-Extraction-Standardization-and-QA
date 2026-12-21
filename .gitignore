@@ -9,3 +9,6 @@ __pycache__/
 # Local CLI outputs and generated benchmark workloads
 /output/
 /benchmark_workspace/
+
+# File khóa Word có thể chứa tên tài khoản máy; không đưa vào Git.
+~$*.docx

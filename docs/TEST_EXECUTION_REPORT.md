@@ -7,6 +7,8 @@ Phiên bản chạy: `4c6ae9866fcb629a81647d05be8dc6ad5a36e3bb`. Bản chạy t�
 - Bằng chứng: [EVIDENCE.json](validation/acceptance_20261221/EVIDENCE.json), [mã kiểm thử gốc](validation/acceptance_20261221/run_acceptance.py), [kết quả chi tiết](validation/acceptance_20261221/results/) và [hướng dẫn tái lập](validation/acceptance_20261221/README.md). Các bản này được lưu trong Git; workspace gốc `benchmark_workspace/acceptance_20261221_8284d456/` vẫn giữ local. Bản JSON lưu kết quả so sánh, phiên bản, hash, lệnh và trạng thái trước/sau; HTML là kết quả do phần mềm thực sự tạo.
 - Một lượt khởi tạo trước đó không chạy được vì QGIS không tìm thấy git.exe theo PATH. Đã dùng đường dẫn tuyệt đối và chạy lại; không tính lượt khởi tạo vào kết quả.
 
+H028 chỉ xử lý đường dẫn máy/thông tin cá nhân để chia sẻ: đường dẫn trong JSON/HTML/log được đổi sang tương đối hoặc ký hiệu vị trí theo README kho bằng chứng. Metadata GIS, giá trị actual/expected và kết luận giữ nguyên. Hash bản gốc và bản đã sửa đường dẫn được phân biệt trong ARCHIVE.json; không coi đây là lượt chạy mới.
+
 | Ca | Kết quả | Dấu hiệu kiểm chứng chính |
 | --- | --- | --- |
 | TC-01 | PASS | 1 GeoPackage, 2 lớp đúng tên/số đối tượng/CRS/extent, không có ERROR. |

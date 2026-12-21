@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC01",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC01",
     "generated_at": "2026-12-21T18:41:48",
     "total_files_scanned": 1,
     "total_records": 2,
@@ -16,7 +16,7 @@
       "identification": {
         "dataset_name": "sample_layers",
         "layer_name": "test_points",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC01/sample_layers.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC01/sample_layers.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 116.0,
         "provenance_type": "SYNTHETIC",
@@ -76,7 +76,7 @@
       "identification": {
         "dataset_name": "sample_layers",
         "layer_name": "test_lines",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC01/sample_layers.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC01/sample_layers.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 116.0,
         "provenance_type": "SYNTHETIC",

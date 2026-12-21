@@ -1,6 +1,8 @@
 # Bằng chứng nghiệm thu snapshot 4c6ae98
 
-Bản lưu của lượt chạy 21/12/2026, được rà và đưa vào Git ở H025. Không phải lượt chạy lại trên HEAD mới. [EVIDENCE.json](EVIDENCE.json) giữ nguyên runtime, 26 hash snapshot, 53 hash nguồn, lệnh và kết quả từng ca; [ARCHIVE.json](ARCHIVE.json) ghi hash 62 tệp đã sao lưu. Không sửa đường dẫn tuyệt đối trong chứng cứ gốc.
+Bản lưu của lượt chạy 21/12/2026, được rà và đưa vào Git ở H025. Không phải lượt chạy lại trên HEAD mới. H028 chỉ thay đường dẫn máy bằng đường dẫn tương đối hoặc biến vị trí; giữ runtime, 26 hash snapshot, 53 hash nguồn, tham số lệnh, metadata GIS và kết quả từng ca trong [EVIDENCE.json](EVIDENCE.json). [ARCHIVE.json](ARCHIVE.json) ghi cả hash 62 bản gốc trước xử lý và hash của 62 bản hiện tại; các bản đã sửa đường dẫn không còn nguyên byte so với bản gốc.
+
+Đường dẫn trong bằng chứng tính từ gốc repository; `../` trỏ đến các gói nguồn cùng cấp. `${QGIS_BIN}` chỉ thư mục bin của runtime QGIS, `${TEMP}` chỉ thư mục tạm của hệ điều hành; đây là ký hiệu trong bằng chứng, cần ánh xạ sang vị trí thật khi tái lập. Hash nguồn vẫn thuộc dữ liệu của lượt chạy gốc, không được tính lại để che thay đổi đầu vào. Các ví dụ lệnh bên dưới tìm runtime qua PATH.
 
 - [Báo cáo](../../TEST_EXECUTION_REPORT.md) tóm tắt 12 lượt CLI: 10 nhóm đạt với 73 phép đối chiếu, 2 lượt chỉ chẩn đoán ngoài năng lực đã cam kết.
 - `results/<case>.json/.html/.log` là đầu ra thực tế. `results/<case>.before.json/.after.json` là danh mục/hash của bản sao đầu vào. Xem [thư mục kết quả](results/) theo đúng case; không cần nạp toàn bộ để sửa code.
@@ -18,11 +20,11 @@ $ErrorActionPreference = 'Stop'
 $env:HATU_GIT_EXE = (Get-Command git).Source
 $taskRun = Join-Path $env:TEMP ('HaTuGis_acceptance_' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $taskRun | Out-Null
-& 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 docs/validation/acceptance_20261221/run_acceptance.py (Get-Location).Path $taskRun
+& (Get-Command python-qgis-ltr.bat -ErrorAction Stop).Source -B -X utf8 docs/validation/acceptance_20261221/run_acceptance.py (Get-Location).Path $taskRun
 if ($LASTEXITCODE -ne 0) { throw 'Lượt kiểm thử không hoàn tất; đọc log và dữ liệu đã sinh' }
 ```
 
 **Mã thoát 0 của script lưu trữ chưa phải cổng nghiệm thu:** script có thể ghi `pass=false` mà vẫn kết thúc bình thường. Phải kiểm từng `cases.*.pass`, `checks.*.pass`, `exit`, `unchanged`, `html_exists` và `source_files_unchanged` trong EVIDENCE của lượt mới. Hai ca `diagnostic_only` không có tiêu chí PASS. Nếu thiếu nguồn/môi trường thì ghi BLOCKED; không dùng bằng chứng cũ thay cho lượt chạy mới.
 # Bảo toàn byte khi checkout
 
-`.gitattributes` tắt chuyển đổi newline cho EVIDENCE.json và results để SHA-256 trong ARCHIVE.json giữ nguyên trên các máy. Các bản sao được lưu đúng byte của lượt chạy gốc.
+`.gitattributes` tắt chuyển đổi newline cho EVIDENCE.json và results để hash trong `files_sha256` giữ nguyên khi checkout. `original_files_sha256` mô tả byte trước khi xử lý đường dẫn ở H028; không dùng chúng để kiểm các bản đã thay đường dẫn.

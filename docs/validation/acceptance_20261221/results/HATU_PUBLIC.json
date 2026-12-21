@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC",
     "generated_at": "2026-12-21T18:41:57",
     "total_files_scanned": 5,
     "total_records": 9,
@@ -16,7 +16,7 @@
       "identification": {
         "dataset_name": "ha_tu_copernicus_glo30",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/raster/ha_tu_copernicus_glo30.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/raster/ha_tu_copernicus_glo30.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 172.62,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -70,7 +70,7 @@
       "identification": {
         "dataset_name": "ha_tu_worldcover_2021",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/raster/ha_tu_worldcover_2021.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/raster/ha_tu_worldcover_2021.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 75.31,
         "provenance_type": "PUBLIC_ORIGINAL",
@@ -124,7 +124,7 @@
       "identification": {
         "dataset_name": "ha_tu_environment_points",
         "layer_name": "environment_points",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_environment_points.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_environment_points.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 96.0,
         "provenance_type": "SYNTHETIC",
@@ -196,7 +196,7 @@
       "identification": {
         "dataset_name": "ha_tu_osm_roads_water",
         "layer_name": "roads",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_osm_roads_water.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_osm_roads_water.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 340.0,
         "provenance_type": "SYNTHETIC",
@@ -256,7 +256,7 @@
       "identification": {
         "dataset_name": "ha_tu_osm_roads_water",
         "layer_name": "waterways",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_osm_roads_water.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_osm_roads_water.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 340.0,
         "provenance_type": "SYNTHETIC",
@@ -316,7 +316,7 @@
       "identification": {
         "dataset_name": "ha_tu_planning_history",
         "layer_name": "planning_2023",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_planning_history.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_planning_history.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 156.0,
         "provenance_type": "SYNTHETIC",
@@ -384,7 +384,7 @@
       "identification": {
         "dataset_name": "ha_tu_planning_history",
         "layer_name": "vertices_2023",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_planning_history.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_planning_history.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 156.0,
         "provenance_type": "SYNTHETIC",
@@ -456,7 +456,7 @@
       "identification": {
         "dataset_name": "ha_tu_planning_history",
         "layer_name": "planning_2024",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_planning_history.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_planning_history.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 156.0,
         "provenance_type": "SYNTHETIC",
@@ -524,7 +524,7 @@
       "identification": {
         "dataset_name": "ha_tu_planning_history",
         "layer_name": "vertices_2024",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_planning_history.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/HATU_PUBLIC/vector/ha_tu_planning_history.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 156.0,
         "provenance_type": "SYNTHETIC",

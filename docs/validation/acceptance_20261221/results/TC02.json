@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC02",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC02",
     "generated_at": "2026-12-21T18:41:49",
     "total_files_scanned": 1,
     "total_records": 1,
@@ -16,7 +16,7 @@
       "identification": {
         "dataset_name": "r_partial_nodata",
         "layer_name": null,
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC02/r_partial_nodata.tif",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC02/r_partial_nodata.tif",
         "file_format": "GeoTIFF",
         "file_size_kb": 1.93,
         "provenance_type": "PUBLIC_ORIGINAL",

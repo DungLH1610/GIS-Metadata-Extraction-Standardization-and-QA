@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "batch_summary": {
-    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07",
+    "input_directory": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07",
     "generated_at": "2026-12-21T18:41:58",
     "total_files_scanned": 1,
     "total_records": 2,
@@ -16,7 +16,7 @@
       "identification": {
         "dataset_name": "cao_son",
         "layer_name": "zone_e_marks",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07/cao_son.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07/cao_son.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 116.0,
         "provenance_type": "SYNTHETIC",
@@ -80,7 +80,7 @@
       "identification": {
         "dataset_name": "cao_son",
         "layer_name": "zone_e",
-        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07/cao_son.gpkg",
+        "file_path": "benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07/cao_son.gpkg",
         "file_format": "GeoPackage",
         "file_size_kb": 116.0,
         "provenance_type": "SYNTHETIC",

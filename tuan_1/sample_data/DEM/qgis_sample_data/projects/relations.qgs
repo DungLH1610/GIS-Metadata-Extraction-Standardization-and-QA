@@ -443,10 +443,10 @@
                 <edittype labelontop="0" editable="1" type="0" name="NAME_2"/>
                 <edittype labelontop="0" editable="1" type="0" name="TYPE_2"/>
             </edittypes>
-            <editform>/home/dassau</editform>
+            <editform></editform>
             <editforminit></editforminit>
             <featformsuppress>0</featformsuppress>
-            <annotationform>/home/dassau</annotationform>
+            <annotationform></annotationform>
             <editorlayout>generatedlayout</editorlayout>
             <excludeAttributesWMS/>
             <excludeAttributesWFS/>
