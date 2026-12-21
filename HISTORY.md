@@ -72,3 +72,12 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Cập nhật README, quy ước/context, bảng test/chỉ mục và viết lại hướng dẫn review theo trạng thái cuối. Sửa số test và bảng Markdown trong lượt rà cuối. Một patch định thay cả file hướng dẫn bằng delete/add bị từ chối trước khi ghi; đã ghi UTF-8 và kiểm tra lại thành công.
 - Git xác nhận nhánh `review/reorganize-code`, `main` vẫn tại `a7735d7`; không có diff fixture/expected/output hoặc dữ liệu/báo cáo thực nghiệm so với main. Commit từng phần có title/body tiếng Việt, chỉ local, chưa push; commit chứa mục này tra bằng `git log -- HISTORY.md`.
 - Phạm vi còn lại: chưa có environment lockfile/nguồn Tầng 3; chưa chạy lại benchmark/crosscheck đầy đủ, chưa tối ưu raster theo block hoặc hỗ trợ GCP/RPC thay affine. HTML/CSS giữ một module theo đề xuất ưu tiên trước đó.
+
+## H009 — 2026-12-21 — Đánh giá phần dọn code còn lại
+
+- Rà trạng thái sau `8e0fbbf`: working tree sạch; đọc context, review, normalizer, record, HTML, template và tìm cấu hình công cụ. Không thay logic hay chạy lại suite; 63/63 là kết quả H008.
+- Cấu trúc lõi hiện đủ rõ, chưa cần chia thêm module. Vẫn có hằng schema/định dạng lặp giữa class; một số helper thiếu type hint và cách trình bày import/dòng dài chưa thống nhất.
+- Đề xuất vòng dọn nhẹ: cấu hình lint/format và quy ước UTF-8/newline; chỉnh import/format/type hint nội bộ; bổ sung cấu hình môi trường tái lập và lệnh kiểm tra chung. Chưa thấy pyproject.toml, .editorconfig hoặc manifest dependency trong checkout.
+- Đề xuất mô tả/kiểm thử hợp đồng schema hiện hành: phân biệt record thô/chuẩn hóa và ngoại lệ lỗi batch. Template hiện chưa có identification.data_type; không tự đổi JSON đầu ra để khớp template. Chỉ gom hằng dùng chung khi giữ được thuộc tính class/API cũ.
+- Giữ adapter tương thích. Tách HTML/CSS hoặc script thực nghiệm chỉ khi có nhu cầu mở rộng; xử lý raster theo block cần đo hiệu năng và kiểm tra kết quả riêng.
+- Đây là đánh giá và đề xuất chưa triển khai. Chỉ cập nhật HISTORY và commit tài liệu local trên `review/reorganize-code`; chưa push.
