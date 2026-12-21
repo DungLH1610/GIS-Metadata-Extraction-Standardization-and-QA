@@ -1,0 +1,11 @@
+{
+  "raster/mo_ha_tu.tiff": "ba2058c9e308c72a1fec9fca4370b3618cd8656a427867b02da0e877aa75f349",
+  "raster/mo_ha_tu.tiff.aux.xml": "0040c7b62004177bdf88419fac75a60dccb36aa6d88a927530caef92a8a2e771",
+  "vector/blast_holes.geojson": "8862b75ca999b1ee7a903f8e574857d131691a8dbc39f8ce59ca4d206c24b8c4",
+  "vector/openpit_realistic_layers.gpkg": "cd63386f1601a8f66c894d945a4f3251dda47e92b0ce96383f0cb33d42ae8cca",
+  "vector/stockpiles.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+  "vector/stockpiles.dbf": "46ee81f21ca8d0811d95493db216d50a8a0639a3b41bd9b2c1b3a1cefc24d9c2",
+  "vector/stockpiles.prj": "df71a94a49b57da8f97cfb98bcc760031d9efa742bf3c6e7734490358860c6d8",
+  "vector/stockpiles.shp": "e284f109e7236b921d311fc2c55cbbd86264e364b8a454e3ba8781a25d48249d",
+  "vector/stockpiles.shx": "ea894b7fa80e0c4297502fc7d5e25f04d5ae0ab773b7f2689a6e0a50ff63933e"
+}

@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+title HaTuGis · Vận hành xử lý theo lô
+start
+:Chạy CLI với -i (input) và -o (output);
+:Kiểm tra đường dẫn đầu ra và thư mục nguồn;
+if (Đường dẫn hợp lệ?) then (có)
+  while (Còn tệp sau khi bỏ sidecar?) is (có)
+    if (Định dạng được hỗ trợ?) then (có)
+      :Phân tuyến vector hoặc raster;
+      :Trích xuất, gắn QA khi phù hợp,\nchuẩn hóa và đếm bản ghi;
+      if (Có ngoại lệ ngoài dự kiến?) then (có)
+        :Tạo bản ghi lỗi B01\nvà vẫn duyệt tệp kế tiếp;
+      endif
+    else (không)
+      :Ghi đường dẫn vào unsupported_files;
+    endif
+  endwhile (không)
+  :Ghi JSON nghiêm ngặt (allow_nan=False);
+  if (Có --html?) then (có)
+    :Xuất HTML tĩnh từ cùng báo cáo;
+  endif
+  if (Ghi đầu ra thành công?) then (có)
+    :In tổng hợp và trả 0;
+    note right
+      Trả 0 không có nghĩa mọi dữ liệu đạt QA.
+    end note
+  else (không)
+    :Báo lỗi vận hành và trả 1;
+  endif
+else (không)
+  :Báo lỗi đường dẫn và trả 1;
+endif
+stop
+@enduml

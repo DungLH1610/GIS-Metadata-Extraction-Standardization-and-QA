@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "batch_summary": {
+    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2",
+    "generated_at": "2026-12-21T18:42:00",
+    "total_files_scanned": 2,
+    "total_records": 2,
+    "vector_records": 2,
+    "raster_records": 0,
+    "error_records": 0,
+    "unsupported_files": []
+  },
+  "datasets": [
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "kh_marks",
+        "layer_name": "kh_marks",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2/kh_marks.shp",
+        "file_format": "Shapefile",
+        "file_size_kb": 0.4,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "VN-2000 / UTM zone 48N",
+        "epsg_code": "EPSG:3405",
+        "wkt": "PROJCS[\"VN-2000 / UTM zone 48N\",GEOGCS[\"VN-2000\",DATUM[\"Vietnam_2000\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6756\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4756\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3405\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 579317.0,
+        "ymin": 2390183.0,
+        "xmax": 580335.0,
+        "ymax": 2390939.0
+      },
+      "schema": {
+        "geometry_type": "Point",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "mark_id",
+            "type": "String"
+          },
+          {
+            "name": "seq",
+            "type": "Integer"
+          },
+          {
+            "name": "source",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 11,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v2_missing_crs",
+        "layer_name": "v2_missing_crs",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC08_V2/v2_missing_crs.shp",
+        "file_format": "Shapefile",
+        "file_size_kb": 0.4,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": 579317.0,
+        "ymin": 2390183.0,
+        "xmax": 580335.0,
+        "ymax": 2390939.0
+      },
+      "schema": {
+        "geometry_type": "Point",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "mark_id",
+            "type": "String"
+          },
+          {
+            "name": "seq",
+            "type": "Integer"
+          },
+          {
+            "name": "source",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 11,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RV06",
+            "status": "WARNING",
+            "message": "Thiếu tệp .prj của Shapefile (có thể dẫn đến mất CRS)."
+          },
+          {
+            "rule_id": "R01",
+            "status": "WARNING",
+            "message": "Layer không khai báo hệ tọa độ (CRS)."
+          }
+        ]
+      }
+    }
+  ]
+}

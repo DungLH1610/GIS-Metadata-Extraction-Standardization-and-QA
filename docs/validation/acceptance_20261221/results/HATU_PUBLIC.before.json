@@ -1,0 +1,7 @@
+{
+  "raster/ha_tu_copernicus_glo30.tif": "b3881af4da39b841525a6f97152db94562ce142eb186c2ed3c5a834771bc36b8",
+  "raster/ha_tu_worldcover_2021.tif": "fb4c10984aa31ef754b2996d582edb7d4a9297a7ba6430d3507bfc816d05a6bc",
+  "vector/ha_tu_environment_points.gpkg": "6e64505f0c10f772c38325c6d2ce06d2dc040cbb2140a22734be349404f0d46c",
+  "vector/ha_tu_osm_roads_water.gpkg": "849986b7e651b71dac8b315d85fdc2f686f9c8f9dbeccaa258c8db9a469844ba",
+  "vector/ha_tu_planning_history.gpkg": "3a2ecd337df5c57f12dc1f9638b218ed041f6118d4ed408031a1820ffa689b50"
+}

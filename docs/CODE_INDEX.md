@@ -16,6 +16,7 @@ Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09�
 | Kiểm chứng benchmark/crosscheck mới | [VALIDATION.md](VALIDATION.md), [số đo H016](validation/2026-12-21.json), [số đo H020](validation/2026-12-21-measurement.json) |
 | RAM raster trước/sau đọc theo cửa sổ | [42 lượt đo H021–H022](validation/2026-12-21-raster-memory.json), test T20 |
 | Tái tạo lockfile / rà cuối nhánh với main | [Lockfile H023](validation/2026-12-21-lock.json), [review H024](validation/2026-12-21-review.json), [thứ tự review commit](REORGANIZATION.md) |
+| Requirements, nghiệm thu và UML | [context tài liệu](CONTEXT.md), [REQUIREMENTS.md](REQUIREMENTS.md), [TEST_EXECUTION_REPORT.md](TEST_EXECUTION_REPORT.md), [UML_GUIDE.md](UML_GUIDE.md) |
 | Cấu trúc mới và cách review nhánh | [REORGANIZATION.md](REORGANIZATION.md) |
 
 ## C01–C08: mã nguồn lõi

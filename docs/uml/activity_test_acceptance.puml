@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+title HaTuGis · Luồng kiểm thử và quyết định nghiệm thu
+start
+:Chốt commit, runtime và danh mục dữ liệu;
+:Sao đầu vào / tham chiếu riêng\nGhi hash, expected output và FR/NFR;
+if (Môi trường và dữ liệu sẵn sàng?) then (có)
+else (không)
+  :BLOCKED\nGhi rõ điều kiện còn thiếu;
+  stop
+endif
+:Chạy TC-01–03 và ghi JSON, HTML, log;
+:So tên lớp, NoData và bản ghi sau lỗi\nFR-02/03/06/07/08 và NFR-02;
+if (Cả ba ca đạt?) then (có)
+  :Hồi quy trên mẫu có nhãn của Dũng;
+  :Đối chiếu Hà Tu v1 với tham chiếu OGR/GDAL\nCó dùng chung thư viện nền với ứng dụng;
+  :Kiểm định Cao Sơn riêng\nsau khi đã chốt mã;
+else (không)
+  :FAIL\nKhoanh vùng FR và lưu dữ liệu gây sai;
+  :Sau khi sửa, tạo lượt mới\nvà chạy lại ca ưu tiên;
+  stop
+endif
+:Phân loại sai lệch theo yêu cầu và phạm vi;
+if (Có sai lệch thuộc FR?) then (có)
+  :FAIL cho yêu cầu tương ứng\nGiữ bằng chứng và chạy hồi quy khi sửa;
+else (không)
+  :Ghi PASS cho tiêu chí đã đo\nCa mở rộng ghi OUT OF SCOPE;
+endif
+:Kiểm hash trước/sau, runtime và khả năng tái lập;
+if (Đã đo benchmark theo TC-09?) then (có)
+  :Ghi thời gian, đỉnh RAM, cache\nChỉ đối chiếu SLA nếu đã duyệt;
+else (không)
+  :Ghi NFR hiệu năng NOT RUN;
+endif
+:Điền ma trận FR/NFR\nNêu yêu cầu đạt, một phần và chưa kiểm;
+stop
+@enduml

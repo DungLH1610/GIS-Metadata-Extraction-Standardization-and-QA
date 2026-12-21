@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+title HaTuGis · Triển khai trên máy trạm
+node "Máy trạm Windows" {
+  node "Python GIS\nQGIS hoặc Conda đã kiểm chứng" {
+    artifact "CLI Python\npython -m src" as cli
+    component "GDAL / OGR / OSR" as gdal
+    component "NumPy" as np
+  }
+  folder "Thư mục GIS đầu vào" as input
+  folder "Thư mục kết quả" {
+    artifact "JSON tổng hợp" as json
+    artifact "HTML tĩnh (tùy chọn)" as html
+  }
+  node "Trình duyệt" as browser
+}
+cli --> gdal
+cli --> np
+gdal --> input : đọc dữ liệu
+cli --> json
+cli --> html
+browser --> html : mở tệp cục bộ
+@enduml

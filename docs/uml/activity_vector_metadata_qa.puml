@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+title HaTuGis · Trích xuất và QA vector theo layer
+start
+:Nhận GeoPackage, Shapefile hoặc GeoJSON;
+:Kiểm tra tệp và sidecar bắt buộc của Shapefile;
+if (Đọc nguồn bằng OGR được?) then (có)
+  while (Còn layer OGR?) is (có)
+    :Đọc tên layer, CRS, extent,\nkiểu hình học, schema và số feature;
+    :Tạo metadata riêng cho layer;
+  endwhile (không)
+  if (Record đầu không có ERROR?) then (có)
+    :Mở lại nguồn trong VectorQualityChecker;
+    if (Có kết quả QA mức tệp?) then (có)
+      :Sao chép khối quality mức tệp\nvào từng record;
+    else (không)
+      :Kiểm CRS/schema/sidecar\nDuyệt feature mỗi layer một lượt;
+      :Ghép khối quality theo tên layer;
+    endif
+  endif
+else (không)
+  :Trả record lỗi với quy tắc tương ứng;
+endif
+:Chuẩn hóa và đưa vào báo cáo batch;
+stop
+@enduml

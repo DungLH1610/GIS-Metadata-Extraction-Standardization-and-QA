@@ -98,7 +98,7 @@ python scripts/crosscheck_raster.py
 
 ## 6. Tóm tắt kết quả kiểm thử chính
 
-Ngày 21/12/2026 đã xác minh **90/90 unit test** sau tổ chức lại code (gồm 49 test mới về tương thích, hồi quy, pipeline, generator, runner, schema, đo lường và đọc raster theo khối), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả lịch sử. Lượt kiểm chứng mới được ghi riêng trong [VALIDATION.md](docs/VALIDATION.md); còn thiếu nguồn Tầng 3 và chưa có baseline hiệu năng cô lập. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
+Ngày 21/12/2026 đã xác minh **90/90 unit test** sau tổ chức lại code (gồm 49 test mới về tương thích, hồi quy, pipeline, generator, runner, schema, đo lường và đọc raster theo khối), đồng thời chạy lại bộ **21/21 ca lỗi** với evaluator tại đường dẫn mới. Benchmark, Tầng 3 và crosscheck trong bảng là kết quả lịch sử. Lượt kiểm chứng mới được ghi riêng trong [VALIDATION.md](docs/VALIDATION.md); nguồn nghiệm thu Tầng 3 đã được xác minh ngoài repository (H025), còn baseline hiệu năng cô lập chưa có. Bảy lỗi ca biên trong [CODE_REVIEW.md](docs/CODE_REVIEW.md) đã sửa và có test hồi quy. Evaluator tính độ phủ kết quả; không suy ra crash isolation từ JSON đã lưu.
 
 | Hạng mục kiểm thử | Kết quả đạt được |
 | :--- | :--- |
@@ -109,3 +109,7 @@ Ngày 21/12/2026 đã xác minh **90/90 unit test** sau tổ chức lại code (
 | Đối chiếu chéo độc lập (`ogrinfo` & `gdalinfo`) | Raster **28/28 (100%)**; Vector khớp 100% các tiêu chí cốt lõi |
 
 Hợp đồng JSON hiện hành và các ngoại lệ tương thích: [SCHEMA.md](docs/SCHEMA.md).
+
+## 7. Yêu cầu, nghiệm thu và UML
+
+Tra [chỉ mục tài liệu](docs/CONTEXT.md), [requirements](docs/REQUIREMENTS.md), [kịch bản kiểm thử](docs/TEST_SCENARIO.md), [báo cáo thực thi](docs/TEST_EXECUTION_REPORT.md), [ma trận truy vết](docs/TEST_TRACEABILITY.md) và [hướng dẫn UML](docs/UML_GUIDE.md). Bằng chứng nghiệm thu được lưu trong Git; nguồn GIS ngoài repository phải được cấp riêng.

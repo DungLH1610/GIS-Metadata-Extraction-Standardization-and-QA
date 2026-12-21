@@ -26,3 +26,5 @@ Kiểm kê ngày 2026-12-21. Mở đúng nhóm dưới đây; không cần đọ
 - Pipeline chưa nạp provenance theo manifest: mặc định vector SYNTHETIC, raster PUBLIC_ORIGINAL; `--provenance` áp dụng cả lô. Không dùng một nhãn chung để mô tả chính xác lô có nhiều nguồn khác nhau.
 - `environment_info.json` lưu Python 3.11.18/GDAL 3.12.4; lần review dùng runtime khác, ghi tại [tests/CONTEXT.md](../tests/CONTEXT.md).
 - Đợt tiếp theo đã chạy benchmark riêng và crosscheck trên các mẫu hiện có; xem [VALIDATION.md](../docs/VALIDATION.md). Không ghi đè bằng chứng cũ, không tái lập nguồn Tầng 3.
+
+H025: đã tìm thấy hai gói nguồn tại thư mục cùng cấp repository: `../ha_tu_gis_pilot_v1/` và `../gis_mo_than_viet_nam_v2/`; SHA-256 của 53 tệp nguồn nghiệm thu khớp. Đường dẫn trong data vẫn thiếu. Nguồn GIS không đưa vào commit; clone cần được cấp riêng. Xem [bằng chứng nghiệm thu](../docs/validation/acceptance_20261221/README.md); đây không phải chạy lại toàn bộ crosscheck H016.

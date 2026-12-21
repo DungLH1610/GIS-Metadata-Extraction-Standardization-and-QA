@@ -15,7 +15,7 @@ Sinh các lô từ đúng nguồn trong `generate_benchmark_datasets.py`, đặt
 
 **Đây là kiểm chứng khả năng chạy và đo RAM, chưa phải baseline hiệu năng được cô lập.** Solver Conda và unit test chạy trùng một phần thời gian; không dùng bảng này để kết luận nhanh/chậm hơn báo cáo lịch sử. Cache hệ điều hành không được xóa/kiểm soát; nhãn cold_or_first/warm của script chưa chứng minh trạng thái cache thực tế.
 
-Trong cả 12 JSON đầu ra, tập đường dẫn record sau chuẩn hóa đường dẫn tuyệt đối/case khớp chính xác tập tệp GIS đầu vào được liệt kê độc lập; tổng vector/raster/error bằng tổng record. Kiểm tra này chứng minh độ phủ của các lượt vừa chạy; không suy rộng thành xác suất cô lập mọi lỗi. Khóa `crash_isolation_pct` của script hiện ghi cứng 100, được loại khỏi dữ liệu kiểm chứng đã lưu. Trong batch_100, ca thiếu CRS có R01/WARNING, nên 5 tệp chèn lỗi tương ứng 4 record ERROR; batch_500 lặp lại năm nhóm nên có 20 ERROR trên 25 tệp chèn lỗi. Không dùng riêng số ERROR để tính recall.
+Trong cả 12 JSON đầu ra, tập đường dẫn record sau chuẩn hóa đường dẫn tuyệt đối/case khớp chính xác tập tệp GIS đầu vào được liệt kê độc lập; tổng vector/raster/error bằng tổng record. Kiểm tra này chứng minh độ phủ của các lượt vừa chạy; không suy rộng thành xác suất cô lập mọi lỗi. Tại H016, khóa `crash_isolation_pct` của script ghi cứng 100, được loại khỏi dữ liệu kiểm chứng đã lưu. Trong batch_100, ca thiếu CRS có R01/WARNING, nên 5 tệp chèn lỗi tương ứng 4 record ERROR; batch_500 lặp lại năm nhóm nên có 20 ERROR trên 25 tệp chèn lỗi. Không dùng riêng số ERROR để tính recall.
 
 RAM là Peak Working Set của tiến trình worker, gồm Python và thư viện native; đơn vị thực là MiB dù khóa cũ mang tên `_mb`. Giữ khóa cũ để tương thích. Lượt trước sửa RAM trả None, không dùng làm kết quả RAM.
 
@@ -86,3 +86,9 @@ Kiểm chứng tương thích: 216 trường hợp pixel đối chiếu với im
 - Chỉ hoàn tất crosscheck Tầng 3 khi có đúng dữ liệu nguồn; không sinh dữ liệu thay thế.
 
 Chi tiết thao tác và kết quả môi trường nằm trong [HISTORY.md](../HISTORY.md), H015–H022. Bảng số đo đầu tài liệu thuộc H016 trước sửa phương pháp; không tự cập nhật báo cáo lịch sử bằng code mới.
+
+## H025 — Xác minh và lưu bằng chứng nghiệm thu
+
+[Báo cáo](TEST_EXECUTION_REPORT.md) và [kho bằng chứng](validation/acceptance_20261221/README.md) lưu lô chạy trên snapshot 4c6ae98: 12 lượt CLI exit 0, 10 nhóm/73 đối chiếu đạt, 2 lượt chẩn đoán ngoài phạm vi. H025 xác minh 53 hash nguồn, 26 tệp snapshot và 62 tệp bằng chứng sao chép nguyên byte; không chạy lại ứng dụng, không cộng vào 90 unit test.
+
+Hai gói nguồn ở thư mục cùng cấp repository đã được xác minh, xem [context dữ liệu](../data/CONTEXT.md). Điều này không thay đổi các mục thiếu đường dẫn nguồn ở H016/H020 và không chứng minh toàn bộ crosscheck đã chạy lại. Đối chiếu OGR/GDAL dùng chung thư viện với ứng dụng, không phải engine GIS độc lập. TC09 hiệu năng không được chạy trong lô nghiệm thu này.

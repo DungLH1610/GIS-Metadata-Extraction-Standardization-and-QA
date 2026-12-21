@@ -107,3 +107,7 @@ Hướng xử lý: đếm MISSING riêng, kiểm tra coverage theo từng ca và
 Trạng thái xác minh 2026-12-21: CR-01–CR-07 đã sửa; 10 test hồi quy mới trong [test_regressions.py](../tests/test_regressions.py). Chi tiết hành vi thay đổi và kiểm chứng nằm trong [HISTORY.md](../HISTORY.md), mục H005. Môi trường đã tái lập; các giới hạn nguồn dữ liệu/RAM nêu trên vẫn cần theo dõi. H015–H020 sửa phép đo RAM Windows, crosscheck affine và tỷ lệ benchmark ghi cứng; kết quả/phạm vi tại [VALIDATION.md](VALIDATION.md).
 
 H023 đã tái tạo prefix từ lockfile, 71/71 gói khớp, 90/90 test đạt. H024 rà toàn bộ danh sách diff của nhánh với main, đối chiếu 84 chữ ký cũ và parser CLI, giữ nguyên 41 thân test gốc. So 66 record ở runtime mới có 15 khác biệt thuộc CR-02/CR-04/CR-05 đã ghi nhận, không có khác biệt chưa giải thích trong mẫu này. [Hướng dẫn review](REORGANIZATION.md) liệt kê thứ tự commit và giới hạn; [bằng chứng](validation/2026-12-21-review.json) giữ chi tiết so sánh. Crosscheck vector Markdown còn dùng đường dẫn log mặc định khi override cấu hình; lưu ý khi diễn giải báo cáo thử ở workspace khác.
+
+## Cập nhật H025
+
+Đã rà requirements/test/UML theo code ab2f489 và lưu bằng chứng nghiệm thu snapshot 4c6ae98. Nguồn nghiệm thu được xác minh ở hai thư mục ngoài repository; đường dẫn trong data vẫn thiếu. Tra [báo cáo](TEST_EXECUTION_REPORT.md) để phân biệt nghiệm thu, unit test và crosscheck lịch sử. Code ứng dụng không đổi trong đợt này.

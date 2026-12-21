@@ -8,3 +8,9 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Giữ nguyên byte bằng chứng nghiệm thu để hash không đổi khi commit/checkout.
+docs/validation/acceptance_20261221/EVIDENCE.json -text whitespace=cr-at-eol
+docs/validation/acceptance_20261221/results/** -text whitespace=cr-at-eol
+# HTML sinh tự động có khoảng trắng gốc; giữ nguyên để đối chiếu hash.
+docs/validation/acceptance_20261221/results/*.html -whitespace

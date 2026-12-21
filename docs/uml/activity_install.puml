@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+title HaTuGis · Chuẩn bị môi trường
+start
+:Mở thư mục gốc repository;
+if (Có runtime QGIS phù hợp?) then (có)
+  :Dùng python-qgis-ltr.bat\nđể thiết lập PATH và thư viện GDAL;
+else (không)
+  :Tạo môi trường Conda mới bằng environment.yml\nhoặc environment.win-64.lock trên Windows 64-bit;
+  note right
+    Recipe và prefix mới từ lockfile đã kiểm chứng.
+    H023: 71 gói khớp, 90/90 test đạt.
+    Lượt lock dùng cache offline và .devtools có sẵn.
+  end note
+endif
+:Kiểm tra import osgeo và numpy\nvà chạy python -m src --help;
+if (Môi trường hoạt động?) then (có)
+  :CLI sẵn sàng nhận thư mục GIS;
+  if (Cần kiểm tra phát triển?) then (có)
+    :Cài requirements-dev.txt vào .devtools riêng;
+    :Chạy scripts/check.py --strict-runtime;
+  endif
+else (không)
+  :Kiểm tra phiên bản GDAL native,\nPython binding và NumPy;
+endif
+stop
+@enduml

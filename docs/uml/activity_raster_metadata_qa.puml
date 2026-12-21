@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+title HaTuGis · Trích xuất và QA GeoTIFF
+start
+:Mở GeoTIFF bằng GDAL;
+if (Trích xuất được metadata?) then (có)
+  :Đọc CRS, affine, kích thước và số band;
+  :Tính extent và độ phân giải từ affine\nkhi affine tồn tại;
+  :Đọc kiểu pixel, NoData và min/max band 1\n(ComputeRasterMinMax);
+  if (Record trích xuất không có ERROR?) then (có)
+    :Mở lại trong RasterQualityChecker;
+    :Kiểm tra CRS, georeference và resolution;
+    if (Kích thước ảnh và số band hợp lệ?) then (có)
+      :Quét band 1 theo cửa sổ tối đa 512×512;
+      :Tạo mask NoData/NaN từng cửa sổ\nGom số pixel thiếu và cực trị hợp lệ;
+      if (Đọc hết band thành công?) then (có)
+        :Đánh giá RR03/RR04 một lần cho toàn ảnh\nSo ngưỡng trước khi làm tròn;
+      else (không)
+        :Trả quality lỗi B01\nKhông dùng thống kê đọc dở;
+      endif
+    else (không)
+      :Ghi RR04/WARNING cho kích thước\nhoặc số band bất thường;
+    endif
+    :Gắn quality vào record\n(không chép trường nodata_ratio riêng của checker);
+  endif
+else (không)
+  :Trả record lỗi tương ứng;
+endif
+:Chuẩn hóa và đưa vào báo cáo batch;
+note right
+  Giới hạn mảng NumPy theo cửa sổ.
+  Không đổi cache GDAL của người gọi;
+  RAM tổng vẫn tùy driver/cache.
+end note
+stop
+@enduml

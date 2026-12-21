@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+title HaTuGis · Thành phần phần mềm
+component "CLI\nsrc/cli.py" as cli
+component "Điều phối lô\nBatchMetadataProcessor" as batch
+component "Trích xuất vector\nextractors/vector.py" as ve
+component "Trích xuất raster\nextractors/raster.py" as re
+component "QA vector\nquality/vector.py" as vq
+component "QA raster\nquality/raster.py" as rq
+component "Chuẩn hóa\nMetadataNormalizer" as norm
+component "Tiện ích dùng chung\nspatial / records / constants" as shared
+component "Báo cáo HTML\nreports/html.py" as html
+database "Tệp GIS" as gis
+artifact "JSON / HTML" as out
+cli --> batch
+cli --> html : nếu có --html
+batch --> ve
+batch --> re
+batch --> vq
+batch --> rq
+batch --> norm
+ve --> gis
+re --> gis
+vq --> gis
+rq --> gis
+re ..> shared
+rq ..> shared
+vq ..> shared
+ve ..> shared
+batch ..> shared
+batch --> out : JSON
+html --> out : HTML
+@enduml

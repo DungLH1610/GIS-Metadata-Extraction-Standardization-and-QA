@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+title HaTuGis · Từ CLI tới báo cáo JSON và HTML
+actor "Người dùng" as U
+participant "cli.main" as CLI
+participant "BatchMetadataProcessor" as B
+participant "Extractor vector/raster" as E
+participant "Checker vector/raster" as Q
+participant "MetadataNormalizer" as N
+participant "HtmlReportGenerator" as H
+collections "Tệp kết quả" as F
+U -> CLI : -i SOURCE -o FILE [--html FILE]
+CLI -> B : save_to_json(output)
+loop tệp GIS được hỗ trợ
+  B -> E : extract()
+  E --> B : danh sách layer hoặc một raster
+  opt record đầu vector / record raster không có ERROR
+    B -> Q : apply_to_records() / apply_to_record()
+    Q --> B : record có khối quality
+  end
+  loop từng record
+    B -> N : normalize(record, data_type)
+    N --> B : record chuẩn hóa
+  end
+  note over B : Ngoại lệ ngoài dự kiến theo tệp → B01, tiếp tục lô
+end
+B -> F : ghi JSON (allow_nan=False)
+B --> CLI : report
+opt yêu cầu --html
+  CLI -> H : save_html(report, path)
+  H -> F : ghi HTML
+end
+CLI --> U : tổng hợp và mã thoát
+@enduml

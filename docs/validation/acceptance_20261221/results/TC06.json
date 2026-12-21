@@ -1,0 +1,1524 @@
+{
+  "schema_version": "1.0",
+  "batch_summary": {
+    "input_directory": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06",
+    "generated_at": "2026-12-21T18:41:56",
+    "total_files_scanned": 20,
+    "total_records": 25,
+    "vector_records": 9,
+    "raster_records": 6,
+    "error_records": 10,
+    "unsupported_files": [
+      "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_unsupported_doc.txt"
+    ]
+  },
+  "datasets": [
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "r_abnormal_res",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_abnormal_res.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 1.93,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321000.0,
+        "xmax": 722020.0,
+        "ymax": 2322000.0
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 20,
+        "raster_height": 20,
+        "band_count": 1,
+        "data_type": "Float32",
+        "pixel_resolution": [
+          1.0,
+          50.0
+        ],
+        "nodata_value": -9999.0,
+        "min_value": 100.0,
+        "max_value": 300.0
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR02",
+            "status": "WARNING",
+            "message": "Tỷ lệ độ phân giải X/Y bất thường (1.0 vs 50.0)."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "r_all_nodata_100",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_all_nodata_100.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 1.93,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321800.0,
+        "xmax": 722200.0,
+        "ymax": 2322000.0
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 20,
+        "raster_height": 20,
+        "band_count": 1,
+        "data_type": "Float32",
+        "pixel_resolution": [
+          10.0,
+          10.0
+        ],
+        "nodata_value": -9999.0,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "ERROR",
+            "message": "Toàn bộ 100% pixel của ảnh là NoData/NaN (ảnh rỗng)."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "r_clean_dem",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_clean_dem.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 1.93,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321800.0,
+        "xmax": 722200.0,
+        "ymax": 2322000.0
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 20,
+        "raster_height": 20,
+        "band_count": 1,
+        "data_type": "Float32",
+        "pixel_resolution": [
+          10.0,
+          10.0
+        ],
+        "nodata_value": -9999.0,
+        "min_value": 100.0,
+        "max_value": 300.0
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "r_constant_flat",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_constant_flat.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 1.93,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321800.0,
+        "xmax": 722200.0,
+        "ymax": 2322000.0
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 20,
+        "raster_height": 20,
+        "band_count": 1,
+        "data_type": "Float32",
+        "pixel_resolution": [
+          10.0,
+          10.0
+        ],
+        "nodata_value": -9999.0,
+        "min_value": 120.0,
+        "max_value": 120.0
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR04",
+            "status": "WARNING",
+            "message": "Dữ liệu ảnh phẳng bất thường: toàn bộ pixel hợp lệ đều bằng 120.0."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "r_high_nodata_95",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_high_nodata_95.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 1.93,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321800.0,
+        "xmax": 722200.0,
+        "ymax": 2322000.0
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 20,
+        "raster_height": 20,
+        "band_count": 1,
+        "data_type": "Float32",
+        "pixel_resolution": [
+          10.0,
+          10.0
+        ],
+        "nodata_value": -9999.0,
+        "min_value": 290.4762,
+        "max_value": 300.0
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "WARNING",
+            "message": "Tỷ lệ pixel NoData quá cao (95% >= 90.0%)."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "r_missing_crs",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_missing_crs.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 1.82,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321800.0,
+        "xmax": 722200.0,
+        "ymax": 2322000.0
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 20,
+        "raster_height": 20,
+        "band_count": 1,
+        "data_type": "Float32",
+        "pixel_resolution": [
+          10.0,
+          10.0
+        ],
+        "nodata_value": -9999.0,
+        "min_value": 100.0,
+        "max_value": 300.0
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "R01",
+            "status": "WARNING",
+            "message": "Tệp Raster không khai báo hệ tọa độ (CRS)."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "r_missing_georef",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_missing_georef.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 1.72,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": null,
+        "ymin": null,
+        "xmax": null,
+        "ymax": null
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 20,
+        "raster_height": 20,
+        "band_count": 1,
+        "data_type": "Float32",
+        "pixel_resolution": null,
+        "nodata_value": -9999.0,
+        "min_value": 100.0,
+        "max_value": 300.0
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": true,
+        "checks": [
+          {
+            "rule_id": "R01",
+            "status": "WARNING",
+            "message": "Tệp Raster không khai báo hệ tọa độ (CRS)."
+          },
+          {
+            "rule_id": "RR01",
+            "status": "ERROR",
+            "message": "Tệp Raster thiếu tham chiếu địa lý affine (GeoTransform)."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "r_partial_nodata",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/raster_errors/r_partial_nodata.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 1.93,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321800.0,
+        "xmax": 722200.0,
+        "ymax": 2322000.0
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": 20,
+        "raster_height": 20,
+        "band_count": 1,
+        "data_type": "Float32",
+        "pixel_resolution": [
+          10.0,
+          10.0
+        ],
+        "nodata_value": -9999.0,
+        "min_value": 150.1253,
+        "max_value": 300.0
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RR03",
+            "status": "INFO",
+            "message": "Ảnh có 25% pixel NoData/NaN (trong ngưỡng bình thường)."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "s_corrupt_geojson",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_corrupt_geojson.geojson",
+        "file_format": "GeoJSON",
+        "file_size_kb": 0.06,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": null,
+        "ymin": null,
+        "xmax": null,
+        "ymax": null
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "B01",
+            "status": "ERROR",
+            "message": "Lỗi khi đọc tệp vector: Failed to read GeoJSON data\nMay be caused by: At line 1, character 17: Unterminated object"
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "s_corrupt_raster",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/system_errors/s_corrupt_raster.tif",
+        "file_format": "GeoTIFF",
+        "file_size_kb": 0.04,
+        "provenance_type": "PUBLIC_ORIGINAL",
+        "source_url": null,
+        "data_type": "raster"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": null,
+        "ymin": null,
+        "xmax": null,
+        "ymax": null
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": true,
+        "checks": [
+          {
+            "rule_id": "B01",
+            "status": "ERROR",
+            "message": "Lỗi khi đọc tệp raster: `D:\\Admin\\Documents\\thesis\\2026_1\\ha_tu_gis_index\\code\\benchmark_workspace\\acceptance_20261221_8284d456\\inputs\\TC06\\system_errors\\s_corrupt_raster.tif' not recognized as being in a supported file format."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_clean_baseline",
+        "layer_name": "mine_boundary",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 200.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": -6459903.5,
+        "ymin": 16666120.0,
+        "xmax": -1671740.5,
+        "ymax": 20988880.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "ten_mo",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_clean_baseline",
+        "layer_name": "pit_boundary",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 200.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": -5773626.5,
+        "ymin": 17383950.0,
+        "xmax": -2586776.5,
+        "ymax": 20420928.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_clean_baseline",
+        "layer_name": "haul_roads",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 200.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": -5765738.5,
+        "ymin": 17407616.0,
+        "xmax": -2539447.25,
+        "ymax": 20444590.0
+      },
+      "schema": {
+        "geometry_type": "LineString",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "road_id",
+            "type": "Integer"
+          },
+          {
+            "name": "width",
+            "type": "Real"
+          },
+          {
+            "name": "slope",
+            "type": "Real"
+          },
+          {
+            "name": "status",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_clean_baseline",
+        "layer_name": "blast_holes",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 200.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": -4913808.0,
+        "ymin": 18661846.0,
+        "xmax": -4377407.5,
+        "ymax": 19269242.0
+      },
+      "schema": {
+        "geometry_type": "Point",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "hole_id",
+            "type": "Integer"
+          },
+          {
+            "name": "depth",
+            "type": "Real"
+          },
+          {
+            "name": "diameter",
+            "type": "Real"
+          },
+          {
+            "name": "elevation",
+            "type": "Real"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 3,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_clean_baseline",
+        "layer_name": "stockpiles",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 200.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": -2839200.5,
+        "ymin": 17190688.0,
+        "xmax": -2184476.25,
+        "ymax": 18129392.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_clean_baseline",
+        "layer_name": "benches",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_clean_baseline.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 200.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": -6128598.0,
+        "ymin": 16855438.0,
+        "xmax": -5126790.0,
+        "ymax": 18306878.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": []
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_duplicate_id",
+        "layer_name": "blast_holes",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_duplicate_id.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 96.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321000.0,
+        "xmax": 722040.0,
+        "ymax": 2321040.0
+      },
+      "schema": {
+        "geometry_type": "Point",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "hole_id",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 5,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 2,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RV05",
+            "status": "ERROR",
+            "message": "Phát hiện 2 bản ghi trùng lặp khóa 'hole_id'."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_empty_geom",
+        "layer_name": "blast_holes",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_empty_geom.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 96.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 722100.0,
+        "ymin": 2321100.0,
+        "xmax": 722200.0,
+        "ymax": 2321200.0
+      },
+      "schema": {
+        "geometry_type": "Point",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "hole_id",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 4,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 2,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RV01",
+            "status": "ERROR",
+            "message": "Phát hiện 2 đối tượng có hình học rỗng."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_invalid_polygon",
+        "layer_name": "stockpiles",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_invalid_polygon.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 96.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 0.0,
+        "ymin": 0.0,
+        "xmax": 30.0,
+        "ymax": 30.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "pile_id",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 3,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 2,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RV02",
+            "status": "ERROR",
+            "message": "Phát hiện 2 đối tượng có hình học không hợp lệ."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_missing_crs",
+        "layer_name": "mine_boundary",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_missing_crs.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 96.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": 722000.0,
+        "ymin": 2321000.0,
+        "xmax": 723000.0,
+        "ymax": 2322000.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "pit_id",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "R01",
+            "status": "WARNING",
+            "message": "Layer không khai báo hệ tọa độ (CRS)."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_mixed_geom",
+        "layer_name": "v_mixed_geom",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_mixed_geom.geojson",
+        "file_format": "GeoJSON",
+        "file_size_kb": 1.07,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84",
+        "epsg_code": "EPSG:4326",
+        "wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+        "is_projected": false,
+        "units": "degrees"
+      },
+      "extent": {
+        "xmin": 107.0,
+        "ymin": 21.0,
+        "xmax": 107.2,
+        "ymax": 21.2
+      },
+      "schema": {
+        "geometry_type": "Unknown (any)",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "id",
+            "type": "Integer"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 3,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RV03",
+            "status": "WARNING",
+            "message": "Layer chứa nhiều kiểu hình học trộn lẫn: ['LINESTRING', 'POINT', 'POLYGON']."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_multi_errors",
+        "layer_name": "benches",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_multi_errors.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 96.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": 0.0,
+        "ymin": 0.0,
+        "xmax": 10.0,
+        "ymax": 10.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "bench_id",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 3,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 1,
+        "invalid_geometry_count": 1,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "R01",
+            "status": "WARNING",
+            "message": "Layer không khai báo hệ tọa độ (CRS)."
+          },
+          {
+            "rule_id": "RV01",
+            "status": "ERROR",
+            "message": "Phát hiện 1 đối tượng có hình học rỗng."
+          },
+          {
+            "rule_id": "RV02",
+            "status": "ERROR",
+            "message": "Phát hiện 1 đối tượng có hình học không hợp lệ."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_null_required",
+        "layer_name": "haul_roads",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_null_required.gpkg",
+        "file_format": "GeoPackage",
+        "file_size_kb": 96.0,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": "WGS 84 / UTM zone 48N",
+        "epsg_code": "EPSG:32648",
+        "wkt": "PROJCS[\"WGS 84 / UTM zone 48N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",105],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32648\"]]",
+        "is_projected": true,
+        "units": "meters"
+      },
+      "extent": {
+        "xmin": 0.0,
+        "ymin": 0.0,
+        "xmax": 40.0,
+        "ymax": 40.0
+      },
+      "schema": {
+        "geometry_type": "LineString",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "road_id",
+            "type": "String"
+          },
+          {
+            "name": "status",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 4,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": false,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 3,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RV04",
+            "status": "ERROR",
+            "message": "Phát hiện 3 giá trị NULL ở các trường bắt buộc ['road_id', 'status']."
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_shp_missing_dbf",
+        "layer_name": null,
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_shp_missing_dbf.shp",
+        "file_format": "Shapefile",
+        "file_size_kb": 0.23,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": null,
+        "ymin": null,
+        "xmax": null,
+        "ymax": null
+      },
+      "schema": {
+        "geometry_type": null,
+        "has_z": null,
+        "fields": []
+      },
+      "statistics": {
+        "feature_count": null,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RV06",
+            "status": "ERROR",
+            "message": "Thiếu tệp phụ bắt buộc của Shapefile: .dbf"
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "identification": {
+        "dataset_name": "v_shp_missing_prj",
+        "layer_name": "v_shp_missing_prj",
+        "file_path": "D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06/vector_errors/v_shp_missing_prj.shp",
+        "file_format": "Shapefile",
+        "file_size_kb": 0.23,
+        "provenance_type": "SYNTHETIC",
+        "source_url": null,
+        "data_type": "vector"
+      },
+      "spatial_reference": {
+        "crs_name": null,
+        "epsg_code": null,
+        "wkt": null,
+        "is_projected": false,
+        "units": null
+      },
+      "extent": {
+        "xmin": 0.0,
+        "ymin": 0.0,
+        "xmax": 10.0,
+        "ymax": 10.0
+      },
+      "schema": {
+        "geometry_type": "Polygon",
+        "has_z": false,
+        "fields": [
+          {
+            "name": "pit_id",
+            "type": "String"
+          }
+        ]
+      },
+      "statistics": {
+        "feature_count": 1,
+        "raster_width": null,
+        "raster_height": null,
+        "band_count": null,
+        "data_type": null,
+        "pixel_resolution": null,
+        "nodata_value": null,
+        "min_value": null,
+        "max_value": null
+      },
+      "quality": {
+        "missing_crs": true,
+        "empty_geometry_count": 0,
+        "invalid_geometry_count": 0,
+        "null_attributes_count": 0,
+        "duplicate_id_count": 0,
+        "missing_georeference": false,
+        "checks": [
+          {
+            "rule_id": "RV06",
+            "status": "WARNING",
+            "message": "Thiếu tệp .prj của Shapefile (có thể dẫn đến mất CRS)."
+          },
+          {
+            "rule_id": "R01",
+            "status": "WARNING",
+            "message": "Layer không khai báo hệ tọa độ (CRS)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Metadata &amp; Chất lượng GIS Mỏ Lộ Thiên</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; padding: 24px; background: #f4f6f9; color: #1f2937; }
+        header { background: #1e3a5f; color: #fff; padding: 20px 24px; border-radius: 10px; margin-bottom: 20px; }
+        header h1 { margin: 0 0 6px 0; font-size: 22px; }
+        header p { margin: 0; font-size: 13px; opacity: 0.9; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .stat-box { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .stat-box .label { font-size: 12px; color: #6b7280; text-transform: uppercase; }
+        .stat-box .value { font-size: 24px; font-weight: 700; margin-top: 4px; color: #111827; }
+        .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; overflow-x: auto; }
+        .card h2 { margin-top: 0; font-size: 17px; color: #1e3a5f; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #f9fafb; font-weight: 600; color: #374151; }
+        .muted { color: #6b7280; font-size: 12px; }
+        .path { color: #4b5563; font-size: 11px; word-break: break-all; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+        .badge-pass { background: #dcfce7; color: #166534; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-error { background: #fee2e2; color: #991b1b; }
+        .check-list { margin: 0; padding-left: 18px; }
+        .check-list li { margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Báo cáo Metadata &amp; Đánh giá Chất lượng Dữ liệu GIS Mỏ Lộ Thiên</h1>
+        <p>Thư mục nguồn: D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07 | Thời gian xuất: 2026-12-21T18:41:58 | Schema v1.0</p>
+    </header>
+
+    <section class="summary-grid">
+        <div class="stat-box"><div class="label">Tổng tệp GIS quét</div><div class="value">1</div></div>
+        <div class="stat-box"><div class="label">Tổng bản ghi</div><div class="value">2</div></div>
+        <div class="stat-box"><div class="label">Bản ghi Vector</div><div class="value">2</div></div>
+        <div class="stat-box"><div class="label">Bản ghi Raster</div><div class="value">0</div></div>
+        <div class="stat-box"><div class="label">Bản ghi lỗi (ERROR)</div><div class="value" style="color:#991b1b;">0</div></div>
+    </section>
+
+    <section class="card">
+        <h2>Chi tiết Metadata &amp; Kết quả Kiểm tra Chất lượng (QA)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tập dữ liệu / Lớp</th>
+                    <th>Định dạng</th>
+                    <th>Hệ tọa độ (CRS)</th>
+                    <th>Thông số kỹ thuật</th>
+                    <th>Trạng thái</th>
+                    <th>Chi tiết cảnh báo / lỗi QA</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <strong>cao_son</strong><br>
+                        <span class="muted">Layer: zone_e_marks</span><br>
+                        <span class="path">D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07/cao_son.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:3405<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Point | Đối tượng: 12 | Trường: 3</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+                <tr>
+                    <td>2</td>
+                    <td>
+                        <strong>cao_son</strong><br>
+                        <span class="muted">Layer: zone_e</span><br>
+                        <span class="path">D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC07/cao_son.gpkg</span>
+                    </td>
+                    <td>GeoPackage<br><span class="muted">SYNTHETIC</span></td>
+                    <td>EPSG:3405<br><span class="muted">Đơn vị: meters</span></td>
+                    <td>Hình học: Polygon | Đối tượng: 1 | Trường: 3</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                    <td><span class="muted">Không phát hiện lỗi</span></td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </section>
+    
+</body>
+</html>

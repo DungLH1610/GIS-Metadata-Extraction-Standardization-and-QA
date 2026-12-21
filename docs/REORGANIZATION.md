@@ -60,9 +60,9 @@ Mốc `main=a7735d7`, nhánh được rà tới `d91b3e7`: 22 commit, 99 đườ
 - Bảy lỗi CR-01–CR-07 và các ca biên không xuất hiện trong bốn bộ dữ liệu này có regression test riêng; xem [CODE_REVIEW.md](CODE_REVIEW.md). Trong phạm vi đối chiếu không phát hiện khác biệt đầu ra chưa được giải thích.
 - GIS/fixture/expected/output/ground truth/template gốc không có diff; dưới data chỉ thêm AGENTS/CONTEXT. Xóa khỏi Git 5 file bytecode cũ có chủ đích. Main giữ nguyên; không merge hoặc push.
 
-Các file chưa được theo dõi `docs/REQUIREMENTS.md`, `TEST_EXECUTION_REPORT.md`, `TEST_SCENARIO.md`, `TEST_TRACEABILITY.md`, `UML_GUIDE.md` và `docs/uml/` không thuộc đợt review này; giữ nguyên và không đưa vào commit. Vì vậy working tree vẫn có các file mới ngoài phạm vi.
+Tại H024, bộ requirements/test/UML chưa thuộc phạm vi commit. Theo yêu cầu tiếp theo, H025 rà soát và đưa bộ tài liệu này cùng bằng chứng nghiệm thu vào Git; tra [chỉ mục tài liệu](CONTEXT.md). Các số liệu H024 ở trên vẫn mô tả snapshot của đợt đó.
 
-Giới hạn: thiếu đúng nguồn Tầng 3; cache hệ điều hành/tải nền chưa được kiểm soát cho benchmark luận văn; bộ nhớ driver/cache GDAL chưa có giới hạn tổng. Markdown crosscheck vector còn ghi đường dẫn log mặc định khi cấu hình bị override; số đo/log thực tế của đợt kiểm chứng được lưu riêng. Kiểm chứng lockfile dùng cache offline và .devtools đã ghim, chưa kiểm tra tải gói từ mạng trên máy khác.
+Giới hạn: nguồn nghiệm thu Tầng 3 được H025 xác minh ở thư mục ngoài repository, phải cấp riêng khi clone; cache hệ điều hành/tải nền chưa được kiểm soát cho benchmark luận văn; bộ nhớ driver/cache GDAL chưa có giới hạn tổng. Markdown crosscheck vector còn ghi đường dẫn log mặc định khi cấu hình bị override; số đo/log thực tế của đợt kiểm chứng được lưu riêng. Kiểm chứng lockfile dùng cache offline và .devtools đã ghim, chưa kiểm tra tải gói từ mạng trên máy khác.
 
 ## Review bằng Git
 

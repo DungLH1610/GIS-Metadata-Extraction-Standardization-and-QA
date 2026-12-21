@@ -1,0 +1,12 @@
+Báo cáo HTML      : D:\Admin\Documents\thesis\2026_1\ha_tu_gis_index\code\benchmark_workspace\acceptance_20261221_8284d456\results\TC06.html
+=== HOÀN TẤT XỬ LÝ BATCH METADATA ===
+Thư mục đầu vào   : D:/Admin/Documents/thesis/2026_1/ha_tu_gis_index/code/benchmark_workspace/acceptance_20261221_8284d456/inputs/TC06
+Tệp JSON đầu ra   : D:\Admin\Documents\thesis\2026_1\ha_tu_gis_index\code\benchmark_workspace\acceptance_20261221_8284d456\results\TC06.json
+Tổng tệp GIS quét : 20
+Tổng bản ghi      : 25 (Vector: 9, Raster: 6, Lỗi: 10)
+Tệp không hỗ trợ  : 1
+
+--- STDERR ---
+Warning 1: Self-intersection at or near point 5 5
+Warning 1: Self-intersection at or near point 25 25
+Warning 1: Self-intersection at or near point 5 5
