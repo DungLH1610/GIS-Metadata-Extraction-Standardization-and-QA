@@ -55,7 +55,7 @@ def get_peak_ram_mb() -> float | None:
 def run_worker(input_dir: str, out_json: str, out_html: str) -> None:
     """Chạy 1 lượt pipeline hoàn chỉnh (Batch -> JSON -> HTML) và in kết quả JSON ra stdout."""
     from src.batch_processor import BatchMetadataProcessor
-    from src.html_report_generator import HtmlReportGenerator
+    from src.reports.html import HtmlReportGenerator
 
     t0 = time.perf_counter()
     processor = BatchMetadataProcessor(input_dir)
@@ -121,7 +121,7 @@ def get_dir_size_mb(path: str) -> float:
 def run_all_benchmarks() -> None:
     if not os.path.isfile(MANIFEST_PATH):
         raise FileNotFoundError(
-            f"Không tìm thấy {MANIFEST_PATH}. Hãy chạy tests/generate_benchmark_datasets.py trước."
+            f"Không tìm thấy {MANIFEST_PATH}. Hãy chạy scripts/generate_benchmark_datasets.py trước."
         )
 
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:

@@ -15,7 +15,7 @@ Kiểm kê ngày 2026-12-21. Mở đúng nhóm dưới đây; không cần đọ
 
 - `tests/test_data/`: baseline extractor, có DEM lớn và các vector; [ground_truth.md](../ground_truth.md) ở gốc là tài liệu đối chiếu lịch sử.
 - `tests/batch_test_data/`: hỗn hợp nhiều format, file hỏng, file không hỗ trợ và sidecar.
-- `tests/qa_vector_data/`, `tests/qa_raster_data/`: fixture QA nhỏ. Xem [tests/CONTEXT.md](../tests/CONTEXT.md) để biết script tạo lại và tác động ghi đè.
+- `tests/qa_vector_data/`, `tests/qa_raster_data/`: fixture QA nhỏ. Xem [scripts/CONTEXT.md](../scripts/CONTEXT.md) để biết script tạo lại và tác động ghi đè.
 - `tests/expected/`, `tests/output/`: đáp án tham khảo / đầu ra đã lưu; không đồng nghĩa đã kiểm thử với code hiện tại.
 - `tuan_1/`, `tuan_2/`: tài liệu và mẫu GIS theo tuần, bao gồm QGIS sample data. Không phải mã thực thi; chỉ mở khi cần truy nguồn hoặc lịch sử. Schema chính đang dùng ở gốc, `tuan_2/metadata_schema_template.json` là bản lịch sử.
 

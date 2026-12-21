@@ -2,6 +2,8 @@
 
 Mốc: `a7735d7`. Đọc 8 module lõi, 5 file unit test; kiểm tra các luồng sinh/chấm dữ liệu và tái lập báo cáo liên quan. **Các phát hiện dưới đây còn mở; đợt này chưa sửa logic ứng dụng.** P1: ưu tiên cao vì có thể bỏ lỗi QA hoặc xuất metadata vị trí sai; P2: cần xử lý tiếp.
 
+Sau đó code được tổ chức lại trên nhánh `review/reorganize-code`; link bên dưới đã cập nhật sang implementation mới, số dòng của các đoạn logic giữ nguyên. Kết quả 41 test dưới đây thuộc lần review ban đầu; suite sau tái cấu trúc có 45 test (xem [REORGANIZATION.md](REORGANIZATION.md)).
+
 ## Kết quả xác minh
 
 - Lệnh: `& 'C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat' -B -X utf8 -m unittest discover -s tests -v`.
@@ -12,7 +14,7 @@ Mốc: `a7735d7`. Đọc 8 module lõi, 5 file unit test; kiểm tra các luồn
 
 ## CR-01 — P1: lỗi QA cấp tệp bị bỏ khi ghép layer
 
-Vị trí: [vector_quality_checker.py](../src/vector_quality_checker.py), `apply_to_records`, dòng 317–326.
+Vị trí: [quality/vector.py](../src/quality/vector.py), `apply_to_records`, dòng 317–326.
 
 `check()` trả lỗi cấp tệp với `layer_name=None`, nhưng `qa_by_layer` loại mọi kết quả không có layer. Nếu metadata đã đọc được rồi QA lỗi, record giữ quality cũ, có thể không có cảnh báo và được báo PASS.
 
@@ -22,7 +24,7 @@ Hướng xử lý: truyền lỗi QA cấp tệp vào các record liên quan ho�
 
 ## CR-02 — P1: có CRS nhưng thiếu GeoTransform vẫn PASS
 
-Vị trí: [raster_extractor.py](../src/raster_extractor.py), dòng 148–168; [raster_quality_checker.py](../src/raster_quality_checker.py), dòng 100–113.
+Vị trí: [extractors/raster.py](../src/extractors/raster.py), dòng 148–168; [quality/raster.py](../src/quality/raster.py), dòng 100–113.
 
 Cả hai module chỉ nhận thiếu georeference khi transform mặc định **và** không có CRS. CRS không cung cấp vị trí pixel. GeoTIFF chỉ gán projection, không gán GeoTransform, bị chấp nhận và xuất extent theo tọa độ pixel như tọa độ bản đồ.
 
@@ -32,7 +34,7 @@ Hướng xử lý: kiểm tra sự hiện diện georeference độc lập với
 
 ## CR-03 — P2: extent raster xoay bị tính sai
 
-Vị trí: [raster_extractor.py](../src/raster_extractor.py), dòng 164–169; cùng giả định độ phân giải trong [raster_quality_checker.py](../src/raster_quality_checker.py).
+Vị trí: [extractors/raster.py](../src/extractors/raster.py), dòng 164–169; cùng giả định độ phân giải trong [quality/raster.py](../src/quality/raster.py).
 
 Công thức extent bỏ qua `gt[2]`/`gt[4]` và chỉ xét hai góc. Với affine có xoay/shear, bbox không bao trọn raster; resolution cũng chỉ dùng các thành phần trên đường chéo.
 
@@ -42,7 +44,7 @@ Hướng xử lý: tính bốn góc bằng đủ sáu hệ số affine, lấy mi
 
 ## CR-04 — P2: thiếu hẳn cột bắt buộc nhưng QA báo PASS
 
-Vị trí: [vector_quality_checker.py](../src/vector_quality_checker.py), `_evaluate_layer`, dòng 147–170.
+Vị trí: [quality/vector.py](../src/quality/vector.py), `_evaluate_layer`, dòng 147–170.
 
 RV04/RV05 chỉ chạy khi tên cột tồn tại. Cấu hình yêu cầu cột bị bỏ qua nếu schema thiếu cột, khiến PASS không phản ánh việc chưa kiểm tra được yêu cầu nghiệp vụ.
 
@@ -52,7 +54,7 @@ Hướng xử lý: kiểm tra cột bắt buộc/ID trước khi lặp feature; 
 
 ## CR-05 — P2: làm tròn NoData gây báo ảnh rỗng sai
 
-Vị trí: [raster_quality_checker.py](../src/raster_quality_checker.py), dòng 170–181.
+Vị trí: [quality/raster.py](../src/quality/raster.py), dòng 170–181.
 
 Tỷ lệ được làm tròn hai chữ số trước khi so ngưỡng. Ảnh vẫn còn pixel hợp lệ có thể bị phân loại 100% NoData/ERROR; gần ngưỡng warning cũng có sai lệch tương tự.
 
@@ -62,7 +64,7 @@ Hướng xử lý: dùng số đếm chính xác để xác định toàn NoData
 
 ## CR-06 — P2: mã thiếu CRS khác nhau giữa extractor và checker
 
-Vị trí: [vector_extractor.py](../src/vector_extractor.py), dòng 193; [vector_quality_checker.py](../src/vector_quality_checker.py), nhánh R01.
+Vị trí: [extractors/vector.py](../src/extractors/vector.py), dòng 193; [quality/vector.py](../src/quality/vector.py), nhánh R01.
 
 API extractor xuất `V01`, trong khi checker và bộ luật dùng `R01`. Batch thường thay quality nên che sai lệch này; người gọi extractor trực tiếp nhận mã khác.
 
@@ -72,7 +74,7 @@ Hướng xử lý: thống nhất mã R01 và test cả API trực tiếp lẫn 
 
 ## CR-07 — P2: báo cáo crash isolation ghi cứng
 
-Vị trí: [evaluate_error_cases.py](../tests/evaluate_error_cases.py), dòng 81–82 và 130.
+Vị trí: [evaluate_error_cases.py](../scripts/evaluate_error_cases.py), dòng 81–82 và 130.
 
 Báo cáo luôn ghi crash isolation 100% / xử lý 21/21, không dựa trên số ca có kết quả. Ca sạch bị thiếu còn được cộng TN vì hai tập rule đều rỗng. Script chỉ đọc JSON đã lưu, không chứng minh tiến trình hiện tại chạy hoàn tất.
 

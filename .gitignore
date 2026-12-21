@@ -1,0 +1,9 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local CLI outputs and generated benchmark workloads
+/output/
+/benchmark_workspace/

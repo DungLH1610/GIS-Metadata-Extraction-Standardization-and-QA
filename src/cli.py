@@ -3,10 +3,11 @@ import os
 import sys
 from typing import Optional
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from src.batch_processor import BatchMetadataProcessor
-from src.html_report_generator import HtmlReportGenerator
+from src.reports.html import HtmlReportGenerator
 
 
 def build_parser() -> argparse.ArgumentParser:

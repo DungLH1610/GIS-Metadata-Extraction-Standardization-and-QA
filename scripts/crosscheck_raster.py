@@ -11,7 +11,7 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from src.raster_extractor import RasterMetadataExtractor
+from src.extractors.raster import RasterMetadataExtractor
 
 RAW_LOGS_DIR = "data/06_crosscheck_results/raw_logs"
 CSV_OUT = "data/06_crosscheck_results/raster_crosscheck.csv"

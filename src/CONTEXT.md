@@ -1,6 +1,13 @@
 # Context mã nguồn
 
-Đối chiếu code ngày 2026-12-21, mốc `a7735d7`. Danh sách module/symbol: [CODE_INDEX.md](../docs/CODE_INDEX.md).
+Đối chiếu ngày 2026-12-21, sau tổ chức lại code trên nhánh `review/reorganize-code`. Danh sách module/symbol: [CODE_INDEX.md](../docs/CODE_INDEX.md).
+
+## Vị trí implementation
+
+- `extractors/vector.py`, `extractors/raster.py`: đọc metadata; `quality/vector.py`, `quality/raster.py`: QA; `reports/html.py`: báo cáo.
+- `batch_processor.py`, `normalizer.py`, `cli.py`: điều phối và giao diện. `__main__.py` cho phép `python -m src`; `python src/cli.py` vẫn hoạt động.
+- `vector_extractor.py`, `raster_extractor.py`, `vector_quality_checker.py`, `raster_quality_checker.py`, `html_report_generator.py` ở gốc là adapter cho import/demo cũ, không chứa implementation riêng.
+- Các `__init__.py` không import sẵn GDAL hay module con; tìm và sửa logic tại đúng package thay vì adapter.
 
 ## Hợp đồng pipeline
 
@@ -41,4 +48,4 @@
 
 ## Điểm cần tra trước khi sửa
 
-[Review](../docs/CODE_REVIEW.md) chứa các lỗi đã tái hiện; không coi hành vi hiện tại là đúng chỉ vì 41 test PASS. Đặc biệt: vector extractor đang dùng `V01` thay vì `R01`, QA lỗi cấp tệp có thể bị bỏ khi ghép layer, và cả hai module raster dùng cùng giả định GeoTransform. Khi đổi schema/rule, đối chiếu extractor, checker, normalizer, HTML, unit test và evaluator.
+[Review](../docs/CODE_REVIEW.md) chứa 7 lỗi còn mở; việc tổ chức package không sửa các lỗi này. Đặc biệt: vector extractor đang dùng `V01` thay vì `R01`, QA lỗi cấp tệp có thể bị bỏ khi ghép layer, và cả hai module raster dùng cùng giả định GeoTransform. Khi đổi schema/rule, đối chiếu extractor, checker, normalizer, HTML, unit test và evaluator tại `scripts/`.

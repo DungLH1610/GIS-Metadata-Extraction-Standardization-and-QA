@@ -5,7 +5,7 @@ import unittest
 # Thêm thư mục gốc dự án vào đường dẫn để import được src
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.raster_extractor import RasterMetadataExtractor
+from src.extractors.raster import RasterMetadataExtractor
 
 
 class TestRasterMetadataExtractor(unittest.TestCase):

@@ -1,6 +1,7 @@
 # Làm việc với mã nguồn
 
 - Đọc [CONTEXT.md](CONTEXT.md) rồi mở đúng module trong [chỉ mục](../docs/CODE_INDEX.md).
+- Implementation ở `extractors/`, `quality/`, `reports/`; sửa tại đó. Năm module tên cũ ở gốc `src/` chỉ phục vụ tương thích, không nhân bản logic vào chúng.
 - Giữ hợp đồng khác nhau: vector trả `list[dict]`, raster trả `dict`; normalizer thêm `identification.data_type`.
 - Không đồng nhất số tệp, số layer và số bản ghi; không đổi cách đếm `error_records` mà thiếu kiểm thử tương ứng.
 - Giữ metadata thiếu dưới dạng `None`, giữ schema của bản ghi lỗi và cô lập lỗi từng tệp.

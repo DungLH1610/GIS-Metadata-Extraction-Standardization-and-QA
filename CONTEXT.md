@@ -1,14 +1,14 @@
 # Context dự án
 
-Cập nhật: **2026-12-21**. Mốc code được rà soát: `a7735d7`. Đợt này bổ sung tài liệu/chỉ mục, chưa sửa logic trong `src/`.
+Cập nhật: **2026-12-21**. Nhánh local: `review/reorganize-code`, tách từ `main` tại `a7735d7`. Đã bổ sung tài liệu và tổ chức lại package/script, giữ nguyên thuật toán QA; xem [hướng dẫn review thay đổi](docs/REORGANIZATION.md).
 
 ## Mục tiêu và luồng chính
 
 Công cụ CLI trích metadata và kiểm tra sơ bộ chất lượng GIS mỏ lộ thiên, hỗ trợ 2D/2.5D. Đầu vào: thư mục chứa GPKG, SHP, GeoJSON, GeoTIFF. Đầu ra: JSON tổng hợp, tùy chọn HTML tĩnh.
 
-`src/cli.py → BatchMetadataProcessor → Extractor → QualityChecker → MetadataNormalizer → JSON / HtmlReportGenerator`
+`python -m src → cli → BatchMetadataProcessor → extractors → quality → MetadataNormalizer → JSON / reports.html`
 
-- 8 module lõi; 5 file unit test với 41 test; 12 script hỗ trợ sinh dữ liệu/đánh giá.
+- 8 module logic lõi; 5 module tương thích import cũ; 6 file unit test với 45 test; 12 script hỗ trợ đặt tại `scripts/`.
 - Schema `1.0`: `identification`, `spatial_reference`, `extent`, `schema`, `statistics`, `quality` và `schema_version`.
 - GPKG có thể sinh nhiều bản ghi, mỗi layer một bản ghi. Raster sinh một bản ghi, thống kê/QA đọc band 1.
 - Batch cô lập ngoại lệ từng tệp; chỉ `ERROR` được tính trong `error_records`. `WARNING` vẫn thuộc số bản ghi vector/raster.
@@ -20,12 +20,13 @@ Công cụ CLI trích metadata và kiểm tra sơ bộ chất lượng GIS mỏ 
 | Tìm module, class, test tương ứng | [docs/CODE_INDEX.md](docs/CODE_INDEX.md) |
 | Sửa trích rút, QA, schema, CLI, HTML | [src/CONTEXT.md](src/CONTEXT.md) |
 | Chạy test, tái lập kết quả, kiểm tra môi trường | [tests/CONTEXT.md](tests/CONTEXT.md) |
+| Sinh fixture, chấm điểm, benchmark/crosscheck | [scripts/CONTEXT.md](scripts/CONTEXT.md) |
 | Tìm fixture, nguồn dữ liệu, báo cáo | [data/CONTEXT.md](data/CONTEXT.md) |
 | Chọn lỗi để sửa | [docs/CODE_REVIEW.md](docs/CODE_REVIEW.md) |
 
 ## Trạng thái đã kiểm chứng
 
-- **41/41 test PASS, không skip** bằng runtime QGIS: Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4**.
+- **45/45 test PASS, không skip** sau tổ chức lại code, gồm 4 test tương thích/entrypoint mới; runtime QGIS: Python **3.12.16**, GDAL **3.13.3**, NumPy **2.5.4**.
 - Chạy mới bộ `data/03_error_cases`: **21/21** khớp status + rule; TP=23, FP=0, TN=2, FN=0. Kết quả thử lưu tạm, không ghi đè báo cáo đã lưu.
 - **7 phát hiện còn mở** trong review, gồm mất lỗi QA vector, thiếu GeoTransform, raster xoay, thiếu cột bắt buộc, làm tròn NoData, mã CRS và báo cáo crash isolation.
 - Chưa có `environment.yml`; chưa có thư mục `data/ha_tu_gis_pilot_v1/` trong checkout này. Không suy ra dữ liệu gốc Tầng 3 hiện có chỉ từ báo cáo cũ.

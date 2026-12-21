@@ -8,9 +8,9 @@ import unittest
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from src.cli import main as cli_main
-from src.html_report_generator import HtmlReportGenerator
-from src.raster_extractor import RasterMetadataExtractor
-from src.raster_quality_checker import RasterQualityChecker
+from src.reports.html import HtmlReportGenerator
+from src.extractors.raster import RasterMetadataExtractor
+from src.quality.raster import RasterQualityChecker
 
 
 class TestRasterQualityChecker(unittest.TestCase):

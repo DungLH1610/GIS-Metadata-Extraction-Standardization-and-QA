@@ -1,16 +1,13 @@
 from datetime import datetime
 import json
 import os
-import sys
 from typing import Optional
-from src.vector_quality_checker import VectorQualityChecker
-from src.raster_quality_checker import RasterQualityChecker
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-
+from src.extractors.raster import RasterMetadataExtractor
+from src.extractors.vector import VectorMetadataExtractor
 from src.normalizer import MetadataNormalizer
-from src.raster_extractor import RasterMetadataExtractor
-from src.vector_extractor import VectorMetadataExtractor
+from src.quality.raster import RasterQualityChecker
+from src.quality.vector import VectorQualityChecker
 
 
 class BatchMetadataProcessor:
