@@ -23,7 +23,7 @@
 ## Dạng dữ liệu và cách đếm
 
 - Lỗi batch giữ ngoại lệ API cũ: không có `statistics.data_type`; lỗi extractor có khóa này. Không tự đồng nhất schema khi refactor.
-- Record: `schema_version="1.0"` + 6 khối. Xem [template](../metadata_schema_template.json); batch còn thêm `identification.data_type` chưa có trong template.
+- Record: `schema_version="1.0"` + 6 khối. Xem [template](../metadata_schema_template.json); template mô tả record thô; normalizer thêm `identification.data_type`. [Hợp đồng JSON](../docs/SCHEMA.md) mô tả riêng record chuẩn hóa và lỗi batch cũ.
 - Batch: `schema_version`, `batch_summary`, `datasets`. `total_files_scanned` chỉ đếm file có phần mở rộng được hỗ trợ, kể cả file hỏng.
 - `total_records = vector_records + raster_records + error_records`; hai bộ đếm vector/raster loại record có `ERROR`, nhưng giữ record có `WARNING`/`INFO`.
 - Vector thô giữ tên driver/geometry OGR; normalizer đổi `GPKG→GeoPackage`, `GTiff→GeoTIFF`, `metre→meters`, `Line String→LineString`.

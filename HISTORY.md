@@ -104,3 +104,11 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Thêm 3 test cho lỗi môi trường, strict runtime, và kết quả suite rỗng/skip/fail/success. Runner không cài gói, sửa format hay tái sinh fixture; không thay CLI ứng dụng hoặc 12 script cũ.
 - `docs/DEVELOPMENT.md` hướng dẫn cài công cụ riêng trong `.devtools`, lệnh QGIS/Conda và phân biệt baseline với recipe chưa kiểm chứng; cập nhật README/context/chỉ mục/AGENTS. Nguồn cài GDAL: https://gdal.org/en/stable/api/python/python_bindings.html.
 - Kiểm chứng lệnh chung `scripts/check.py --strict-runtime`: runtime khớp, lint PASS, format 57 file PASS, **66/66 test PASS, 0 skip**. Gọi stage environment từ thư mục tạm ngoài repo cũng đạt. Chưa tạo môi trường Conda mới; không thay GDAL/NumPy QGIS, dữ liệu và báo cáo cũ. Commit local, chưa push; tiếp tục mức Medium.
+
+## H013 — 2026-12-21 — Mô tả và kiểm thử hợp đồng JSON hiện hành
+
+- Sau `8cda3e7`, thêm JSON Schema Draft 2020-12 cho ba dạng record thô/chuẩn hóa/lỗi batch và báo cáo batch; giữ ngoại lệ lỗi batch thiếu statistics.data_type. Giữ template gốc, thêm ví dụ chuẩn hóa riêng. Không thêm validator vào CLI hay thay output/API Python.
+- Thêm 6 test dùng registry offline, dữ liệu GIS tạm, kiểm tra schema/example, dữ liệu thật, lỗi extractor/batch, tổng record và cấu trúc sai. Chuỗi provenance/source_url/data_type tùy chỉnh của API vẫn được chấp nhận. Tài liệu giải thích phạm vi schema chặt và dict mở rộng của normalizer.
+- Kiểm chứng: 6/6 test mới; runner strict runtime đạt **72/72 PASS, 0 skip**, Ruff lint và format 58 file PASS. Validate thêm **55 record trên 4 bộ fixture** thành công; lưu snapshot tạm và 42 chữ ký class để đối chiếu đợt gom hằng tiếp theo. Không ghi vào fixture/báo cáo cũ.
+- Sau H012, format check phát hiện newline CRLF trong working copy scripts/check.py do bước ghi file; đã dùng Ruff sửa LF và kiểm tra lại thành công. Git không có thay đổi logic ở file này. Cập nhật context/chỉ mục/review và sửa số test H011 bị thay nhầm khi cập nhật tổng hiện tại.
+- Commit local trên nhánh review; chưa push. Tiếp tục Medium; chưa có tình huống cần nâng mức. Giới hạn Conda/Tầng 3/benchmark như H012.

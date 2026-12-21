@@ -20,7 +20,7 @@ src/
   *_extractor.py            # adapter import/demo cũ
   *_quality_checker.py      # adapter import/demo cũ
   html_report_generator.py  # adapter import/demo cũ
-tests/                      # 10 file unit test, 12 adapter script, fixture
+tests/                      # 11 file unit test, 12 adapter script, fixture
 scripts/                    # 13 implementation script + loader tương thích
 docs/                       # chỉ mục, review, hướng dẫn này
 AGENTS.md, CONTEXT.md        # quy ước và ngữ cảnh ngắn ở gốc/các vùng
@@ -40,7 +40,7 @@ Không tạo file riêng cho từng luật nhỏ. HTML giữ trong một module;
 
 ## Kiểm chứng và giới hạn
 
-- **66/66 test PASS, 0 skip** trên Python 3.12.16 / GDAL 3.13.3 / NumPy 2.5.4 (QGIS runtime). Lệnh cụ thể và ánh xạ test: [tests/CONTEXT.md](../tests/CONTEXT.md).
+- **72/72 test PASS, 0 skip** trên Python 3.12.16 / GDAL 3.13.3 / NumPy 2.5.4 (QGIS runtime). Lệnh cụ thể và ánh xạ test: [tests/CONTEXT.md](../tests/CONTEXT.md).
 - Bộ 21 ca lỗi chạy mới: **21/21 khớp**, TP=23, FP=0, TN=2, FN=0. Evaluator tính độ phủ/MISSING; không suy ra crash isolation từ JSON đã lưu.
 - Đối chiếu refactor sau sửa lỗi: **55 record trên 4 bộ fixture giống trước refactor** sau bỏ timestamp; **42 chữ ký hàm cũ giữ nguyên**. Thêm fault injection để kiểm tra lỗi giữa layer và xử lý tệp kế tiếp.
 - Kiểm tra generator qua đường dẫn cũ/mới trong thư mục tạm; import không tạo file/thư mục, helper và cấu hình output cũ vẫn hoạt động.

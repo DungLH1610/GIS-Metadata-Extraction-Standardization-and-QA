@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gis:metadata:1.0",
+  "title": "Metadata GIS 1.0: ba dạng đầu ra hiện hành",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/raw"
+    },
+    {
+      "$ref": "#/$defs/normalized"
+    },
+    {
+      "$ref": "#/$defs/batch_error"
+    }
+  ],
+  "$defs": {
+    "base": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "identification": {
+          "type": "object",
+          "properties": {
+            "dataset_name": {
+              "type": "string"
+            },
+            "layer_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "file_path": {
+              "type": "string"
+            },
+            "file_format": {
+              "type": "string"
+            },
+            "file_size_kb": {
+              "type": "number",
+              "minimum": 0
+            },
+            "provenance_type": {
+              "type": "string"
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "data_type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "dataset_name",
+            "layer_name",
+            "file_path",
+            "file_format",
+            "file_size_kb",
+            "provenance_type",
+            "source_url"
+          ],
+          "additionalProperties": false
+        },
+        "spatial_reference": {
+          "type": "object",
+          "properties": {
+            "crs_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "epsg_code": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "wkt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "is_projected": {
+              "type": "boolean"
+            },
+            "units": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "crs_name",
+            "epsg_code",
+            "wkt",
+            "is_projected",
+            "units"
+          ],
+          "additionalProperties": false
+        },
+        "extent": {
+          "type": "object",
+          "properties": {
+            "xmin": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ymin": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "xmax": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ymax": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "xmin",
+            "ymin",
+            "xmax",
+            "ymax"
+          ],
+          "additionalProperties": false
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "geometry_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "has_z": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "geometry_type",
+            "has_z",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        "statistics": {
+          "type": "object",
+          "properties": {
+            "feature_count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "raster_width": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "raster_height": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "band_count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "data_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pixel_resolution": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              ]
+            },
+            "nodata_value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "feature_count",
+            "raster_width",
+            "raster_height",
+            "band_count",
+            "pixel_resolution",
+            "nodata_value",
+            "min_value",
+            "max_value"
+          ],
+          "additionalProperties": false
+        },
+        "quality": {
+          "type": "object",
+          "properties": {
+            "missing_crs": {
+              "type": "boolean"
+            },
+            "empty_geometry_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "invalid_geometry_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "null_attributes_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "duplicate_id_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing_georeference": {
+              "type": "boolean"
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "rule_id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "ERROR",
+                      "WARNING",
+                      "INFO",
+                      "UNSUPPORTED"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "rule_id",
+                  "status",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "missing_crs",
+            "empty_geometry_count",
+            "invalid_geometry_count",
+            "null_attributes_count",
+            "duplicate_id_count",
+            "missing_georeference",
+            "checks"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "identification",
+        "spatial_reference",
+        "extent",
+        "schema",
+        "statistics",
+        "quality"
+      ],
+      "additionalProperties": false
+    },
+    "raw": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "properties": {
+            "identification": {
+              "not": {
+                "required": [
+                  "data_type"
+                ]
+              }
+            },
+            "statistics": {
+              "required": [
+                "data_type"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "normalized": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "properties": {
+            "identification": {
+              "required": [
+                "data_type"
+              ]
+            },
+            "statistics": {
+              "required": [
+                "data_type"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "batch_error": {
+      "$comment": "Giữ dạng lỗi batch cũ; không cho record thông thường thiếu statistics.data_type đi qua.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "properties": {
+            "identification": {
+              "required": [
+                "data_type"
+              ],
+              "properties": {
+                "layer_name": {
+                  "type": "null"
+                }
+              }
+            },
+            "statistics": {
+              "not": {
+                "required": [
+                  "data_type"
+                ]
+              },
+              "properties": {
+                "feature_count": {
+                  "type": "null"
+                },
+                "raster_width": {
+                  "type": "null"
+                },
+                "raster_height": {
+                  "type": "null"
+                },
+                "band_count": {
+                  "type": "null"
+                },
+                "pixel_resolution": {
+                  "type": "null"
+                },
+                "nodata_value": {
+                  "type": "null"
+                },
+                "min_value": {
+                  "type": "null"
+                },
+                "max_value": {
+                  "type": "null"
+                }
+              }
+            },
+            "quality": {
+              "properties": {
+                "checks": {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "rule_id",
+                      "status"
+                    ],
+                    "properties": {
+                      "rule_id": {
+                        "const": "B01"
+                      },
+                      "status": {
+                        "const": "ERROR"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
