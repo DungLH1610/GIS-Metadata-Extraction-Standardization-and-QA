@@ -1,6 +1,6 @@
 # Chỉ mục code theo tác vụ
 
-Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09–C10 và T13–T18; vị trí mới dưới đây. Tìm theo symbol thay vì phụ thuộc số dòng dễ thay đổi.
+Cập nhật 2026-12-21 sau tổ chức lại code. Giữ ID cũ, bổ sung C09–C11 và T13–T18; vị trí mới dưới đây. Tìm theo symbol thay vì phụ thuộc số dòng dễ thay đổi.
 
 ## Điểm vào context
 
@@ -36,6 +36,8 @@ C09: [spatial.py](../src/spatial.py), `crs_details`/`pixel_size`/`raster_bounds`
 
 C10: [records.py](../src/records.py), `build_record`/`error_record`/`quality_block`: schema dùng chung; test T15.
 
+C11: [constants.py](../src/constants.py), schema version/phần mở rộng dùng chung; class giữ set độc lập và override cũ; test T15.
+
 C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_checks`/`_evaluate_layer`. C06 tách `_check_spatial`, `_check_resolution`, `_check_pixels` dưới `_evaluate_dataset`; `check` giữ ranh giới ngoại lệ và vòng đời datasource.
 
 ## T01–T18: test và công cụ thực nghiệm
@@ -50,7 +52,7 @@ C05 tách `_layer_rules` → `_scan_features` (một lượt) → `_geometry_che
 | T18 | [test_schema.py](../tests/test_schema.py), [SCHEMA.md](SCHEMA.md) | 6 test schema, ba dạng record và batch; schema tại [metadata](../schemas/metadata.schema.json), [batch](../schemas/batch.schema.json) |
 | T17 | [scripts/check.py](../scripts/check.py), [test_checks.py](../tests/test_checks.py) | Cổng môi trường/lint/test và 3 test runner |
 | T16 | [test_generators.py](../tests/test_generators.py) | 3 test import/CLI/helper generator cũ và mới |
-| T15 | [test_pipeline_contract.py](../tests/test_pipeline_contract.py) | 2 test hợp đồng record và cô lập lỗi giữa layer |
+| T15 | [test_pipeline_contract.py](../tests/test_pipeline_contract.py) | 4 test hợp đồng record, cô lập lỗi giữa layer và tùy chỉnh hằng class |
 | T14 | [test_regressions.py](../tests/test_regressions.py) | 10 test CR-01–CR-07 |
 | T13 | [test_entrypoints.py](../tests/test_entrypoints.py) | 7 test tương thích import/CLI/benchmark worker/evaluator |
 | T06 | [create_qa_vector_samples.py](../scripts/create_qa_vector_samples.py), [create_qa_raster_samples.py](../scripts/create_qa_raster_samples.py) | Sinh fixture QA qua `main()`; import không ghi dữ liệu |

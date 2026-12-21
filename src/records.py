@@ -1,9 +1,12 @@
 """Tạo các khối metadata độc lập; giữ schema dict và giá trị mặc định cũ."""
 
 import os
+from typing import Any
+
+from src.constants import SCHEMA_VERSION
 
 
-def quality_block(**values) -> dict:
+def quality_block(**values: Any) -> dict[str, Any]:
     """Mỗi lần gọi có danh sách checks riêng, không dùng mẫu mutable chung."""
     quality = {
         "missing_crs": False,
@@ -19,16 +22,16 @@ def quality_block(**values) -> dict:
 
 
 def build_record(
-    file_path,
-    provenance_type,
-    source_url=None,
+    file_path: str,
+    provenance_type: str,
+    source_url: str | None = None,
     *,
-    schema_version="1.0",
-    dataset_name=None,
-    layer_name=None,
-    file_format=None,
-    file_size_kb=0,
-) -> dict:
+    schema_version: str = SCHEMA_VERSION,
+    dataset_name: str | None = None,
+    layer_name: str | None = None,
+    file_format: str | None = None,
+    file_size_kb: float = 0,
+) -> dict[str, Any]:
     """Tạo record sáu khối; caller điền các giá trị đã đọc được từ GIS."""
     return {
         "schema_version": schema_version,
@@ -72,17 +75,17 @@ def build_record(
 
 
 def error_record(
-    file_path,
-    provenance_type,
-    rule_id,
-    status,
-    message,
+    file_path: str,
+    provenance_type: str,
+    rule_id: str,
+    status: str,
+    message: str,
     *,
-    source_url=None,
-    schema_version="1.0",
-    file_size_kb=0,
-    missing_georeference=False,
-) -> dict:
+    source_url: str | None = None,
+    schema_version: str = SCHEMA_VERSION,
+    file_size_kb: float = 0,
+    missing_georeference: bool = False,
+) -> dict[str, Any]:
     """Tạo lỗi đọc tệp; caller quyết định kích thước và loại georeference."""
     record = build_record(
         file_path,

@@ -5,6 +5,7 @@ from typing import Optional
 
 from osgeo import ogr
 
+from src import constants
 from src.records import quality_block
 
 ogr.UseExceptions()
@@ -13,7 +14,7 @@ ogr.UseExceptions()
 class VectorQualityChecker:
     """Kiểm tra chất lượng dữ liệu Vector theo bộ luật R01 và RV01–RV06."""
 
-    SUPPORTED_EXTENSIONS = {".gpkg", ".shp", ".geojson"}
+    SUPPORTED_EXTENSIONS = set(constants.VECTOR_EXTENSIONS)
     DEFAULT_LAYER_RULES = {
         "haul_roads": {"required_fields": ["road_id", "status"], "id_field": "road_id"},
         "blast_holes": {"required_fields": ["hole_id"], "id_field": "hole_id"},

@@ -3,6 +3,7 @@ import os
 from datetime import datetime
 from typing import Optional
 
+from src import constants
 from src.extractors.raster import RasterMetadataExtractor
 from src.extractors.vector import VectorMetadataExtractor
 from src.normalizer import MetadataNormalizer
@@ -14,9 +15,9 @@ from src.records import error_record
 class BatchMetadataProcessor:
     """Quét thư mục, trích xuất, chuẩn hóa và xuất JSON tổng hợp cho dữ liệu GIS."""
 
-    SCHEMA_VERSION = "1.0"
-    VECTOR_EXTENSIONS = {".gpkg", ".shp", ".geojson"}
-    RASTER_EXTENSIONS = {".tif", ".tiff"}
+    SCHEMA_VERSION = constants.SCHEMA_VERSION
+    VECTOR_EXTENSIONS = set(constants.VECTOR_EXTENSIONS)
+    RASTER_EXTENSIONS = set(constants.RASTER_EXTENSIONS)
     IGNORED_SIDECAR_EXTENSIONS = {
         ".shx",
         ".dbf",

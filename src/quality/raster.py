@@ -4,6 +4,7 @@ import os
 import numpy as np
 from osgeo import gdal
 
+from src import constants
 from src.records import quality_block
 from src.spatial import pixel_size
 
@@ -13,7 +14,7 @@ gdal.UseExceptions()
 class RasterQualityChecker:
     """Kiểm tra chất lượng dữ liệu Raster (GeoTIFF) theo bộ luật R01 và RR01–RR04."""
 
-    SUPPORTED_EXTENSIONS = {".tif", ".tiff"}
+    SUPPORTED_EXTENSIONS = set(constants.RASTER_EXTENSIONS)
 
     def __init__(
         self,

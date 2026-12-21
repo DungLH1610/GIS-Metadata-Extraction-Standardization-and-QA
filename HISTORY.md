@@ -112,3 +112,12 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Kiểm chứng: 6/6 test mới; runner strict runtime đạt **72/72 PASS, 0 skip**, Ruff lint và format 58 file PASS. Validate thêm **55 record trên 4 bộ fixture** thành công; lưu snapshot tạm và 42 chữ ký class để đối chiếu đợt gom hằng tiếp theo. Không ghi vào fixture/báo cáo cũ.
 - Sau H012, format check phát hiện newline CRLF trong working copy scripts/check.py do bước ghi file; đã dùng Ruff sửa LF và kiểm tra lại thành công. Git không có thay đổi logic ở file này. Cập nhật context/chỉ mục/review và sửa số test H011 bị thay nhầm khi cập nhật tổng hiện tại.
 - Commit local trên nhánh review; chưa push. Tiếp tục Medium; chưa có tình huống cần nâng mức. Giới hạn Conda/Tầng 3/benchmark như H012.
+
+## H014 — 2026-12-21 — Gom hằng, bổ sung type hint và chốt vòng dọn nhẹ
+
+- Sau `e96aa3c`, thêm src/constants.py cho schema version và phần mở rộng vector/raster. Giữ tên/giá trị thuộc tính class cũ; mỗi class có set mutable riêng, không chia sẻ tập có thể sửa giữa extractor/checker/batch. Override SCHEMA_VERSION trên class vẫn truyền tới đầu ra.
+- Bổ sung type hint cho factory record và helper affine được tạo trong đợt refactor; giữ tên/thứ tự tham số, mặc định và logic. Không thêm dependency GDAL vào spatial.py; không sửa chữ ký class/CLI cũ.
+- Thêm 2 test hợp đồng cho set độc lập và override schema version. Runner strict runtime: **74/74 PASS, 0 skip**, lint PASS, format **59 file PASS**. Cảnh báo GDAL thuộc fixture lỗi có chủ đích, không có test thất bại.
+- Đối chiếu snapshot H013: **55 record/4 bộ fixture không đổi** sau bỏ timestamp; **42 chữ ký hàm class không đổi**; AST 59 file hợp lệ. Kiểm tra link nội bộ tài liệu thành công. Cập nhật tổng test, chỉ mục C11/T15 và context liên quan.
+- So với main, dữ liệu GIS/fixture/expected/output và template gốc không đổi; data chỉ thêm AGENTS/CONTEXT từ các đợt trước. Main vẫn ở a7735d7, tiếp tục nhánh review/reorganize-code; commit local có title/body tiếng Việt, chưa push.
+- Hoàn thành các mục dọn nhẹ H009 trong phạm vi đã duyệt. Medium đủ cho đợt này; không đổi model/mức hoặc giao agent phụ. Recipe Conda chưa được tạo mới để kiểm chứng, chưa có lockfile build; thiếu nguồn Tầng 3 và chưa chạy lại benchmark/crosscheck đầy đủ. Không tách thêm HTML/CSS hay tối ưu raster theo block khi chưa có yêu cầu/đo đạc riêng.

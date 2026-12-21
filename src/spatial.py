@@ -1,5 +1,6 @@
 """Tính thông số không gian dùng chung, không phụ thuộc GDAL."""
 
+from collections.abc import Sequence
 from math import hypot
 
 
@@ -25,12 +26,12 @@ def crs_details(srs) -> dict:
     }
 
 
-def pixel_size(transform) -> list[float]:
+def pixel_size(transform: Sequence[float]) -> list[float]:
     """Độ dài hai vector pixel, kể cả affine có xoay hoặc xiên."""
     return [hypot(transform[1], transform[4]), hypot(transform[2], transform[5])]
 
 
-def raster_bounds(transform, width: int, height: int) -> dict:
+def raster_bounds(transform: Sequence[float], width: int, height: int) -> dict[str, float]:
     """Bao cả bốn góc ngoài ảnh; chỉ làm tròn sau khi tính affine."""
     corners = [
         (

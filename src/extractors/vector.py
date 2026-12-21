@@ -5,6 +5,7 @@ from typing import Optional
 
 from osgeo import ogr
 
+from src import constants
 from src.records import build_record, error_record, quality_block
 from src.spatial import crs_details
 
@@ -14,8 +15,8 @@ ogr.UseExceptions()
 class VectorMetadataExtractor:
     """Trích xuất và chuẩn hóa metadata cho dữ liệu Vector (.gpkg, .shp, .geojson)."""
 
-    SCHEMA_VERSION = "1.0"
-    SUPPORTED_EXTENSIONS = {".gpkg", ".shp", ".geojson"}
+    SCHEMA_VERSION = constants.SCHEMA_VERSION
+    SUPPORTED_EXTENSIONS = set(constants.VECTOR_EXTENSIONS)
 
     def __init__(
         self,

@@ -12,6 +12,7 @@ src/
   normalizer.py             # chuẩn hóa record
   records.py                # schema/quality/lỗi dùng chung
   spatial.py                # CRS, bbox affine, độ dài pixel
+  constants.py              # schema version và phần mở rộng dùng chung
   extractors/vector.py      # metadata vector
   extractors/raster.py      # metadata raster
   quality/vector.py         # cấu hình, một lượt feature, ghép luật
@@ -22,7 +23,8 @@ src/
   html_report_generator.py  # adapter import/demo cũ
 tests/                      # 11 file unit test, 12 adapter script, fixture
 scripts/                    # 13 implementation script + loader tương thích
-docs/                       # chỉ mục, review, hướng dẫn này
+docs/                       # chỉ mục, review, môi trường, hợp đồng JSON
+schemas/                    # schema JSON offline và mẫu chuẩn hóa
 AGENTS.md, CONTEXT.md        # quy ước và ngữ cảnh ngắn ở gốc/các vùng
 HISTORY.md                  # lịch sử thao tác theo đợt và commit
 ```
@@ -40,7 +42,7 @@ Không tạo file riêng cho từng luật nhỏ. HTML giữ trong một module;
 
 ## Kiểm chứng và giới hạn
 
-- **72/72 test PASS, 0 skip** trên Python 3.12.16 / GDAL 3.13.3 / NumPy 2.5.4 (QGIS runtime). Lệnh cụ thể và ánh xạ test: [tests/CONTEXT.md](../tests/CONTEXT.md).
+- **74/74 test PASS, 0 skip** trên Python 3.12.16 / GDAL 3.13.3 / NumPy 2.5.4 (QGIS runtime). Lệnh cụ thể và ánh xạ test: [tests/CONTEXT.md](../tests/CONTEXT.md).
 - Bộ 21 ca lỗi chạy mới: **21/21 khớp**, TP=23, FP=0, TN=2, FN=0. Evaluator tính độ phủ/MISSING; không suy ra crash isolation từ JSON đã lưu.
 - Đối chiếu refactor sau sửa lỗi: **55 record trên 4 bộ fixture giống trước refactor** sau bỏ timestamp; **42 chữ ký hàm cũ giữ nguyên**. Thêm fault injection để kiểm tra lỗi giữa layer và xử lý tệp kế tiếp.
 - Kiểm tra generator qua đường dẫn cũ/mới trong thư mục tạm; import không tạo file/thư mục, helper và cấu hình output cũ vẫn hoạt động.
@@ -55,4 +57,4 @@ git diff -C --stat main...review/reorganize-code
 git diff --color-moved main...review/reorganize-code -- src tests scripts
 ```
 
-Review lần lượt theo commit: tài liệu/chỉ mục → chuyển package/script → giữ tương thích/lịch sử → sửa QA → gom record/CRS/batch → tách QA → generator. Chi tiết ID module/test nằm tại [CODE_INDEX.md](CODE_INDEX.md).
+Review lần lượt theo commit: tài liệu/chỉ mục → chuyển package/script → giữ tương thích/lịch sử → sửa QA → gom record/CRS/batch → tách QA → generator → lint/format → môi trường/runner → JSON Schema → hằng dùng chung/type hint. Chi tiết ID module/test nằm tại [CODE_INDEX.md](CODE_INDEX.md).

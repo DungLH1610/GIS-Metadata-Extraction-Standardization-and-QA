@@ -5,6 +5,7 @@ from typing import Optional
 
 from osgeo import gdal
 
+from src import constants
 from src.records import build_record, error_record, quality_block
 from src.spatial import crs_details, pixel_size, raster_bounds
 
@@ -14,8 +15,8 @@ gdal.UseExceptions()
 class RasterMetadataExtractor:
     """Trích xuất và chuẩn hóa metadata cho dữ liệu Raster (GeoTIFF)."""
 
-    SCHEMA_VERSION = "1.0"
-    SUPPORTED_EXTENSIONS = {".tif", ".tiff"}
+    SCHEMA_VERSION = constants.SCHEMA_VERSION
+    SUPPORTED_EXTENSIONS = set(constants.RASTER_EXTENSIONS)
 
     def __init__(
         self,
