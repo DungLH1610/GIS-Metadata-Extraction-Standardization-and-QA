@@ -43,8 +43,19 @@ def get_peak_ram_mb() -> float | None:
 
         counters = PROCESS_MEMORY_COUNTERS()
         counters.cb = ctypes.sizeof(counters)
-        h_proc = ctypes.windll.kernel32.GetCurrentProcess()
-        if ctypes.windll.psapi.GetProcessMemoryInfo(h_proc, ctypes.byref(counters), counters.cb):
+        # HANDLE có độ rộng con trỏ; mặc định c_int của ctypes làm sai trên Windows 64-bit.
+        get_process = ctypes.windll.kernel32.GetCurrentProcess
+        get_process.argtypes = []
+        get_process.restype = ctypes.c_void_p
+        get_memory = ctypes.windll.psapi.GetProcessMemoryInfo
+        get_memory.argtypes = [
+            ctypes.c_void_p,
+            ctypes.POINTER(PROCESS_MEMORY_COUNTERS),
+            ctypes.c_ulong,
+        ]
+        get_memory.restype = ctypes.c_int
+        h_proc = get_process()
+        if get_memory(h_proc, ctypes.byref(counters), counters.cb):
             return round(counters.PeakWorkingSetSize / (1024 * 1024), 2)
     except Exception:
         pass

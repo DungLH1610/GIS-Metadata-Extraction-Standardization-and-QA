@@ -129,7 +129,11 @@ class TestEntrypoints(unittest.TestCase):
                         for line in result.stdout.splitlines()
                         if line.startswith("BENCHMARK_RESULT:")
                     )
-                    self.assertEqual(json.loads(payload)["total_files_scanned"], 0)
+                    result_data = json.loads(payload)
+                    self.assertEqual(result_data["total_files_scanned"], 0)
+                    if sys.platform == "win32":
+                        self.assertIsInstance(result_data["peak_ram_mb"], (int, float))
+                        self.assertGreater(result_data["peak_ram_mb"], 0)
                     self.assertTrue(out_json.is_file())
                     self.assertTrue(out_html.is_file())
 
