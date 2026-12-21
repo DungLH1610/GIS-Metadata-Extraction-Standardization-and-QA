@@ -243,3 +243,9 @@ Ngày theo Asia/Saigon. Nhật ký ghi hành động/kết quả theo thứ tự
 - Kiểm tra working tree sạch tại 7620005, nhánh review/reorganize-code và remote origin; chạy lại `git push -u origin review/reorganize-code` theo yêu cầu người dùng.
 - GitHub tiếp tục trả HTTP 403: tài khoản đang xác thực chưa có quyền ghi vào repository đích. Push thất bại; không force-push, không sửa tài khoản, remote hoặc main. Cần cấp quyền ghi hoặc xác thực bằng tài khoản được cấp quyền trước lần thử tiếp theo.
 - Ghi kết quả vào HISTORY và commit local; không đổi code nên không chạy lại test.
+
+## H030 — 2026-12-21 — Push nhánh review lên GitHub thành công
+
+- Theo yêu cầu thử lại, kiểm tra working tree sạch tại 4f4669f rồi chạy `git push -u origin review/reorganize-code`. Lệnh hoàn tất với exit 0; GitHub tạo nhánh review/reorganize-code và Git thiết lập upstream origin/review/reorganize-code.
+- Không force-push, không merge và không push main. Lịch sử nhánh được giữ nguyên; lần xử lý thông tin cá nhân H028 chỉ làm sạch nội dung hiện tại, không viết lại các commit cũ.
+- Bổ sung nhật ký này bằng commit riêng và đẩy tiếp lên cùng nhánh; kiểm tra mã HEAD remote sau push. Không thay đổi code nên không chạy lại test.
